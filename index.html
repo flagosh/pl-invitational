@@ -513,7 +513,7 @@ const HOF=[
  {y:2022,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Eugenio Lessmann','Pablo Meyer'],img:'champs/2022-rocas.jpg'},
  {y:2022,c:'Marbella',t:['Sebastián Lessmann','Cristóbal Lessmann','Pablo Meyer'],img:'champs/2022-marbella.jpg'},
  {y:2021,c:'Marbella',t:['Cristóbal Lessmann','Matías Raggio','Pablo Meyer'],img:'champs/2021-marbella.jpg'},
- {y:2019,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Felipe Lagos']}];
+ {y:2019,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Felipe Lagos'],img:'champs/2019-rocas.jpg'}];
 const COPA_IMG='';
 const SEDE={Rocas:'Rocas de Santo Domingo',Marbella:'Marbella Country Club'};
 function hofAll(){const extra=(H.champs||[]).map((h,i)=>({y:+h.year||0,c:h.ed||'',t:String(h.team||'').split(/\s*[,/]\s*/).filter(Boolean),i}));return[...HOF,...extra].sort((a,b)=>b.y-a.y||(a.c==='Marbella'?-1:0)-(b.c==='Marbella'?-1:0))}
