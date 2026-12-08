@@ -160,10 +160,13 @@ const BASE=[
 ['nico','Nicolás del Solar','Nico DS',1,'',''],['montes','Agustín Montes','Montes',12,'Reemplaza a Leay',''],['pato','Pato Valenzuela','Pato V.',15,'',''],['felipe','Felipe Lagos','Lagos',20,'',''],
 ['munita','Juan Carlos Munita','Munita',10,'',''],['oliveros','Alberto Oliveros','Oliveros',13,'Blancas · Senior',''],['toba','Cristóbal Lessmann','Toba L.',14,'',''],['siegmund','Cristian Siegmund','Siegmund',18,'','']
 ].map(([id,name,short,hcp,note,rut])=>({id,name,short,hcp,note,rut}));
+// resto de "La Cantera" (chat de WhatsApp): inscritos, pero parten en "No juego" hasta que confirmen
+[['leay','Alejandro Leay','Leay'],['facu','Facu Andes','Facu'],['cachito','Cachito','Cachito'],['gabo','Gabo Fuenzalida','Gabo'],['leiva','Guillermo Leiva','Leiva'],['jadue','Javier Jadue','Jadue'],['kramer','Martín Kramer','Kramer'],['cruzat','Matías Cruzat','Cruzat'],['ilabaca','Matías Ilabaca','Ilabaca'],['raggio','Matías Raggio','Raggio'],['fehlandt','Pablo Fehlandt','Fehlandt'],['ojeda','Sebastián Ojeda','Ojeda'],['ruiztagle','Sergio Ruiz Tagle','Ruiz Tagle'],['yayo','Yayo Correa','Yayo']]
+ .forEach(([id,name,short])=>BASE.push({id,name,short,hcp:18,note:'',rut:'',juega:'no'}));
 function normN(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 let ROSTER={added:[],removed:[]};
 const allP=()=>[...BASE,...(ROSTER.added||[]).filter(a=>a&&a.id&&!BASE.some(b=>b.id===a.id)).map(a=>({id:a.id,name:a.name,short:a.short||a.name.split(' ')[0],hcp:+a.hcp||0,note:'',rut:''}))];
-const lastKey=n=>{const w=normN(String(n||'')).trim().split(/\s+/);return (w.length>1?w.at(-1):w[0])+' '+w.join(' ')};
+const lastKey=n=>{const w=normN(String(n||'')).trim().split(/\s+/);const l=w.length>2&&w.at(-2)==='ruiz'?'ruiz':(w.length>1?w.at(-1):w[0]);return l+' '+w.join(' ')};
 const byLast=ids=>ids.slice().sort((a,b)=>lastKey(PM[a]?.name).localeCompare(lastKey(PM[b]?.name),'es'));
 let IDS=BASE.map(p=>p.id);
 const activeIds=()=>IDS.filter(i=>PM[i]&&PM[i].juega!=='no');
@@ -192,7 +195,7 @@ let VOTES={};
 let mode='conectando',isAdmin=false,me_pid=null,PUB={},PRIV={},RUTS={},SEC={},H={champs:[],ucor:[]},PM={},stateSeen=false;
 let S=null;
 const blank=v=>({v:(v||0)+1,groups:JSON.parse(JSON.stringify(PDF_GROUPS)),hcp:null,q:Object.fromEntries(IDS.map(i=>[i,Array(9).fill(null)])),coin:Object.fromEntries(IDS.map(i=>[i,Math.random()])),teams:null,overall:null,seeds:null,drives:null,s:null,bt:[],ft:[],ba:null,fd:null,po:null,aces:[],pub:false});
-function refresh(){PM={};const rm=ROSTER.removed||[];IDS=allP().map(p=>p.id).filter(i=>!rm.includes(i));allP().forEach(b=>{const o=PUB[b.id]||{},v=PRIV[b.id]||{};const p={...b,idx:b.hcp,bday:'',photo:'',juega:'si',talla:'',rut:'',clubs:[]};
+function refresh(){PM={};const rm=ROSTER.removed||[];IDS=allP().map(p=>p.id).filter(i=>!rm.includes(i));allP().forEach(b=>{const o=PUB[b.id]||{},v=PRIV[b.id]||{};const p={...b,idx:b.hcp,bday:'',photo:'',juega:b.juega||'si',talla:'',rut:'',clubs:[]};
  for(const k of ['name','short','note','idx','photo','juega'])if(o[k]!=null&&o[k]!=='')p[k]=o[k];
  if(isAdmin||b.id===me_pid){const tl=RUTS[b.id]?.talla||o.talla;if(tl)p.talla=tl}
  if(Array.isArray(o.clubs))p.clubs=o.clubs.filter(c=>typeof c==='string'&&c).slice(0,2);
@@ -467,7 +470,7 @@ function apuestas(){if(!odds||odds.v!==S.v)calcOdds();const {N,qw,ch,tw}=odds;
 function histList(list,empty,label){return list.length?`<div class="grid">${list.map((h,i)=>`<div class="card"><h3>${esc(h.ed)} · ${esc(h.year)}</h3><p>${label}: <b>${esc(h.team||'')}</b></p>${h.qualy?`<p class="sm">Ganador de la Qualy: ${esc(h.qualy)}</p>`:''}${isAdmin?`<button class="b2 d" data-delh="${i}">Borrar</button>`:''}</div>`).join('')}</div>`:`<div class="card"><p>${empty}</p></div>`}
 function addForm(kind){return isAdmin?`<details><summary>Agregar campeón</summary><div class="form" style="margin-top:10px"><label>Sede<select class="in" id="hEd"><option>Marbella</option><option>Rocas</option></select></label><label>Año<input class="in" id="hY" inputmode="numeric" maxlength="4"></label><label style="flex:1 1 260px">Equipo (separa con /)<input class="in" id="hT" maxlength="160" placeholder="A. Montes / P. Meyer / L. Morandé / B. Lagos"></label><button class="b2 p" id="hAdd" data-kind="${kind}">Agregar</button></div></details>`:''}
 const HOF=[
- {y:2026,c:'Rocas',t:['Cristian Siegmund','Rafael Cifuentes','Gonzalo Recabal','Nicolás del Solar']},
+ {y:2026,c:'Rocas',t:['Cristian Siegmund','Rafael Cifuentes','Gabo Fuenzalida','Nicolás del Solar']},
  {y:2026,c:'Marbella',t:['Agustín Montes','Pablo Meyer','Lucas Morandé','Benjamín Lagos']},
  {y:2025,c:'Rocas',t:['Sebastián Lessmann','Pablo Fehlandt','Gonzalo Recabal','Cristian Sierra']},
  {y:2025,c:'Marbella',t:['Claudio Correa','Alberto Oliveros','Cristian Siegmund','Rafael Cifuentes']},
