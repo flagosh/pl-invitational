@@ -419,18 +419,18 @@ function apuestas(){if(!odds||odds.v!==S.v)calcOdds();const {N,qw,ch,tw}=odds;
 function histList(list,empty,label){return list.length?`<div class="grid">${list.map((h,i)=>`<div class="card"><h3>${esc(h.ed)} · ${esc(h.year)}</h3><p>${label}: <b>${esc(h.team||'')}</b></p>${h.qualy?`<p class="sm">Ganador de la Qualy: ${esc(h.qualy)}</p>`:''}${isAdmin?`<button class="b2 d" data-delh="${i}">Borrar</button>`:''}</div>`).join('')}</div>`:`<div class="card"><p>${empty}</p></div>`}
 function addForm(kind){return isAdmin?`<details><summary>Agregar campeón</summary><div class="form" style="margin-top:10px"><label>Sede<select class="in" id="hEd"><option>Marbella</option><option>Rocas</option></select></label><label>Año<input class="in" id="hY" inputmode="numeric" maxlength="4"></label><label style="flex:1 1 260px">Equipo (separa con /)<input class="in" id="hT" maxlength="160" placeholder="A. Montes / P. Meyer / L. Morandé / B. Lagos"></label><button class="b2 p" id="hAdd" data-kind="${kind}">Agregar</button></div></details>`:''}
 const HOF=[
- {y:2026,c:'Rocas',t:['C. Siegmund','R. Cifuentes','G. Recabal','N. del Solar']},
- {y:2026,c:'Marbella',t:['A. Montes','P. Meyer','L. Morandé','B. Lagos']},
- {y:2025,c:'Rocas',t:['S. Lessmann','P. Fehlandt','G. Recabal','C. Sierra']},
- {y:2025,c:'Marbella',t:['C. Correa','A. Oliveros','C. Siegmund','R. Cifuentes']},
- {y:2024,c:'Rocas',t:['S. Lessmann','P. Fehlandt','F. Lagos','R. Cifuentes']},
- {y:2024,c:'Marbella',t:['S. Lessmann','C. Lessmann','B. Lagos','A. Oliveros']},
- {y:2023,c:'Rocas',t:['S. Lessmann','B. Lagos','S. Ojeda']},
- {y:2023,c:'Marbella',t:['M. Kramer','C. Lessmann','P. Fehlandt','J. Jadue']},
- {y:2022,c:'Rocas',t:['M. Correa','C. Lessmann','E. Lessmann','P. Meyer']},
- {y:2022,c:'Marbella',t:['S. Lessmann','C. Lessmann','P. Meyer']},
- {y:2021,c:'Marbella',t:['C. Lessmann','M. Raggio','P. Meyer']},
- {y:2019,c:'Rocas',t:['M. Correa','C. Lessmann','F. Lagos']}];
+ {y:2026,c:'Rocas',t:['Cristian Siegmund','Rafael Cifuentes','Gonzalo Recabal','Nicolás del Solar']},
+ {y:2026,c:'Marbella',t:['Agustín Montes','Pablo Meyer','Lucas Morandé','Benjamín Lagos']},
+ {y:2025,c:'Rocas',t:['Sebastián Lessmann','Pablo Fehlandt','Gonzalo Recabal','Cristian Sierra']},
+ {y:2025,c:'Marbella',t:['C. Correa','Alberto Oliveros','Cristian Siegmund','Rafael Cifuentes']},
+ {y:2024,c:'Rocas',t:['Sebastián Lessmann','Pablo Fehlandt','Felipe Lagos','Rafael Cifuentes']},
+ {y:2024,c:'Marbella',t:['Sebastián Lessmann','Cristóbal Lessmann','Benjamín Lagos','Alberto Oliveros']},
+ {y:2023,c:'Rocas',t:['Sebastián Lessmann','Benjamín Lagos','S. Ojeda']},
+ {y:2023,c:'Marbella',t:['M. Kramer','Cristóbal Lessmann','Pablo Fehlandt','J. Jadue']},
+ {y:2022,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Eugenio Lessmann','Pablo Meyer']},
+ {y:2022,c:'Marbella',t:['Sebastián Lessmann','Cristóbal Lessmann','Pablo Meyer']},
+ {y:2021,c:'Marbella',t:['Cristóbal Lessmann','M. Raggio','Pablo Meyer']},
+ {y:2019,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Felipe Lagos']}];
 const SEDE={Rocas:'Rocas de Santo Domingo',Marbella:'Marbella Country Club'};
 function hofAll(){const extra=(H.champs||[]).map((h,i)=>({y:+h.year||0,c:h.ed||'',t:String(h.team||'').split(/\s*[,/]\s*/).filter(Boolean),i}));return[...HOF,...extra].sort((a,b)=>b.y-a.y||(a.c==='Marbella'?-1:0)-(b.c==='Marbella'?-1:0))}
 function campeones(){const all=hofAll();const cnt={};all.forEach(e=>e.t.forEach(n=>cnt[n]=(cnt[n]||0)+1));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).filter(([,v])=>v>1);
