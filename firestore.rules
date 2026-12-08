@@ -54,7 +54,12 @@ service cloud.firestore {
         && request.resource.data.win != request.resource.data.lose;
     }
 
-    match /secrets/{pid} { allow read, write: if isAdmin(); }
+    // Ingreso con RUT: pin = sha256 del RUT. Un jugador sin RUT cargado se registra en su primer ingreso.
+    match /secrets/{pid} {
+      allow read, write: if isAdmin();
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['pin'])
+        && request.resource.data.pin is string && request.resource.data.pin.size() == 64;
+    }
 
     match /sessions/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
