@@ -310,7 +310,7 @@ function step(X){
 let tab='campeones',view='qualy',metric='neto',mv={},timer=null,ing={k:'q',id:'seba'},askedPub=false,loginShown=false;
 const CLUBS=['Marbella Country Club','Rocas de Santo Domingo','Club de Golf Los Leones','Prince of Wales Country Club','Club de Golf Sport Francés','Club de Golf La Dehesa','Club de Golf Valle Escondido','Lomas de La Dehesa','Club de Golf Hacienda Chicureo','Las Brisas de Chicureo','Las Brisas de Santo Domingo','Club de Polo y Equitación San Cristóbal','Club de Golf Cachagua','Granadilla Country Club','Club de Golf Los Lirios','Club de Golf La Serena','Club de Golf Las Araucarias','Club de Golf Pucón'];
 const clubsTxt=p=>(p.clubs||[]).filter(Boolean).join(' · ');
-const TABS=[['campeones','Campeones'],['tabla','Tabla'],['ingresar','Ingresar'],['equipos','Equipos'],['bases','Bases'],['inscritos','Canteranos PL'],['apuestas','Apuestas'],['admin','Admin']];
+const TABS=[['campeones','Campeones'],['tabla','Tabla'],['ingresar','Ingresar'],['equipos','Equipos'],['inscritos','Canteranos PL'],['apuestas','Apuestas'],['bases','Bases'],['admin','Admin']];
 const ini=n=>esc(String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
 const av=(id,c='')=>{const p=PM[id];return`<span class="av ${c}">${p.photo?`<img src="${p.photo}" alt="">`:ini(p.name)}</span>`};
 function openDlg(t,sub,body,narrow){const d=$('#dlg');d.className=narrow?'n':'';d.innerHTML=`<div class="dh"><div><h3>${t}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="b" data-close>Cerrar</button></div><div class="db">${body}</div>`;if(!d.open)d.showModal();return d}
