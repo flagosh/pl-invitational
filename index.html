@@ -502,7 +502,7 @@ function apuestas(){return votesBlock()}
 function histList(list,empty,label){return list.length?`<div class="grid">${list.map((h,i)=>`<div class="card"><h3>${esc(h.ed)} · ${esc(h.year)}</h3><p>${label}: <b>${esc(h.team||'')}</b></p>${h.qualy?`<p class="sm">Ganador de la Qualy: ${esc(h.qualy)}</p>`:''}${isAdmin?`<button class="b2 d" data-delh="${i}">Borrar</button>`:''}</div>`).join('')}</div>`:`<div class="card"><p>${empty}</p></div>`}
 function addForm(kind){return isAdmin?`<details><summary>Agregar campeón</summary><div class="form" style="margin-top:10px"><label>Sede<select class="in" id="hEd"><option>Marbella</option><option>Rocas</option></select></label><label>Año<input class="in" id="hY" inputmode="numeric" maxlength="4"></label><label style="flex:1 1 260px">Equipo (separa con /)<input class="in" id="hT" maxlength="160" placeholder="A. Montes / P. Meyer / L. Morandé / B. Lagos"></label><button class="b2 p" id="hAdd" data-kind="${kind}">Agregar</button></div></details>`:''}
 const HOF=[
- {y:2026,c:'Rocas',t:['Cristian Siegmund','Rafael Cifuentes','Gabo Fuenzalida','Nicolás del Solar']},
+ {y:2026,c:'Rocas',t:['Cristian Siegmund','Rafael Cifuentes','Gabo Fuenzalida','Nicolás del Solar'],img:'champs/2026-rocas.jpg'},
  {y:2026,c:'Marbella',t:['Agustín Montes','Pablo Meyer','Lucas Morandé','Benjamín Lagos'],img:'champs/2026-marbella.jpg'},
  {y:2025,c:'Rocas',t:['Sebastián Lessmann','Pablo Fehlandt','Gonzalo Recabal','Cristian Sierra']},
  {y:2025,c:'Marbella',t:['Claudio Correa','Alberto Oliveros','Cristian Siegmund','Rafael Cifuentes']},
