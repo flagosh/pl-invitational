@@ -240,7 +240,10 @@ let unPriv=null,unSec=null,unRut=null,rutKey='',migrated=false;
 let rutsReady=false;
 let migT=false;
 async function migrateTallas(){if(!isAdmin||migT||!rutsReady)return;migT=true;for(const id of Object.keys(PUB)){const t=PUB[id]?.talla;if(!t)continue;try{if(!RUTS[id]?.talla)await setDoc(doc(fs,'ruts',id),{talla:t,at:Date.now()},{merge:true});await setDoc(doc(fs,'profiles',id),{talla:deleteField()},{merge:true})}catch(e){}}}
-async function migrateRuts(){migrateTallas();if(!isAdmin||migrated||!rutsReady||!unPriv||!Object.keys(PRIV).length)return;migrated=true;for(const id of IDS){const r=PRIV[id]?.rut;if(!r)continue;try{if(!RUTS[id]?.rut)await setDoc(doc(fs,'ruts',id),{rut:r,at:Date.now()},{merge:true});await setDoc(doc(fs,'private',id),{rut:deleteField()},{merge:true})}catch(e){}}}
+// carga única de tallas (lista de Felipe 2026-12-08); no pisa la que puso el jugador
+const TALLAS0={seba:'XL',fehlandt:'XL',raggio:'M',meyer:'L',felipe:'M',edu:'L',henri:'L',cifu:'XL',sierra:'L',recabal:'L',benja:'M',siegmund:'L',oliveros:'L',nico:'L',facu:'M',yayo:'L',ojeda:'L',leay:'L',ruiztagle:'L',toba:'XL',gabo:'L',kramer:'M',eu:'L',jadue:'L'};let migT0=false;
+async function migrateTallas0(){if(!isAdmin||migT0||!rutsReady)return;migT0=true;let n=0;for(const [id,t] of Object.entries(TALLAS0)){if(RUTS[id]?.talla||RUTS[id]?.t0)continue;try{await setDoc(doc(fs,'ruts',id),{talla:t,t0:1,at:Date.now()},{merge:true});n++}catch(e){}}if(n)toast(n+' tallas cargadas')}
+async function migrateRuts(){migrateTallas();migrateTallas0();if(!isAdmin||migrated||!rutsReady||!unPriv||!Object.keys(PRIV).length)return;migrated=true;for(const id of IDS){const r=PRIV[id]?.rut;if(!r)continue;try{if(!RUTS[id]?.rut)await setDoc(doc(fs,'ruts',id),{rut:r,at:Date.now()},{merge:true});await setDoc(doc(fs,'private',id),{rut:deleteField()},{merge:true})}catch(e){}}}
 let LOGS={},SESS={},unLog=null,unSes=null,loggedFor='';
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>30*60e3){hidAt=0;loggedFor=null;trackLogin()}});
 async function trackLogin(){const pid=me_pid;if(isAdmin||!pid||loggedFor===pid)return;loggedFor=pid;try{const r=doc(fs,'logins',pid),d=await getDoc(r),t=Date.now();if(d.exists())await setDoc(r,{last:t,n:(+d.data().n||0)+1},{merge:true});else await setDoc(r,{first:t,last:t,n:1})}catch(e){}}
@@ -462,7 +465,7 @@ function myProfileDlg(){const pid=myPid();if(!pid)return loginDlg();const p=PM[p
  <div class="ask${p.juega?'':' need'}"><span class="lab">¿Vas a la próxima edición? <span class="sm">12 al 14 de marzo 2027 · Rocas de Santo Domingo</span></span>${seg('juega',[['si','Sí, voy'],['no','No voy']],p.juega||'')}${p.juega?'':'<p class="sm" style="color:var(--red)">Responde para quedar inscrito (o no) en el próximo campeonato.</p>'}</div>
  ${(()=>{const f=[];if(!p.rut)f.push('RUT');if(!p.bday)f.push('cumpleaños');if(!(p.clubs||[]).length)f.push('club');if(!p.talla)f.push('talla de polera');if(!p.photo)f.push('foto');return f.length?`<p class="sm">Te falta completar: <b>${f.join(', ')}</b>.</p>`:''})()}
  <div class="ask${needCG(pid)?' need':''}"><span class="lab">Pantallazo Chile Golf <span class="sm">${FORM[pid]?'Subido el '+cgDate(FORM[pid].at):'Tu índice y tus últimas 3 salidas'}</span></span><button class="b2${needCG(pid)?' p':''}" id="mCG">${FORM[pid]?'Actualizar':'Subir pantallazo'}</button></div>
- <label class="lab">Mi índice</label>${locked?`<p><b>${String(p.idx).replace('.',',')}</b></p><p class="sm">El torneo ya comenzó: solo el administrador puede cambiarlo.</p>`:`<input class="in" type="number" step="0.1" min="-10" max="54" id="mI" value="${p.idx}" style="width:120px;text-align:center">`}
+ <label class="lab">Mi índice</label><p><b>${String(p.idx).replace('.',',')}</b></p><p class="sm">${locked?'El torneo ya comenzó: solo el administrador puede cambiarlo.':'Sale de tu pantallazo de Chile Golf. Para cambiarlo, sube uno nuevo.'}</p>
  <label class="lab">Mi RUT</label><input class="in" id="mR" inputmode="text" placeholder="12.345.678-9" maxlength="14" value="${esc(p.rut)}" style="width:180px;text-align:center"><p class="sm">Solo lo ven tú y el administrador.</p>
  <label class="lab">Mi cumpleaños</label><input class="in" type="date" id="mB" value="${esc(p.bday)}">
  <span class="lab">Mi club de golf (máximo 2)</span>${clubUI(p.clubs,'m')}
@@ -473,7 +476,6 @@ function myProfileDlg(){const pid=myPid();if(!pid)return loginDlg();const p=PM[p
  const save=async ch=>{try{await mySave(ch);toast('Guardado')}catch(e){toast(saveErr(e))}setTimeout(myProfileDlg,250)};
  d.querySelectorAll('[data-juega]').forEach(b=>b.onclick=()=>save({juega:b.dataset.juega}));
  d.querySelectorAll('[data-talla]').forEach(b=>b.onclick=()=>save({talla:b.dataset.talla}));
- if($('#mI'))$('#mI').onchange=e=>{const i=parseFloat(e.target.value);if(Number.isFinite(i))save({idx:clamp(Math.round(i*10)/10,-10,54)})};
  $('#mB').onchange=e=>save({bday:e.target.value});
  $('#mR').onchange=e=>{const r=fmtRut(e.target.value);if(r===null)return toast('RUT no válido');save({rut:r})};
  clubBind('m',()=>save({clubs:clubRead('m')}));
