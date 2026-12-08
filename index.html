@@ -118,6 +118,8 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tick .tr{animation:none;flex-wrap:wrap}}
 @media(max-width:400px){.ht span{font-size:14px;padding:4px 8px}}
+.tpj .pr{grid-template-columns:11.5em minmax(0,1fr) 1.6em 0}.tpj .pr>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.tpj .pr{grid-template-columns:10.5em minmax(0,1fr) 1.4em 0;font-size:14px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.hide-s{display:none}.board td{padding:8px 6px}.holes{grid-template-columns:repeat(5,minmax(0,1fr))}.pr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em 3.4em}.stackav{display:none}}
 </style>
@@ -511,7 +513,7 @@ function campeones(){const all=hofAll();const cnt={};all.forEach(e=>e.t.forEach(
  const cur=S.s&&sDone(S)&&!S.pub?(()=>{const w=tRank(S)[0];return`<div class="card" style="margin-bottom:14px"><h3>Campeón de esta simulación (por publicar)</h3><p>${tname(w.t)}: ${w.ids.map(i=>esc(PM[i].name)).join(', ')}</p></div>`})():'';
  return`${cur}<section class="podc"><h2 class="podh">Campeones · PL Invitational</h2><div class="podg">${step(1,'s2')}${step(0,'s1')}${step(2,'s3')}</div>
  <div class="stats"><div><b>${all.length}</b><span>torneos jugados</span></div><div><b>${Object.keys(cnt).length}</b><span>campeones distintos</span></div></div></section>
- <div class="card" style="margin-top:16px"><h3>Títulos por jugador</h3>${rank.map(([n,v])=>`<div class="pr"><span>${esc(n)}</span><span class="bar"><i style="width:${(v/rank[0][1]*100).toFixed(0)}%"></i></span><b class="num">${v}</b><span></span></div>`).join('')}</div>
+ <div class="card tpj" style="margin-top:16px"><h3>Títulos por jugador</h3>${rank.map(([n,v])=>`<div class="pr"><span>${esc(n)}</span><span class="bar"><i style="width:${(v/rank[0][1]*100).toFixed(0)}%"></i></span><b class="num">${v}</b><span></span></div>`).join('')}</div>
  <h2 style="margin-top:26px">Torneo a torneo</h2><p class="hint" style="margin-top:0">Los nombres grabados en la placa del trofeo, del más reciente al primero.</p>
  <div class="hof">${all.map(e=>`<div class="hofr"><div class="hy"><b>${e.y||''}</b><span>${esc(SEDE[e.c]||e.c)}</span></div><div class="ht">${e.t.map(n=>`<span>${esc(n)}</span>`).join('')}</div>${isAdmin&&e.i!=null?`<button class="b2 d" data-delh="${e.i}">Borrar</button>`:''}</div>`).join('')}</div>
  ${addForm('champs')}`}
