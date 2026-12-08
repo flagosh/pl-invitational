@@ -555,7 +555,7 @@ function forecast(){const ids=activeIds().filter(i=>PM[i].idxOk);if(!ids.length)
  const win=rows.map(()=>0),N=6000;for(let k=0;k<N;k++){let b=1e9,bi=[];rows.forEach((x,i)=>{const v=Math.round(x.mu+x.sd*g());if(v<b){b=v;bi=[i]}else if(v===b)bi.push(i)});bi.forEach(i=>win[i]+=1/bi.length)}
  rows.forEach((x,i)=>x.p=win[i]/N);return rows.sort((a,b)=>b.p-a.p||a.mu-b.mu)}
 function forecastBlock(){const R=forecast();if(!R)return'';const me=myPid(),miss=R.filter(x=>!x.has).length;
- const tr=x=>!x.has||x.r.length<3?'':x.tr<=-3?' · <b class="up">▲ mejorando</b>':x.tr>=3?' · <b class="dn">▼ empeorando</b>':' · estable';
+ const tr=x=>!x.has||x.r.length<3?'':x.tr<=-3?' · <b class="up">▼ mejorando</b>':x.tr>=3?' · <b class="dn">▲ empeorando</b>':' · estable';
  const n1=v=>(Math.round(v*10)/10).toString().replace('.',','),sg=v=>(v>0?'+':v<0?'−':'')+n1(Math.abs(v));
  const pf=x=>x.has?`<span class="sm">Desvío <b class="${x.dev<0?'up':x.dev>0?'dn':''}">${sg(x.dev)} golpes (${sg(x.pct)}%)</b>${tr(x)}</span>`:'<span class="sm">Sin pantallazo: solo su índice</span>';
  return`<div class="card fc"><h3>📈 Pronóstico de la Qualy</h3><p class="sm" style="margin:0 0 10px">Probabilidades de ganar la Qualy en base a tus últimas 3 salidas.</p>
