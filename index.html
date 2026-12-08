@@ -185,7 +185,8 @@ let mode='conectando',isAdmin=false,me_pid=null,PUB={},PRIV={},RUTS={},SEC={},H=
 let S=null;
 const blank=v=>({v:(v||0)+1,groups:JSON.parse(JSON.stringify(PDF_GROUPS)),hcp:null,q:Object.fromEntries(IDS.map(i=>[i,Array(9).fill(null)])),coin:Object.fromEntries(IDS.map(i=>[i,Math.random()])),teams:null,overall:null,seeds:null,drives:null,s:null,bt:[],ft:[],ba:null,fd:null,po:null,aces:[],pub:false});
 function refresh(){PM={};const rm=ROSTER.removed||[];IDS=allP().map(p=>p.id).filter(i=>!rm.includes(i));allP().forEach(b=>{const o=PUB[b.id]||{},v=PRIV[b.id]||{};const p={...b,idx:b.hcp,bday:'',photo:'',juega:'si',talla:'',rut:'',clubs:[]};
- for(const k of ['name','short','note','idx','photo','juega','talla'])if(o[k]!=null&&o[k]!=='')p[k]=o[k];
+ for(const k of ['name','short','note','idx','photo','juega'])if(o[k]!=null&&o[k]!=='')p[k]=o[k];
+ if(isAdmin||b.id===me_pid){const tl=RUTS[b.id]?.talla||o.talla;if(tl)p.talla=tl}
  if(Array.isArray(o.clubs))p.clubs=o.clubs.filter(c=>typeof c==='string'&&c).slice(0,2);
  if(v.bday)p.bday=v.bday;const rr=RUTS[b.id]?.rut||v.rut;if(rr)p.rut=rr;
  p.idx=Number.isFinite(+p.idx)?+p.idx:b.hcp;p.hcp=Math.round(p.idx);if(!okPhoto(p.photo))p.photo='';if(!/^\d{4}-\d{2}-\d{2}$/.test(p.bday))p.bday='';p.uid=null;PM[b.id]=p});if(S)normalize(S)}
@@ -195,7 +196,7 @@ let writing=false,dirty=false;
 async function pushS(){S.v=(S.v||0)+1;dirty=true;if(writing)return;writing=true;while(dirty){dirty=false;try{await setDoc(doc(fs,'state','main'),{json:JSON.stringify(S),v:S.v,locked:!!S.hcp,at:Date.now()})}catch(e){toast('No se pudo guardar en línea');break}}writing=false}
 const pushH=()=>setDoc(doc(fs,'state','history'),{json:JSON.stringify(H),at:Date.now()});
 const PRIVK=['bday'];
-async function writeSplit(pid,ch){const a={},b={};if('rut' in ch){await setDoc(doc(fs,'ruts',pid),{rut:ch.rut,at:Date.now()},{merge:true});delete ch.rut}for(const k in ch)(PRIVK.includes(k)?b:a)[k]=ch[k];
+async function writeSplit(pid,ch){const a={},b={};const pv={};for(const k of ['rut','talla'])if(k in ch){pv[k]=ch[k];delete ch[k]}if(Object.keys(pv).length)await setDoc(doc(fs,'ruts',pid),{...pv,at:Date.now()},{merge:true});for(const k in ch)(PRIVK.includes(k)?b:a)[k]=ch[k];
  if(Object.keys(a).length)await setDoc(doc(fs,'profiles',pid),{...a,at:Date.now()},{merge:true});
  if(Object.keys(b).length)await setDoc(doc(fs,'private',pid),{...b,at:Date.now()},{merge:true})}
 const mySave=ch=>{if(!me_pid)throw 0;return writeSplit(me_pid,ch)};
@@ -212,7 +213,9 @@ onSnapshot(collection(fs,'profiles'),q=>{PUB={};q.forEach(d=>PUB[d.id]=d.data())
 let unPriv=null,unSec=null,unRut=null,rutKey='',migrated=false;
 // RUT antiguo guardado en private/{pid}: el admin lo mueve a ruts/{pid} (solo admin y el propio jugador lo leen)
 let rutsReady=false;
-async function migrateRuts(){if(!isAdmin||migrated||!rutsReady||!unPriv||!Object.keys(PRIV).length)return;migrated=true;for(const id of IDS){const r=PRIV[id]?.rut;if(!r)continue;try{if(!RUTS[id]?.rut)await setDoc(doc(fs,'ruts',id),{rut:r,at:Date.now()},{merge:true});await setDoc(doc(fs,'private',id),{rut:deleteField()},{merge:true})}catch(e){}}}
+let migT=false;
+async function migrateTallas(){if(!isAdmin||migT||!rutsReady)return;migT=true;for(const id of Object.keys(PUB)){const t=PUB[id]?.talla;if(!t)continue;try{if(!RUTS[id]?.talla)await setDoc(doc(fs,'ruts',id),{talla:t,at:Date.now()},{merge:true});await setDoc(doc(fs,'profiles',id),{talla:deleteField()},{merge:true})}catch(e){}}}
+async function migrateRuts(){migrateTallas();if(!isAdmin||migrated||!rutsReady||!unPriv||!Object.keys(PRIV).length)return;migrated=true;for(const id of IDS){const r=PRIV[id]?.rut;if(!r)continue;try{if(!RUTS[id]?.rut)await setDoc(doc(fs,'ruts',id),{rut:r,at:Date.now()},{merge:true});await setDoc(doc(fs,'private',id),{rut:deleteField()},{merge:true})}catch(e){}}}
 function privSubs(){if(canSeePriv()&&!unPriv)unPriv=onSnapshot(collection(fs,'private'),q=>{PRIV={};q.forEach(d=>PRIV[d.id]=d.data());if(isAdmin)migrateRuts();if(S){refresh();render()}},()=>{});
  if(!canSeePriv()&&unPriv){unPriv();unPriv=null;PRIV={}}
  const rk=isAdmin?'*':me_pid||'';if(rk!==rutKey){if(unRut){unRut();unRut=null}RUTS={};rutKey=rk;
@@ -326,7 +329,7 @@ function tCard(t){const r=tStat(S,t),hs=[...Array(18).keys()],cnt={},p3={};r.ids
 
 // ---------- inscritos ----------
 function inscritos(){const me=myPid();const pr=S.teams?{teams:S.teams,ov:S.overall}:project(S);const pos=id=>pr.ov.indexOf(id)+1;const gOf=id=>S.groups.find(g=>g.ids.includes(id));
- return`<h2>Inscritos</h2><p class="hint" style="margin-top:0">${IDS.length} inscritos, ${activeIds().length} juegan la próxima fecha. Toca uno para ver su perfil y su tarjeta.${me?'':' Si eres uno de ellos, toca Entrar con tu nombre y PIN para subir tu foto.'}</p><div class="grid">${byLast(IDS).map(id=>{const p=PM[id];return`<div class="card prow" role="button" tabindex="0" data-p="${id}"><div class="who">${av(id,'l')}<div><div class="nm">${esc(p.name)}${id===me?'<span class="tag">Tú</span>':''}${isBdayWeek(p.bday)?'<span class="tag">Cumpleañero</span>':''}</div>${clubsTxt(p)?`<div class="sm">${esc(clubsTxt(p))}</div>`:''}<div class="sm">Índice ${String(p.idx).replace('.',',')} · Grupo ${gOf(id)?.n??'–'}</div><div class="sm">${p.bday?'Cumpleaños '+bdayTxt(p.bday):'Sin cumpleaños'}${p.talla?' · Polera '+esc(p.talla):''}${p.juega==='no'?' · No juega':''}</div></div></div></div>`}).join('')}</div>
+ return`<h2>Inscritos</h2><p class="hint" style="margin-top:0">${IDS.length} inscritos, ${activeIds().length} juegan la próxima fecha. Toca uno para ver su perfil y su tarjeta.${me?'':' Si eres uno de ellos, toca Entrar con tu nombre y PIN para subir tu foto.'}</p><div class="grid">${byLast(IDS).map(id=>{const p=PM[id];return`<div class="card prow" role="button" tabindex="0" data-p="${id}"><div class="who">${av(id,'l')}<div><div class="nm">${esc(p.name)}${id===me?'<span class="tag">Tú</span>':''}${isBdayWeek(p.bday)?'<span class="tag">Cumpleañero</span>':''}</div>${clubsTxt(p)?`<div class="sm">${esc(clubsTxt(p))}</div>`:''}<div class="sm">Índice ${String(p.idx).replace('.',',')} · Grupo ${gOf(id)?.n??'–'}</div><div class="sm">${p.bday?'Cumpleaños '+bdayTxt(p.bday):'Sin cumpleaños'}${p.juega==='no'?' · No juega':''}</div></div></div></div>`}).join('')}</div>
  <h2>Grupos de salida · Qualy</h2><p class="hint" style="margin-top:0">${(S.groups.length!==PDF_GROUPS.length||S.groups.some((g,i)=>g.n!==PDF_GROUPS[i].n||g.ids.join()!==PDF_GROUPS[i].ids.join()))?'Grupos sorteados por el administrador.':'Grupos del PDF de salidas.'} Horarios por confirmar con el club.</p><div class="grid">${S.groups.map((g,k)=>`<div class="card"><h3>Grupo ${g.n}${k===0?' · sale primero':''}</h3>${g.ids.map(i=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} ${esc(PM[i].name)}${seedsOf(S).includes(i)?'<span class="tag">CS</span>':''}</span><span class="num sm">HCP ${hc(HC(S,i))}</span></div>`).join('')}</div>`).join('')}</div>
  <h2>Equipos del Scramble</h2><p class="hint" style="margin-top:0">${S.teams?'Armados con el resultado de la Qualy.':'Proyección con la tabla actual; se arman al terminar la Qualy.'}</p><div class="grid">${pr.teams.map((ids,t)=>`<div class="card"><h3>${tname(t)}</h3>${ids.map((i,k)=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} ${k+1}° ronda · <b>${pos(i)}°</b> ${esc(PM[i].name)}</span><span class="num sm">HCP ${hc(HC(S,i))}</span></div>`).join('')}<div class="row"><span class="sm">HCP equipo (50% de ${tAvg(S,ids).toFixed(2).replace('.',',')})</span><b class="num">${Math.round(tAvg(S,ids)/2)}</b></div></div>`).join('')}</div>`}
 
