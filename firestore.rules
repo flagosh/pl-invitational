@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reemplaza TU_CORREO por el correo del usuario administrador que creaste en Authentication
+    function isAdmin() { return request.auth != null && request.auth.token.email == 'TU_CORREO'; }
+    function path(c, id) { return /databases/$(database)/documents/$(c)/$(id); }
+    function hasSess() { return request.auth != null && exists(path('sessions', request.auth.uid)); }
+    function isPlayer(pid) {
+      return hasSess()
+        && get(path('sessions', request.auth.uid)).data.pid == pid
+        && exists(path('secrets', pid))
+        && get(path('sessions', request.auth.uid)).data.pin == get(path('secrets', pid)).data.pin;
+    }
+    function locked() { return exists(path('state', 'main')) && get(path('state', 'main')).data.get('locked', false) == true; }
+    function playerKeys() { return locked() ? ['photo', 'juega', 'talla', 'at'] : ['photo', 'idx', 'juega', 'talla', 'at']; }
+    function smallPhoto() { return !('photo' in request.resource.data) || request.resource.data.photo.size() < 300000; }
+
+    match /state/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /cards/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    match /profiles/{pid} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(playerKeys()) && smallPhoto();
+      allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(playerKeys()) && smallPhoto();
+    }
+
+    // RUT y cumpleaños: solo admin y jugadores que entraron con su PIN
+    match /private/{pid} {
+      allow read: if isAdmin() || hasSess();
+      allow write: if isAdmin();
+      allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(['bday', 'at']);
+      allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bday', 'at']);
+    }
+
+    match /secrets/{pid} { allow read, write: if isAdmin(); }
+
+    match /sessions/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['pid', 'pin', 'at'])
+        && exists(path('secrets', request.resource.data.pid))
+        && get(path('secrets', request.resource.data.pid)).data.pin == request.resource.data.pin;
+    }
+  }
+}

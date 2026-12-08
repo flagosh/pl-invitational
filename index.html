@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#187a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<title>PL Invitational Marbella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: club de amigos, festivo pero ordenado; el tablero manda.
+   IDEA: el parche bordado PL y el tablero manual junto al green del 18.
+   PICTURE: la tabla en vivo misma, arriba, con números rojos bajo par; el parche PL en la banda.
+   COLOUR and TYPE: verde bordado PL y blanco, rojo solo bajo par; Barlow Condensed + Inter.
+   LAYOUT: banda verde con parche, título, compartir y sesión; pestañas como la app original; tablero en una columna. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f7f3,#07160c);--card:light-dark(#fff,#102419);--ink:light-dark(#13231a,#e9f1eb);--mut:light-dark(#5b6b61,#9db3a4);--line:light-dark(#d6e0d8,#24402f);--green:#187a33;--green-d:#0f5523;--green2:light-dark(#187a33,#5cc977);--pale:light-dark(#e3f3e7,#173d22);--red:light-dark(#c3122f,#ff6b7d);--soft:light-dark(#f4f7f4,#0c1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif}
+.scroll{overflow-x:auto}
+header{background:var(--green);color:#fff;padding:18px max(4vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;max-width:1100px;margin:auto}
+.brand{display:flex;gap:14px;align-items:center}.brand img{width:clamp(60px,10vw,84px);height:auto;flex:none;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+h1{font-size:clamp(30px,5.6vw,46px);line-height:1.02;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:#d9eedd;margin:3px 0 0;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;font-size:16px}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.b.p{background:#fff;color:var(--green-d);border-color:#fff}
+:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
+.b2{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.b2.p{background:var(--green);color:#fff;border-color:var(--green)}.b2.d{color:var(--red)}
+.b2:disabled{opacity:.45;cursor:not-allowed}
+.hola{display:inline-flex;gap:8px;align-items:center;color:#d9eedd;font-size:15px}.hola b{color:#fff}.hola a,.lnk{color:inherit;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}.hola a{color:#fff;font-weight:600}
+.pf{text-align:center}.pf .av.xl{width:150px;height:150px;font-size:48px;border:4px solid var(--green);margin:4px auto 10px}.pf h3{font-size:32px;margin:0 0 6px}.pf .seg{margin:6px 0 12px}.pf .seg button{min-width:58px}.pf .lab{color:var(--ink);font-size:16px;margin:10px 0 2px;display:block}.pf .form{justify-content:center}
+.conn{font-size:13px;color:#d9eedd;display:inline-flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#bfe6c9}.conn.on .dot{background:#7dff9b}.conn.off .dot{background:#ffb4b4}
+.me img,.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av{width:36px;height:36px;border-radius:50%;flex:none;background:var(--pale);color:var(--green2);display:inline-grid;place-items:center;font:700 14px Inter;overflow:hidden;border:2px solid var(--card)}
+.av.l{width:84px;height:84px;font-size:28px}.av.s{width:26px;height:26px;font-size:11px;margin-left:-6px}
+.me .av{width:30px;height:30px;font-size:12px;border-color:var(--green)}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:16px auto 0;scrollbar-width:none}
+.tab{flex:none;min-height:46px;padding:0 15px;border:0;background:transparent;color:#d9eedd;cursor:pointer;border-radius:10px 10px 0 0;font-weight:600}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 60px}
+.status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.chip .dot{background:var(--green2)}.live .dot{background:var(--red);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live .dot{animation:none}}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.board{background:var(--card);border:6px solid var(--green);border-radius:14px;overflow:hidden;margin-top:12px}
+table{border-collapse:collapse;width:100%}
+.board th{background:var(--green);color:#fff;font:600 14px Inter,sans-serif;padding:8px 10px;text-align:left}
+.board td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
+.board tbody tr{cursor:pointer}.board tbody tr:hover{background:var(--soft)}
+.num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{font:700 22px "Barlow Condensed";width:52px}
+.tp{font:700 26px "Barlow Condensed";min-width:58px}.under{color:var(--red)}
+.who{display:flex;gap:10px;align-items:center}.stackav{display:flex;padding-left:6px}
+.nm{font-weight:600}.sm{color:var(--mut);font-size:13px}
+.mv{font-size:13px;font-weight:700;width:38px}.up{color:var(--green2)}.dn{color:var(--red)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--pale);color:var(--green2);border:1px solid var(--green2);margin-left:6px;vertical-align:1px}
+.hint{color:var(--mut);font-size:14px;margin:10px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 8px;font-size:24px;line-height:1.1}
+.card ul{margin:0;padding-left:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.prow{cursor:pointer}
+h2{font-size:32px;line-height:1.05;margin:28px 0 10px}h2:first-child{margin-top:4px}
+.bar{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green2)}
+.pr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em 3.8em;gap:10px;align-items:center;padding:4px 0}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+select,.in{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.holes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:14px}
+.holes label{text-align:center;font-size:12px}
+.holes input{width:100%;min-height:44px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(980px,96vw);width:100%;background:var(--card);color:var(--ink)}
+dialog.n{max-width:min(520px,96vw)}
+dialog::backdrop{background:rgba(4,20,12,.6)}
+.dh{background:var(--green);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh h3{margin:0;font-size:28px;line-height:1.05}.dh p{margin:4px 0 0;color:#d9eedd;font-size:14px}
+.db{padding:16px 18px}
+.sc{font-size:14px}.sc th,.sc td{padding:6px 5px;text-align:center;border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc th:first-child,.sc td:first-child{text-align:left;font-weight:600}.sc .bd{background:var(--soft);color:var(--mut)}
+.ring{display:inline-block;min-width:26px;line-height:24px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:700}
+.sq{display:inline-block;min-width:26px;line-height:22px;border:2px solid var(--mut)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:46vh;overflow:auto;margin:10px 0}
+.pick button{min-height:52px;display:flex;gap:8px;align-items:center;text-align:left;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{border:2px solid var(--green);background:var(--pale)}
+.pick button:disabled{opacity:.45;cursor:not-allowed}
+.photo{max-width:100%;border-radius:10px;display:block;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--green-d);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:28px}
+.rules li{max-width:70ch;margin:4px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.hide-s{display:none}.board td{padding:8px 6px}.holes{grid-template-columns:repeat(5,minmax(0,1fr))}.pr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em 3.4em}.stackav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <img src="logo.png" alt="Parche PL Invitational" width="84" height="84">
+      <div>
+        <h1>XII° PL Invitational</h1>
+        <p class="sub">Marbella Country Club · Sábado 3 de octubre 2026</p>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="hola" id="hola"></span>
+      <span class="conn" id="conn"><span class="dot"></span><span id="connT">Conectando…</span></span>
+      <button class="b" id="bShare">Compartir</button>
+      <button class="b p me" id="bMe">Entrar</button>
+    </div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main id="main"><p>Cargando…</p></main>
+<dialog id="dlg"></dialog>
+<input type="file" accept="image/*" capture="user" id="fCam" class="vh" tabindex="-1" aria-hidden="true">
+<input type="file" accept="image/*" id="fGal" class="vh" tabindex="-1" aria-hidden="true">
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,collection,onSnapshot,setDoc,getDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+{
+const URL_APP='https://flagosh.github.io/pl-invitational/';
+const BASE=[
+['seba','Sebastián Lessmann','Seba L.',3,'',''],['meyer','Pablo Meyer','Meyer',13,'',''],['sierra','Cristian Sierra','Sierra',17,'',''],['yanez','Fernando Yañez','Nano Yañez',24,'',''],
+['lucas','Lucas Morandé','Lucas M.',-1,'',''],['cifu','Rafael Cifuentes','R. Cifuentes',14,'',''],['henri','Javier Henriquez','Henriquez',14,'Blancas · Senior',''],['edu','Eduardo Helfmann','Eduardo',33,'',''],
+['prieto','Fernando Prieto','Afi',-1,'',''],['eu','Eugenio Lessmann','Eu L.',17,'',''],['recabal','Gonzalo Recabal','Recabal',15,'',''],['benja','Benjamin Lagos','Benja',30,'',''],
+['nico','Nicolás del Solar','Nico DS',1,'',''],['montes','Agustín Montes','Montes',12,'Reemplaza a Leay',''],['pato','Pato Valenzuela','Pato V.',15,'',''],['felipe','Felipe Lagos','Lagos',20,'',''],
+['munita','Juan Carlos Munita','Munita',10,'',''],['oliveros','Alberto Oliveros','Oliveros',13,'Blancas · Senior',''],['toba','Cristóbal Lessmann','Toba L.',14,'',''],['siegmund','Cristian Siegmund','Siegmund',18,'','']
+].map(([id,name,short,hcp,note,rut])=>({id,name,short,hcp,note,rut}));
+const IDS=BASE.map(p=>p.id);
+const PDF_GROUPS=[{n:4,ids:['seba','meyer','sierra','yanez']},{n:1,ids:['lucas','cifu','henri','edu']},{n:2,ids:['prieto','eu','recabal','benja']},{n:3,ids:['nico','montes','pato','felipe']},{n:5,ids:['munita','oliveros','toba','siegmund']}];
+const SUR={par:[3,4,4,3,4,5,4,5,4],si:[4,5,8,2,7,6,3,1,9],yd:[182,373,312,189,354,503,399,534,303]};
+const SCR={par:[4,4,3,5,4,3,5,4,4,4,5,4,4,3,4,3,4,5],si:[9,11,15,1,5,17,3,7,13,8,2,4,10,12,14,16,18,6],yd:[368,357,165,505,368,150,506,363,342,363,461,341,336,188,341,195,328,451]};
+const SLOT=[[1,10,11,20],[2,9,12,19],[3,8,13,18],[4,7,14,17],[5,6,15,16]];
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okPhoto=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<400000;
+const hc=h=>h<0?'+'+(-h):''+h;
+const fmt=x=>x===0?'E':x>0?'+'+x:'−'+(-x);
+const stk=(h,si,N)=>h>=0?Math.floor(h/N)+(si<=h%N?1:0):-(Math.floor(-h/N)+(si>N-(-h%N)?1:0));
+const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const tname=t=>'Equipo '+(t+1);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2000)};
+
+// ---------- datos compartidos (Firebase) ----------
+const FB_CFG={apiKey:"AIzaSyCeC59REeKUY3GWEd9tVKDQFIYn4R_YC1o",authDomain:"pl-invitational-59862.firebaseapp.com",projectId:"pl-invitational-59862",storageBucket:"pl-invitational-59862.firebasestorage.app",messagingSenderId:"6919618077",appId:"1:6919618077:web:6c642ce4521d9ce3bf10f4"};
+const fbApp=initializeApp(FB_CFG),auth=getAuth(fbApp),fs=getFirestore(fbApp);
+let mode='conectando',isAdmin=false,me_pid=null,PUB={},PRIV={},SEC={},H={champs:[],ucor:[]},PM={},stateSeen=false;
+let S=null;
+const blank=v=>({v:(v||0)+1,groups:JSON.parse(JSON.stringify(PDF_GROUPS)),hcp:null,q:Object.fromEntries(IDS.map(i=>[i,Array(9).fill(null)])),coin:Object.fromEntries(IDS.map(i=>[i,Math.random()])),teams:null,overall:null,seeds:null,drives:null,s:null,bt:[],ft:[],ba:null,fd:null,po:null,aces:[],pub:false});
+function refresh(){PM={};BASE.forEach(b=>{const o=PUB[b.id]||{},v=PRIV[b.id]||{};const p={...b,idx:b.hcp,bday:'',photo:'',juega:'si',talla:'',rut:''};
+ for(const k of ['name','short','note','idx','photo','juega','talla'])if(o[k]!=null&&o[k]!=='')p[k]=o[k];
+ for(const k of ['rut','bday'])if(v[k])p[k]=v[k];
+ p.idx=Number.isFinite(+p.idx)?+p.idx:b.hcp;p.hcp=Math.round(p.idx);if(!okPhoto(p.photo))p.photo='';if(!/^\d{4}-\d{2}-\d{2}$/.test(p.bday))p.bday='';p.uid=null;PM[b.id]=p})}
+const myPid=()=>me_pid;
+const canSeePriv=()=>isAdmin||!!me_pid;
+let writing=false,dirty=false;
+async function pushS(){S.v=(S.v||0)+1;dirty=true;if(writing)return;writing=true;while(dirty){dirty=false;try{await setDoc(doc(fs,'state','main'),{json:JSON.stringify(S),v:S.v,locked:!!S.hcp,at:Date.now()})}catch(e){toast('No se pudo guardar en línea');break}}writing=false}
+const pushH=()=>setDoc(doc(fs,'state','history'),{json:JSON.stringify(H),at:Date.now()});
+const PUBK=['name','short','note','idx','photo','juega','talla'],PRIVK=['rut','bday'];
+async function writeSplit(pid,ch){const a={},b={};for(const k in ch)(PRIVK.includes(k)?b:a)[k]=ch[k];
+ if(Object.keys(a).length)await setDoc(doc(fs,'profiles',pid),{...a,at:Date.now()},{merge:true});
+ if(Object.keys(b).length)await setDoc(doc(fs,'private',pid),{...b,at:Date.now()},{merge:true})}
+const mySave=ch=>{if(!me_pid)throw 0;return writeSplit(me_pid,ch)};
+const adminSave=(pid,ch)=>writeSplit(pid,ch);
+async function getCard(key){try{const s=await getDoc(doc(fs,'cards',key));return s.exists()?s.data():null}catch(e){return null}}
+const putCard=(key,img)=>setDoc(doc(fs,'cards',key),{img,at:Date.now()});
+// suscripciones
+onSnapshot(doc(fs,'state','main'),s=>{stateSeen=true;mode='vivo';if(s.exists()){try{const n=JSON.parse(s.data().json);if(!S||!isAdmin||(n.v||0)>=(S.v||0))S=n}catch(e){}}if(!S)S=blank();refresh();render();maybeLogin();if(isAdmin&&!s.exists())pushS()},()=>{mode='error';if(!S)S=blank();refresh();render()});
+onSnapshot(doc(fs,'state','history'),s=>{try{H=s.exists()?JSON.parse(s.data().json):{champs:[],ucor:[]}}catch(e){H={champs:[],ucor:[]}}if(S)render()},()=>{});
+onSnapshot(collection(fs,'profiles'),q=>{PUB={};q.forEach(d=>PUB[d.id]=d.data());if(S){refresh();render()}},()=>{});
+let unPriv=null,unSec=null;
+function privSubs(){if(canSeePriv()&&!unPriv)unPriv=onSnapshot(collection(fs,'private'),q=>{PRIV={};q.forEach(d=>PRIV[d.id]=d.data());if(S){refresh();render()}},()=>{});
+ if(!canSeePriv()&&unPriv){unPriv();unPriv=null;PRIV={}}
+ if(isAdmin&&!unSec)unSec=onSnapshot(collection(fs,'secrets'),q=>{SEC={};q.forEach(d=>SEC[d.id]=d.data());if(S&&tab==='admin')render()},()=>{});
+ if(!isAdmin&&unSec){unSec();unSec=null;SEC={}}}
+onAuthStateChanged(auth,async u=>{isAdmin=!!u&&!u.isAnonymous;me_pid=null;
+ if(u&&u.isAnonymous){try{const s=await getDoc(doc(fs,'sessions',u.uid));if(s.exists()&&IDS.includes(s.data().pid))me_pid=s.data().pid}catch(e){}}
+ if(isAdmin){try{const a=localStorage.getItem('plm-admin-pid');if(IDS.includes(a))me_pid=a}catch(e){}}
+ privSubs();if(S){refresh();render();maybeLogin()}});
+setTimeout(()=>{if(!S){mode='error';S=blank();refresh();render()}},12000);
+
+// ---------- simulación ----------
+const HC=(X,id)=>X.hcp&&X.hcp[id]!=null?X.hcp[id]:PM[id].hcp;
+const h9=(X,id)=>{const h=HC(X,id);return Math.sign(h)*Math.round(Math.abs(h)/2)};
+function simP(h,par){if(par===3&&Math.random()<.0015)return 1;const mu=.05+h/18*1.02,sd=.7+Math.max(0,h)*.012;return par+clamp(Math.round(mu+rn()*sd),par===5?-2:-1,4)}
+function simT(avg,par){if(par===3&&Math.random()<.004)return 1;return par+clamp(Math.round(-.42+avg*.03+rn()*.62),par===5?-2:-1,3)}
+function qStat(X,id){const h=h9(X,id),nets=[];let n=0,g=0,tp=0,gp=0;X.q[id].forEach((x,i)=>{if(x==null)return;n++;g+=x;gp+=x-SUR.par[i];const net=x-stk(h,SUR.si[i],9);nets[i]=net;tp+=net-SUR.par[i]});return{id,n,g,gp,tp,h,nets}}
+const sumN=(s,f)=>s.nets.slice(f).reduce((x,y)=>x+(y||0),0);
+const cmpQ=X=>(a,b)=>((b.n>0)-(a.n>0))||(a.tp-b.tp)||(a.n===9&&b.n===9?(sumN(a,3)-sumN(b,3)||sumN(a,6)-sumN(b,6)||sumN(a,8)-sumN(b,8)||X.coin[a.id]-X.coin[b.id]):0);
+const qRank=X=>IDS.map(i=>qStat(X,i)).sort(cmpQ(X));
+const qDone=X=>IDS.every(i=>X.q[i].every(x=>x!=null));
+const qStarted=X=>IDS.some(i=>X.q[i].some(x=>x!=null));
+function tieWhy(a,b){for(const [f,l] of [[3,'últimos 6'],[6,'últimos 3'],[8,'último hoyo']])if(sumN(a,f)!==sumN(b,f))return l;return'moneda'}
+const seedsOf=X=>X.seeds||IDS.slice().sort((a,b)=>HC(X,a)-HC(X,b)||IDS.indexOf(a)-IDS.indexOf(b)).slice(0,5);
+function project(X){const R=qRank(X),sd=seedsOf(X),ov=[...R.filter(s=>sd.includes(s.id)),...R.filter(s=>!sd.includes(s.id))].map(s=>s.id);return{ov,teams:SLOT.map(sl=>sl.map(k=>ov[k-1]))}}
+function drives(X,ids){const p3=[],o=[];SCR.par.forEach((x,i)=>(x===3?p3:o).push(i));const d=Array(18),ps=shuf([...ids]);p3.forEach((h,k)=>d[h]=ps[k]);const lo=[...ids].sort((a,b)=>HC(X,a)-HC(X,b)),pool=shuf([...ids,...ids,...ids,lo[0],lo[Math.random()<.6?0:1]]);o.forEach((h,k)=>d[h]=pool[k]);return d}
+function formTeams(X){X.seeds=seedsOf(X);const pr=project(X);X.overall=pr.ov;X.teams=pr.teams;X.drives=X.teams.map(ids=>drives(X,ids));X.s=X.teams.map(()=>Array(18).fill(null))}
+const tAvg=(X,ids)=>ids.reduce((x,i)=>x+HC(X,i),0)/4;
+function tStat(X,t){const ids=X.teams[t],avg=tAvg(X,ids),th=Math.round(avg/2);let n=0,g=0,tp=0,gp=0;X.s[t].forEach((x,i)=>{if(x==null)return;n++;g+=x;gp+=x-SCR.par[i];tp+=x-stk(th,SCR.si[i],18)-SCR.par[i]});const disc=(X.ba&&X.ba.win===t?1:0)+(X.fd&&X.fd.win===t?1:0);return{t,ids,avg,th,n,g,gp,tp:tp-disc,disc}}
+const sStarted=X=>X.s&&X.s.some(a=>a.some(x=>x!=null));
+const sDone=X=>X.s&&X.s.every(a=>a.every(x=>x!=null));
+const tRank=X=>X.teams.map((_,t)=>tStat(X,t)).sort((a,b)=>((b.n>0)-(a.n>0))||(a.tp-b.tp)||(X.po?(X.po.win===b.t)-(X.po.win===a.t):0)||a.t-b.t);
+function freeze(X){if(!X.hcp)X.hcp=Object.fromEntries(IDS.map(i=>[i,PM[i].hcp]))}
+function setQ(X,id,i,v){freeze(X);X.q[id][i]=v;if(v===1)X.aces.push({who:id,where:'Qualy, hoyo '+(i+1)+' Pacífico Sur'})}
+function setT(X,t,i,v){X.s[t][i]=v;const a=tAvg(X,X.teams[t]);
+ if(v===1)X.aces.push({who:X.drives[t][i],team:t,where:'Scramble, hoyo '+(i+1)});
+ if(i===5&&!X.bt[t])X.bt[t]={g:Math.random()<.78-a*.012,d:+Math.max(.3,(2.2+a*.3)*-Math.log(Math.random())).toFixed(1)};
+ if(i===10&&!X.ft[t])X.ft[t]={f:Math.random()<.82-a*.01,y:Math.round(262-a*1.6+rn()*16)};
+ if(!X.ba&&X.teams.every((_,k)=>X.bt[k])){let b=null;const h=[];X.teams.forEach((_,k)=>{const r=X.bt[k];if(r.g&&(!b||r.d<b.d)){b={t:k,d:r.d};h.push(k)}});X.ba={win:b?b.t:null,d:b&&b.d,h}}
+ if(!X.fd&&X.teams.every((_,k)=>X.ft[k])){let b=null;const h=[];X.teams.forEach((_,k)=>{const r=X.ft[k];if(r.f&&(!b||r.y>b.y)){b={t:k,y:r.y};h.push(k)}});X.fd={win:b?b.t:null,y:b&&b.y,h}}}
+function playoff(X){if(X.po||!sDone(X))return;const R=tRank(X),tied=R.filter(r=>r.tp===R[0].tp);if(tied.length<2){X.po={win:R[0].t,txt:[]};return}
+ const txt=[],net=tied.map(r=>({t:r.t,v:simT(r.avg,SCR.par[0])-stk(r.th,SCR.si[0],18)}));const best=Math.min(...net.map(x=>x.v));let left=net.filter(x=>x.v===best).map(x=>x.t);
+ txt.push('Hoyo de desempate: '+net.map(x=>tname(x.t)+' '+x.v+' neto').join(', ')+'.');
+ if(left.length>1){const w=Object.fromEntries(left.map(t=>[t,0]));for(let k=0;k<4;k++){const d=left.map(t=>({t,d:(5+HC(X,X.teams[t][k])*.4)*-Math.log(Math.random())}));d.sort((a,b)=>a.d-b.d);w[d[0].t]++}
+  txt.push('Match desde 100 yardas: '+left.map(t=>tname(t)+' '+w[t]).join(', ')+'.');const m=Math.max(...left.map(t=>w[t]));left=left.filter(t=>w[t]===m);
+  if(left.length>1){const t=left[Math.random()*left.length|0];txt.push('Putt de 5 metros (del 4° al 1°): lo embocó primero '+tname(t)+'.');left=[t]}}
+ X.po={win:left[0],txt}}
+function step(X){
+ if(!qDone(X)){let prev=99;X.groups.forEach(g=>{const n=Math.min(...g.ids.map(i=>X.q[i].filter(x=>x!=null).length));if(n<9&&n<prev)g.ids.forEach(i=>{if(X.q[i][n]==null)setQ(X,i,n,simP(HC(X,i),SUR.par[n]))});prev=n});return true}
+ if(!X.teams){formTeams(X);return true}
+ if(!sDone(X)){let prev=99;X.teams.forEach((ids,t)=>{const n=X.s[t].filter(x=>x!=null).length,k=X.s[t].findIndex(x=>x==null);if(k>=0&&n<prev)setT(X,t,k,simT(tAvg(X,ids),SCR.par[k]));prev=n});if(sDone(X))playoff(X);return true}
+ playoff(X);return false}
+
+// ---------- UI general ----------
+let tab='tabla',view='qualy',metric='neto',mv={},timer=null,ing={k:'q',id:'seba'},askedPub=false,loginShown=false;
+const TABS=[['tabla','Tabla'],['inscritos','Inscritos'],['ingresar','Ingresar'],['apuestas','Apuestas'],['campeones','Campeones'],['ucornianos','Ucornianos'],['admin','Admin']];
+const ini=n=>esc(String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+const av=(id,c='')=>{const p=PM[id];return`<span class="av ${c}">${p.photo?`<img src="${p.photo}" alt="">`:ini(p.name)}</span>`};
+function openDlg(t,sub,body,narrow){const d=$('#dlg');d.className=narrow?'n':'';d.innerHTML=`<div class="dh"><div><h3>${t}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="b" data-close>Cerrar</button></div><div class="db">${body}</div>`;if(!d.open)d.showModal();return d}
+$('#dlg').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#dlg').close()});
+const bdayTxt=b=>{if(!b)return'';const [y,m,d]=b.split('-').map(Number);return d+' de '+MESES[m-1]};
+const isBdayWeek=b=>{if(!b)return false;const [,m,d]=b.split('-').map(Number);return m===10&&d>=2&&d<=4};
+function phase(){if(!S)return'';if(!S.teams){const m=Math.max(...IDS.map(i=>S.q[i].filter(x=>x!=null).length));return m===0?'Antes de la Qualy':qDone(S)?'Qualy terminada':'Qualy en juego · hoyo '+m}
+ if(!sStarted(S))return'Equipos armados · Scramble por empezar';if(!sDone(S))return'Scramble en juego';return'Torneo terminado'}
+const arrow=k=>mv[k]>0?`<span class="up">▲${mv[k]}</span>`:mv[k]<0?`<span class="dn">▼${-mv[k]}</span>`:'';
+const tpc=x=>x<0?'tp num under':'tp num';
+
+function qBoard(){const R=qRank(S),done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
+ return`<div class="board scroll"><table><thead><tr><th>Pos</th><th>Jugador</th><th class="num">Hoyo</th><th class="num hide-s">${G?'Neto':'Gross'}</th><th class="num">${G?'Gross':'Neto'}</th><th></th></tr></thead><tbody>${R.map((r,i)=>{const p=PM[r.id],k=key(r),same=R.filter(x=>x.n&&key(x)===k);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';if(r.n&&!(done&&!G)&&same.length>1)pos='T'+pos;
+ const why=done&&!G&&i>0&&R[i-1].tp===r.tp?` · desempate ${tieWhy(R[i-1],r)}`:'';
+ return`<tr tabindex="0" data-p="${r.id}"><td class="pos">${pos}</td><td><div class="who">${av(r.id)}<div><span class="nm">${esc(p.name)}</span>${seedsOf(S).includes(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''}<div class="sm">HCP ${hc(HC(S,r.id))} · ${hc(r.h)} golpes en 9 hoyos${why}</div></div></div></td><td class="num">${r.n===9?'F':r.n||'–'}</td><td class="num hide-s">${r.n?(G?fmt(r.tp):r.g):'–'}</td><td class="${tpc(k)}">${r.n?fmt(k):'–'}</td><td class="mv">${arrow(r.id)}</td></tr>`}).join('')}</tbody></table></div>`}
+function sBoard(){if(!S.teams)return`<div class="card" style="margin-top:12px"><h3>El Scramble parte cuando termine la Qualy</h3><p>Los equipos se arman solos con las posiciones de la Qualy. La proyección está en Inscritos.</p></div>`;
+ const G=metric==='gross',R=tRank(S),done=sDone(S),key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
+ return`<div class="board scroll"><table><thead><tr><th>Pos</th><th>Equipo</th><th class="num">Hoyo</th><th class="num hide-s">${G?'Neto':'Gross'}</th><th class="num">${G?'Gross':'Neto'}</th><th></th></tr></thead><tbody>${R.map((r,i)=>{const k=key(r);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';
+ return`<tr tabindex="0" data-t="${r.t}"><td class="pos">${pos}</td><td><div class="who"><span class="stackav">${r.ids.map(id=>av(id,'s')).join('')}</span><div><span class="nm">${tname(r.t)}</span>${done&&!G&&i===0?'<span class="tag">Campeón</span>':''}<div class="sm">${r.ids.map(id=>esc(PM[id].short)).join(' · ')}</div><div class="sm">HCP equipo ${r.th} (50% de ${r.avg.toFixed(2).replace('.',',')})${r.disc?` · −${r.disc} por premios`:''}</div></div></div></td><td class="num">${r.n===18?'F':r.n||'–'}</td><td class="num hide-s">${r.n?(G?fmt(r.tp):r.g):'–'}</td><td class="${tpc(k)}">${r.n?fmt(k):'–'}</td><td class="mv">${arrow('t'+r.t)}</td></tr>`}).join('')}</tbody></table></div>${S.po&&S.po.txt.length?`<p class="hint"><b>Desempate:</b> ${esc(S.po.txt.join(' '))}</p>`:''}`}
+function premios(){const R=qRank(S),qd=qDone(S),done=sDone(S);let ch='';
+ if(S.s){let worst=null,list=[];S.s.forEach((a,t)=>{const th=Math.round(tAvg(S,S.teams[t])/2);a.forEach((x,i)=>{if(x==null)return;const v=x-stk(th,SCR.si[i],18)-SCR.par[i];if(worst==null||v>worst){worst=v;list=[]}if(v===worst)list.push(tname(t)+' en el hoyo '+(i+1))})});if(worst!=null)ch=`<b>${fmt(worst)} neto</b>: ${list.join(', ')}`}
+ const hist=h=>h&&h.length?`<p class="note">La marca pasó por: ${h.map(tname).join(' → ')}</p>`:'';const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
+ return`<div class="grid">${card('Ganador de la Qualy',qd?`<p><b>${esc(PM[R[0].id].name)}</b>, ${fmt(R[0].tp)} neto (${R[0].g} gross).</p>`:'<p class="sm">Se define al terminar la Qualy.</p>')}
+ ${card('Equipo campeón',done?(()=>{const w=tRank(S)[0];return`<p><b>${tname(w.t)}</b>, ${fmt(w.tp)} neto: ${w.ids.map(i=>esc(PM[i].name)).join(', ')}.</p><p class="note">Sus nombres quedan grabados en la Copa PL (12ª edición).</p>`})():'<p class="sm">Se define al terminar el Scramble.</p>')}
+ ${card('Best Approach · hoyo 6 Andes Pro',S.ba?(S.ba.win==null?'<p>Ningún equipo dejó la bola en el green.</p>':`<p><b>${tname(S.ba.win)}</b> a ${String(S.ba.d).replace('.',',')} m. Gana un golpe de descuento.</p>`)+hist(S.ba.h):'<p class="sm">Pendiente. Solo dentro del green · requisito Jäger.</p>')}
+ ${card('Fairest Drive · hoyo 2 Pacífico Norte',S.fd?(S.fd.win==null?'<p>Ningún equipo quedó en el fairway.</p>':`<p><b>${tname(S.fd.win)}</b> con ${S.fd.y} yardas en el fairway. Gana un golpe de descuento.</p>`)+hist(S.fd.h):'<p class="sm">Pendiente · requisito Jäger.</p>')}
+ ${card('Chacal',ch?`<p>${ch}</p><p class="note">Peor score neto sobre par en un hoyo del Scramble${done?'':' (hasta ahora)'}.</p>`:'<p class="sm">Se calcula durante el Scramble.</p>')}
+ ${card('Hoyo en 1',S.aces.length?S.aces.map(a=>`<p><b>${esc(PM[a.who]?.name||'')}</b>${a.team!=null?' ('+tname(a.team)+')':''} · ${esc(a.where)}. Pozo: $10.000 por jugador.</p>`).join(''):'<p class="sm">Nadie todavía. Si pasa, cada jugador pone $10.000 para el pozo.</p>')}</div>`}
+function bases(){return`<details><summary>Bases del torneo</summary><ul class="rules"><li>Qualy medal play al neto, full handicap, 9 hoyos de la Cancha Sur (Pacífico Sur). Empates: últimos 6, 3 y 1 hoyos; luego moneda.</li><li>Los 5 HCP más bajos son cabezas de serie (uno por equipo), ordenados 1° a 5° por su Qualy.</li><li>Scramble de 5 equipos de 4 en Andes Pro + Pacífico Norte, al neto con el 50% del promedio de los handicaps.</li><li>Cada jugador pone al menos 4 salidas, una en un par 3.</li><li>Best Approach (hoyo 6 Andes Pro, solo en green) y Fairest Drive (hoyo 2 Pacífico Norte) dan un golpe de descuento. Requisito Jäger.</li><li>Empate en el Scramble: 1 hoyo de desempate, match desde 100 yardas, putt de 5 metros.</li><li>Sour o destilado obligatorio en la pasada y 2 cervezas por vuelta: lo fiscaliza el Comité.</li><li>Inscripción $85.000 por persona.</li></ul>
+ <p class="note">Supuestos: ventajas de Pacífico Sur estimadas por largo de hoyo; full handicap en 9 hoyos = mitad del HCP; HCP de juego = índice redondeado, congelado al primer golpe de la Qualy.</p></details>`}
+function tablaView(){return`<div class="status"><span class="chip ${timer?'live':''}"><span class="dot"></span>${timer?'En vivo · ':''}${phase()}</span><span class="seg" role="group"><button aria-pressed="${view==='qualy'}" data-v="qualy">Qualy</button><button aria-pressed="${view==='scramble'}" data-v="scramble">Scramble</button></span><span class="seg" role="group"><button aria-pressed="${metric==='neto'}" data-m="neto">Neto</button><button aria-pressed="${metric==='gross'}" data-m="gross">Gross</button></span></div>`+(view==='qualy'?qBoard():sBoard())+`<p class="hint">Toca un ${view==='qualy'?'jugador':'equipo'} para ver su tarjeta. El neto descuenta el handicap en proporción a los hoyos jugados; las flechas muestran cuántos puestos subió o bajó en su último hoyo.</p><h2>Premios</h2>${premios()}${bases()}`}
+
+// ---------- tarjetas y perfiles ----------
+function mark(g,par){const d=g-par;return d<=-1?`<span class="ring">${g}</span>`:d>=2?`<span class="sq">${g}</span>`:g}
+function profileBlock(id){const p=PM[id];return`<div class="who" style="margin-bottom:12px">${av(id,'l')}<div><div class="nm">${esc(p.name)} <span class="sm">(${esc(p.short)})</span></div><div class="sm">${p.rut?'RUT '+esc(p.rut):'RUT visible al entrar'}</div><div class="sm">Índice ${String(p.idx).replace('.',',')} · HCP ${hc(p.hcp)}${p.bday?' · Cumpleaños '+bdayTxt(p.bday):''}</div>${p.note?`<div class="sm">${esc(p.note)}</div>`:''}</div></div>`}
+async function cardPhoto(key){const d=await getCard(key);const el=$('#cardPh');if(el&&d&&okPhoto(d.img))el.innerHTML=`<h3 style="margin:14px 0 4px">Foto de la tarjeta física</h3><img class="photo" src="${d.img}" alt="Foto de la tarjeta física">`}
+function pCard(id){const p=PM[id],r=qStat(S,id),h=r.h,hs=[...Array(9).keys()];
+ openDlg(esc(p.name),`Qualy · Pacífico Sur · HCP ${hc(HC(S,id))} → ${hc(h)} golpes en 9 hoyos`,profileBlock(id)+`<div class="scroll"><table class="sc"><tr><th>Hoyo</th>${hs.map(i=>`<th>${i+1}</th>`).join('')}<th>Tot</th></tr><tr class="bd"><td>Par</td>${hs.map(i=>`<td>${SUR.par[i]}</td>`).join('')}<td>36</td></tr><tr class="bd"><td>Yardas</td>${hs.map(i=>`<td>${SUR.yd[i]}</td>`).join('')}<td>${SUR.yd.reduce((a,b)=>a+b)}</td></tr><tr class="bd"><td>Ventaja</td>${hs.map(i=>`<td>${SUR.si[i]}</td>`).join('')}<td></td></tr><tr><td>Gross</td>${hs.map(i=>{const g=S.q[id][i];return`<td>${g==null?'':mark(g,SUR.par[i])}</td>`}).join('')}<td>${r.n?r.g:''}</td></tr><tr class="bd"><td>Golpes</td>${hs.map(i=>{const s=stk(h,SUR.si[i],9);return`<td>${s>0?'•'.repeat(s):s<0?'+'+(-s):''}</td>`}).join('')}<td>${hc(h)}</td></tr><tr><td>Neto</td>${hs.map(i=>`<td>${r.nets[i]??''}</td>`).join('')}<td>${r.n?r.g-hs.filter(i=>S.q[id][i]!=null).reduce((x,i)=>x+stk(h,SUR.si[i],9),0):''}</td></tr></table></div><p class="note">Círculo rojo: bajo par. Cuadrado: doble bogey o peor. Los puntos marcan dónde recibe golpe.</p><div id="cardPh"></div>`);cardPhoto('q-'+id)}
+const tName2=t=>tname(t)+' · '+S.teams[t].map(i=>esc(PM[i].short)).join(', ');
+function tCard(t){const r=tStat(S,t),hs=[...Array(18).keys()],cnt={},p3={};r.ids.forEach(i=>{cnt[i]=0;p3[i]=0});S.drives[t].forEach((i,h)=>{if(S.s[t][h]!=null){cnt[i]++;if(SCR.par[h]===3)p3[i]++}});
+ const half=(a,b,lab)=>`<div class="scroll" style="margin-bottom:12px"><table class="sc"><tr><th>${lab}</th>${hs.slice(a,b).map(i=>`<th>${i-a+1}</th>`).join('')}<th>Tot</th></tr><tr class="bd"><td>Par</td>${hs.slice(a,b).map(i=>`<td>${SCR.par[i]}</td>`).join('')}<td>36</td></tr><tr class="bd"><td>Ventaja</td>${hs.slice(a,b).map(i=>`<td>${SCR.si[i]}</td>`).join('')}<td></td></tr><tr><td>Gross</td>${hs.slice(a,b).map(i=>{const g=S.s[t][i];return`<td>${g==null?'':mark(g,SCR.par[i])}</td>`}).join('')}<td>${hs.slice(a,b).reduce((x,i)=>x+(S.s[t][i]||0),0)||''}</td></tr><tr class="bd"><td>Golpes</td>${hs.slice(a,b).map(i=>{const s=stk(r.th,SCR.si[i],18);return`<td>${s>0?'•'.repeat(s):''}</td>`}).join('')}<td></td></tr><tr><td>Salida</td>${hs.slice(a,b).map(i=>`<td class="sm">${S.s[t][i]==null?'':esc(PM[S.drives[t][i]].short.split(' ')[0])}</td>`).join('')}<td></td></tr></table></div>`;
+ openDlg(tName2(t),`Scramble · Neto ${r.n?fmt(r.tp):'–'} · HCP equipo ${r.th}`,half(0,9,'Andes Pro')+half(9,18,'Pacífico N.')+`<h3 style="margin:6px 0">Salidas por jugador</h3>${r.ids.map(i=>`<div class="row"><span class="who">${av(i,'s')} ${esc(PM[i].name)}</span><span class="num">${cnt[i]} salidas · ${p3[i]?'par 3 ✓':'falta par 3'}${sDone(S)?(cnt[i]>=4&&p3[i]?' · cumple':' · NO cumple'):''}</span></div>`).join('')}<p class="note">Mínimo 4 salidas por jugador y al menos una en un par 3.</p><div id="cardPh"></div>`);cardPhoto('t-'+t)}
+
+// ---------- inscritos ----------
+function inscritos(){const me=myPid();const pr=S.teams?{teams:S.teams,ov:S.overall}:project(S);const pos=id=>pr.ov.indexOf(id)+1;const gOf=id=>S.groups.find(g=>g.ids.includes(id));
+ return`<h2>Inscritos</h2><p class="hint" style="margin-top:0">20 jugadores. Toca uno para ver su perfil y su tarjeta.${me?'':' Si eres uno de ellos, toca Entrar con tu nombre y PIN para subir tu foto.'}</p><div class="grid">${IDS.map(id=>{const p=PM[id];return`<div class="card prow" role="button" tabindex="0" data-p="${id}"><div class="who">${av(id,'l')}<div><div class="nm">${esc(p.name)}${id===me?'<span class="tag">Tú</span>':''}${isBdayWeek(p.bday)?'<span class="tag">Cumpleañero</span>':''}</div><div class="sm">${p.rut?'RUT '+esc(p.rut):'RUT visible al entrar'}</div><div class="sm">Índice ${String(p.idx).replace('.',',')} · HCP ${hc(p.hcp)} · Grupo ${gOf(id)?.n??'–'}</div><div class="sm">${p.bday?'Cumpleaños '+bdayTxt(p.bday):'Sin cumpleaños'}${p.talla?' · Polera '+esc(p.talla):''}${p.juega==='no'?' · No juega':''}</div></div></div></div>`}).join('')}</div>
+ <h2>Grupos de salida · Qualy</h2><p class="hint" style="margin-top:0">${S.groups.some((g,i)=>g.n!==PDF_GROUPS[i].n||g.ids.join()!==PDF_GROUPS[i].ids.join())?'Grupos sorteados por el administrador.':'Grupos del PDF de salidas.'} Horarios por confirmar con el club.</p><div class="grid">${S.groups.map((g,k)=>`<div class="card"><h3>Grupo ${g.n}${k===0?' · sale primero':''}</h3>${g.ids.map(i=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} ${esc(PM[i].name)}${seedsOf(S).includes(i)?'<span class="tag">CS</span>':''}</span><span class="num sm">HCP ${hc(HC(S,i))}</span></div>`).join('')}</div>`).join('')}</div>
+ <h2>Equipos del Scramble</h2><p class="hint" style="margin-top:0">${S.teams?'Armados con el resultado de la Qualy.':'Proyección con la tabla actual; se arman al terminar la Qualy.'}</p><div class="grid">${pr.teams.map((ids,t)=>`<div class="card"><h3>${tname(t)}</h3>${ids.map((i,k)=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} ${k+1}° ronda · <b>${pos(i)}°</b> ${esc(PM[i].name)}</span><span class="num sm">HCP ${hc(HC(S,i))}</span></div>`).join('')}<div class="row"><span class="sm">HCP equipo (50% de ${tAvg(S,ids).toFixed(2).replace('.',',')})</span><b class="num">${Math.round(tAvg(S,ids)/2)}</b></div></div>`).join('')}</div>`}
+
+// ---------- ingresar ----------
+function ingresar(){if(!isAdmin)return`<h2>Ingresar</h2><div class="card"><p>Solo el administrador anota scores. Si eres jugador, entra con tu nombre y PIN para editar tu perfil.</p></div>`;
+ if(!S.teams)ing.k='q';if(ing.k==='q'&&!PM[ing.id])ing.id='seba';if(ing.k==='s'&&!(+ing.id>=0&&+ing.id<5))ing.id='0';const isQ=ing.k==='q',arr=isQ?S.q[ing.id]:S.s[+ing.id],par=isQ?SUR.par:SCR.par;
+ const opts=isQ?IDS.map(i=>`<option value="${i}" ${i===ing.id?'selected':''}>${esc(PM[i].name)}</option>`).join(''):S.teams.map((_,t)=>`<option value="${t}" ${String(t)===String(ing.id)?'selected':''}>${tName2(t)}</option>`).join('');
+ return`<h2>Ingresar scores</h2><p class="hint" style="margin-top:0">Golpes gross hoyo a hoyo. Lo que quede vacío lo completa la simulación.</p><div class="card"><div class="form"><label>Competencia<select id="iK"><option value="q" ${isQ?'selected':''}>Qualy (jugador)</option><option value="s" ${!isQ?'selected':''} ${S.teams?'':'disabled'}>Scramble (equipo)</option></select></label><label>${isQ?'Jugador':'Equipo'}<select id="iId">${opts}</select></label></div>
+ <div class="holes">${arr.map((v,i)=>`<label>H${i+1} · par ${par[i]}<input inputmode="numeric" type="number" min="1" max="15" id="h${i}" value="${v??''}"></label>`).join('')}</div>
+ <div class="form" style="margin-top:14px"><button class="b2 p" id="iSave">Guardar</button><button class="b2" id="iClr">Vaciar tarjeta</button><button class="b2" id="iPh">Foto de la tarjeta física</button></div></div>`}
+function bindIng(){if(!isAdmin)return;$('#iK').onchange=e=>{ing.k=e.target.value;ing.id=ing.k==='q'?'seba':'0';render()};$('#iId').onchange=e=>{ing.id=e.target.value;render()};
+ const go=clear=>{const isQ=ing.k==='q',n=isQ?9:18;for(let i=0;i<n;i++){const raw=$('#h'+i).value,v=clear||raw===''?null:clamp(parseInt(raw,10)||1,1,15);if(isQ){S.q[ing.id][i]=null;if(v!=null)setQ(S,ing.id,i,v)}else{const t=+ing.id;if(v==null)S.s[t][i]=null;else setT(S,t,i,v)}}
+  if(isQ&&S.teams&&!sStarted(S)){S.teams=null;S.overall=null;S.seeds=null}if(qDone(S)&&!S.teams)formTeams(S);if(!isQ){S.po=null;if(sDone(S))playoff(S)}pushS();render();toast(clear?'Tarjeta vaciada':'Guardado')};
+ $('#iSave').onclick=()=>go(false);$('#iClr').onclick=()=>go(true);
+ $('#iPh').onclick=()=>photoPicker('Foto de la tarjeta física',800,async img=>{const key=(ing.k==='q'?'q-':'t-')+ing.id;try{await putCard(key,img);toast('Foto guardada')}catch(e){toast('No se pudo guardar la foto')}})}
+
+// ---------- fotos ----------
+let photoCb=null,photoMax=160;
+function photoPicker(title,max,cb){photoCb=cb;photoMax=max;openDlg(title,'',`<div class="form"><button class="b2 p" id="phCam">Tomar foto</button><button class="b2" id="phGal">Elegir de la galería</button><button class="b2" data-close>Cancelar</button></div><div id="phPrev"></div>`,true);
+ $('#phCam').onclick=()=>$('#fCam').click();$('#phGal').onclick=()=>$('#fGal').click()}
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');const w=Math.round(im.width*s),h=Math.round(im.height*s);
+ if(max<=200){const m=Math.min(im.width,im.height);c.width=c.height=max;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,max,max)}else{c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h)}
+ URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',max<=200?.82:.6))};im.onerror=rej;im.src=u})}
+for(const f of ['#fCam','#fGal'])$(f).onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file||!photoCb)return;try{const img=await shrink(file,photoMax);const prev=$('#phPrev');if(prev)prev.innerHTML=`<img class="photo" src="${img}" alt="Vista previa" style="max-width:${photoMax<=200?'140px':'100%'}"><div class="form" style="margin-top:10px"><button class="b2 p" id="phOk">Guardar foto</button><button class="b2" id="phAgain">Otra foto</button><button class="b2" data-close>Cancelar</button></div>`;
+ $('#phOk').onclick=async()=>{const cb=photoCb;$('#dlg').close();await cb(img)};$('#phAgain').onclick=()=>$('#fGal').click()}catch(err){toast('No se pudo leer la imagen')}};
+
+// ---------- login y perfil ----------
+let pickSel=null;
+function maybeLogin(){if(loginShown||myPid()||isAdmin||!S)return;let dis=false;try{dis=localStorage.getItem('plm-ver-tabla')==='1'}catch(e){}if(dis)return;loginShown=true;loginDlg()}
+function loginDlg(){
+ openDlg('¿Quién eres?','Elige tu nombre y escribe el PIN que te mandó el administrador.',`<div class="pick">${IDS.map(id=>`<button data-pick="${id}" aria-pressed="${pickSel===id}">${av(id,'s')}<span>${esc(PM[id].name)}</span></button>`).join('')}</div>
+ ${isAdmin?'':`<label style="max-width:200px">PIN<input class="in" id="lgPin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="4 dígitos"></label>`}
+ <div class="form" style="margin-top:12px"><button class="b2 p" id="lgOk" ${pickSel?'':'disabled'}>Confirmar</button><button class="b2" id="lgView">Solo quiero ver la tabla</button>${isAdmin?'':'<button class="b2" id="lgAdm">Soy el administrador</button>'}</div>`,true);
+ $('#dlg').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const pin=$('#lgPin')?.value||'';pickSel=b.dataset.pick;loginDlg();if($('#lgPin')){$('#lgPin').value=pin;$('#lgPin').focus()}});
+ $('#lgView').onclick=()=>{try{localStorage.setItem('plm-ver-tabla','1')}catch(e){}$('#dlg').close()};
+ if($('#lgAdm'))$('#lgAdm').onclick=adminLoginDlg;
+ $('#lgOk').onclick=async()=>{const pid=pickSel;if(!pid)return;
+  if(isAdmin){try{localStorage.setItem('plm-admin-pid',pid)}catch(e){}me_pid=pid;$('#dlg').close();render();return}
+  const pin=($('#lgPin').value||'').trim();if(!/^\d{4,6}$/.test(pin))return toast('Escribe tu PIN');
+  try{if(!auth.currentUser)await signInAnonymously(auth);const uid=auth.currentUser.uid;try{await deleteDoc(doc(fs,'sessions',uid))}catch(e){}
+   await setDoc(doc(fs,'sessions',uid),{pid,pin,at:Date.now()});me_pid=pid;privSubs();$('#dlg').close();refresh();render();toast('Listo, entraste como '+PM[pid].name);setTimeout(()=>myProfileDlg(),400)}
+  catch(e){toast('PIN incorrecto. Pídeselo al administrador.')}}}
+function adminLoginDlg(){openDlg('Administrador','Entra con el correo y la clave de administrador.',`<form id="admF"><div class="grid" style="grid-template-columns:1fr;gap:10px"><label>Correo<input class="in" type="email" id="aE" autocomplete="username" required></label><label>Clave<input class="in" type="password" id="aP" autocomplete="current-password" required></label></div><div class="form" style="margin-top:12px"><button class="b2 p" type="submit">Entrar</button><button class="b2" type="button" data-close>Cancelar</button></div></form>`,true);
+ $('#admF').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$('#aE').value.trim(),$('#aP').value);$('#dlg').close();tab='admin';toast('Entraste como administrador')}catch(err){toast('Correo o clave incorrecta')}}}
+async function logout(){try{const u=auth.currentUser;if(u&&u.isAnonymous){try{await deleteDoc(doc(fs,'sessions',u.uid))}catch(e){}}try{localStorage.removeItem('plm-admin-pid')}catch(e){}await signOut(auth)}catch(e){}me_pid=null;isAdmin=false;privSubs();$('#dlg').close();refresh();render();toast('Saliste')}
+function catOf(pid){const r=IDS.slice().sort((a,b)=>PM[a].idx-PM[b].idx||IDS.indexOf(a)-IDS.indexOf(b)).indexOf(pid)+1;return{c:'ABCD'[Math.min(3,Math.floor((r-1)/5))],r}}
+function teamOf(pid){if(!S.teams)return null;const t=S.teams.findIndex(ids=>ids.includes(pid));return t<0?null:t}
+function myProfileDlg(){const pid=myPid();if(!pid)return loginDlg();const p=PM[pid],ct=catOf(pid),t=teamOf(pid),g=S.groups.find(x=>x.ids.includes(pid)),locked=!!S.hcp;
+ const seg=(name,opts,cur)=>`<span class="seg" role="group">${opts.map(([v,l])=>`<button aria-pressed="${cur===v}" data-${name}="${v}">${l}</button>`).join('')}</span>`;
+ const d=openDlg('Mi perfil','',`<div class="pf"><span class="av xl">${p.photo?`<img src="${p.photo}" alt="">`:ini(p.name)}</span><h3>${esc(p.name)}</h3>
+ <p class="sm">${p.rut?'RUT '+esc(p.rut):'RUT visible al entrar'} · Categoría ${ct.c} (puesto ${ct.r} por índice)${t!=null?' · '+tname(t):''} · sale en Grupo ${g?g.n:'–'}${p.note?' · '+esc(p.note):''}</p>
+ <label class="lab">Mi índice</label>${locked?`<p><b>${String(p.idx).replace('.',',')}</b></p><p class="sm">El torneo ya comenzó: solo el administrador puede cambiarlo.</p>`:`<input class="in" type="number" step="0.1" min="-10" max="54" id="mI" value="${p.idx}" style="width:120px;text-align:center">`}
+ <label class="lab">Mi cumpleaños</label><input class="in" type="date" id="mB" value="${esc(p.bday)}">
+ <span class="lab">¿Juegas la próxima fecha?</span>${seg('juega',[['si','Sí, juego'],['no','No juego']],p.juega||'si')}
+ <span class="lab">Talla de polera</span>${seg('talla',[['S','S'],['M','M'],['L','L'],['XL','XL'],['XXL','XXL']],p.talla)}
+ <p class="sm">Así te ven los demás en la tabla y en tu equipo.</p>
+ <div class="form"><button class="b2 p" id="mPh">Cambiar mi foto</button><button class="b2" data-close>Cerrar</button></div>
+ <p style="margin-top:14px"><button class="lnk" id="mOut" style="color:var(--green2)">No soy yo · Salir</button></p></div>`,true);
+ const save=async ch=>{try{await mySave(ch);toast('Guardado')}catch(e){toast('No se pudo guardar')}setTimeout(myProfileDlg,250)};
+ d.querySelectorAll('[data-juega]').forEach(b=>b.onclick=()=>save({juega:b.dataset.juega}));
+ d.querySelectorAll('[data-talla]').forEach(b=>b.onclick=()=>save({talla:b.dataset.talla}));
+ if($('#mI'))$('#mI').onchange=e=>{const i=parseFloat(e.target.value);if(Number.isFinite(i))save({idx:clamp(Math.round(i*10)/10,-10,54)})};
+ $('#mB').onchange=e=>save({bday:e.target.value});
+ $('#mPh').onclick=()=>photoPicker('Cambiar mi foto',160,async img=>{try{await mySave({photo:img});toast('Foto guardada')}catch(e){toast('No se pudo guardar la foto')}setTimeout(myProfileDlg,300)});
+ $('#mOut').onclick=logout}
+function profileDlg(pidArg){if(!pidArg||!isAdmin)return myProfileDlg();const admin=isAdmin&&!!pidArg,pid=pidArg||myPid();if(!pid)return loginDlg();const p=PM[pid];
+ openDlg(admin?'Editar jugador':'Mi perfil',admin?esc(p.name):'Solo puedes cambiar tu foto, tu cumpleaños y tu índice.',`<div class="who" style="margin-bottom:14px">${av(pid,'l')}<div><div class="nm">${esc(p.name)}</div><div class="sm">${p.rut?'RUT '+esc(p.rut):'RUT visible al entrar'}</div><button class="b2" id="pfPh" style="margin-top:8px">Subir ${admin?'foto':'mi foto'}</button></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
+ ${admin?`<label>Nombre<input class="in" id="pfName" value="${esc(p.name)}" maxlength="60"></label><label>Apodo<input class="in" id="pfShort" value="${esc(p.short)}" maxlength="24"></label><label>RUT<input class="in" id="pfRut" value="${esc(p.rut)}" maxlength="14"></label><label>Nota<input class="in" id="pfNote" value="${esc(p.note)}" maxlength="40"></label>`:''}
+ <label>Fecha de cumpleaños<input class="in" type="date" id="pfB" value="${esc(p.bday)}"></label>${admin?`<label>¿Juega?<select id="pfJ"><option value="si" ${p.juega!=='no'?'selected':''}>Sí</option><option value="no" ${p.juega==='no'?'selected':''}>No</option></select></label><label>Talla<select id="pfT">${['','S','M','L','XL','XXL'].map(v=>`<option ${p.talla===v?'selected':''}>${v}</option>`).join('')}</select></label>`:''}<label>Índice<input class="in" type="number" step="0.1" min="-10" max="54" id="pfI" value="${p.idx}"></label></div>
+ <div class="form" style="margin-top:14px"><button class="b2 p" id="pfSave">Guardar</button></div>
+ ${S.hcp?'<p class="note">La Qualy ya partió: un índice nuevo se usa cuando el admin reinicie el torneo.</p>':''}`,true);
+ const savePhoto=async img=>{try{if(admin)await adminSave(pid,{photo:img});else await mySave({photo:img});toast('Foto guardada')}catch(e){toast('No se pudo guardar la foto')}};
+ $('#pfPh').onclick=()=>photoPicker(admin?'Foto de '+esc(p.short):'Subir mi foto',160,async img=>{await savePhoto(img);setTimeout(()=>profileDlg(pidArg),300)});
+ $('#pfSave').onclick=async()=>{const b=$('#pfB').value,i=parseFloat($('#pfI').value);const ch={};if(b!==p.bday)ch.bday=b;if(Number.isFinite(i)&&i!==p.idx)ch.idx=clamp(Math.round(i*10)/10,-10,54);
+  if(admin){for(const [k,el] of [['name','#pfName'],['short','#pfShort'],['rut','#pfRut'],['note','#pfNote'],['juega','#pfJ'],['talla','#pfT']]){const v=$(el).value.trim();if(v!==(p[k]||''))ch[k]=v}}
+  if(!Object.keys(ch).length){$('#dlg').close();return}try{admin?await adminSave(pid,ch):await mySave(ch);$('#dlg').close();toast('Perfil guardado')}catch(e){toast('No se pudo guardar')}};}
+ 
+
+// ---------- apuestas ----------
+let odds=null;
+function calcOdds(){const N=1000,qw={},ch={},tw=[0,0,0,0,0];IDS.forEach(i=>{qw[i]=0;ch[i]=0});const base=JSON.stringify(S);
+ for(let k=0;k<N;k++){const X=JSON.parse(base);freeze(X);while(step(X));qw[qRank(X)[0].id]++;const w=tRank(X)[0].t;X.teams[w].forEach(i=>ch[i]++);if(S.teams)tw[w]++}odds={N,qw,ch,tw,v:S.v}}
+function apuestas(){if(!odds||odds.v!==S.v)calcOdds();const {N,qw,ch,tw}=odds;
+ const bars=(o,lab)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).filter(([,v])=>v>0).slice(0,10).map(([k,v])=>`<div class="pr"><span>${lab(k)}</span><span class="bar"><i style="width:${(v/N*100).toFixed(1)}%"></i></span><b class="num">${(v/N*100).toFixed(0)}%</b><span class="num sm">${(N/v).toFixed(1).replace('.',',')}</span></div>`).join('');
+ return`<h2>Apuestas</h2><p class="hint" style="margin-top:0">Probabilidad y cuota (cuánto paga cada $1) según ${N.toLocaleString('es-CL')} simulaciones desde el estado actual del torneo.</p><div class="grid"><div class="card"><h3>Ganador de la Qualy</h3>${bars(qw,k=>esc(PM[k].name))}</div>${S.teams?`<div class="card"><h3>Campeón del Scramble</h3>${bars(Object.fromEntries(tw.map((v,t)=>[t,v])),t=>tname(+t))}</div>`:`<div class="card"><h3>Nombre en la Copa</h3>${bars(ch,k=>esc(PM[k].name))}<p class="note">Antes de armar equipos: probabilidad de quedar en el equipo campeón.</p></div>`}</div><div class="form" style="margin-top:14px"><button class="b2" id="bOdds">Recalcular</button></div>`}
+
+// ---------- campeones / ucornianos ----------
+function histList(list,empty,label){return list.length?`<div class="grid">${list.map((h,i)=>`<div class="card"><h3>${esc(h.ed)} · ${esc(h.year)}</h3><p>${label}: <b>${esc(h.team||'')}</b></p>${h.qualy?`<p class="sm">Ganador de la Qualy: ${esc(h.qualy)}</p>`:''}${isAdmin?`<button class="b2 d" data-delh="${i}">Borrar</button>`:''}</div>`).join('')}</div>`:`<div class="card"><p>${empty}</p></div>`}
+function addForm(kind){return isAdmin?`<details><summary>Agregar edición anterior</summary><div class="form" style="margin-top:10px"><label>Edición<input class="in" id="hEd" placeholder="XI°" maxlength="10"></label><label>Año<input class="in" id="hY" inputmode="numeric" maxlength="4"></label><label style="flex:1 1 260px">${kind==='champs'?'Equipo campeón':'Ucornianos'}<input class="in" id="hT" maxlength="160"></label>${kind==='champs'?'<label>Ganador Qualy<input class="in" id="hQ" maxlength="60"></label>':''}<button class="b2 p" id="hAdd" data-kind="${kind}">Agregar</button></div></details>`:''}
+function campeones(){const cur=S.s&&sDone(S)&&!S.pub?(()=>{const w=tRank(S)[0];return`<div class="card" style="margin-bottom:14px"><h3>Campeón XII° edición (por publicar)</h3><p>${tname(w.t)}: ${w.ids.map(i=>esc(PM[i].name)).join(', ')}</p></div>`})():'';
+ return`<h2>Campeones</h2><p class="hint" style="margin-top:0">Los nombres grabados en la Copa PL.</p>${cur}${histList(H.champs,'Todavía no hay campeones cargados. El administrador los publica al terminar el torneo o agrega ediciones anteriores.','Equipo')}${addForm('champs')}`}
+function ucornianos(){const cur=S.s&&sDone(S)&&!S.pub?(()=>{const w=tRank(S).at(-1);return`<div class="card" style="margin-bottom:14px"><h3>Candidatos XII° edición</h3><p>${tname(w.t)}: ${w.ids.map(i=>esc(PM[i].name)).join(', ')}</p></div>`})():'';
+ return`<h2>Ucornianos</h2><p class="hint" style="margin-top:0">El último equipo del Scramble de cada edición.</p>${cur}${histList(H.ucor,'Todavía no hay ucornianos registrados.','Equipo')}${addForm('ucor')}`}
+function publishDlg(){if(!isAdmin||askedPub||!S.s||!sDone(S)||S.pub)return;askedPub=true;
+ openDlg('Torneo terminado','','<p>El torneo terminó. ¿Quieres agregar al campeón y a los ucornianos a sus pestañas?</p><div class="form"><button class="b2 p" id="pubOk">Publicar</button><button class="b2" data-close>Ahora no</button></div>',true);
+ $('#pubOk').onclick=async()=>{const R=tRank(S),w=R[0],l=R.at(-1),q=qRank(S)[0];const nm=ids=>ids.map(i=>PM[i].name).join(', ');H.champs.unshift({ed:'XII°',year:'2026',team:nm(w.ids),qualy:PM[q.id].name});H.ucor.unshift({ed:'XII°',year:'2026',team:nm(l.ids)});S.pub=true;try{await pushH()}catch(e){toast('No se pudo publicar')}pushS();$('#dlg').close();toast('Publicado');render()}}
+
+// ---------- admin ----------
+function adminView(){if(!isAdmin)return`<h2>Admin</h2><div class="card"><p>Esta sección es solo para el administrador del torneo.</p><button class="b2" id="admLogin">Soy el administrador</button></div>`;
+ return`<h2>Admin</h2><div class="form" style="margin-bottom:12px"><button class="b2" id="admMe">${me_pid?'Jugando como '+esc(PM[me_pid].short):'Elegir mi jugador'}</button><button class="b2" id="admOut">Salir de admin</button></div>
+ <div class="grid"><div class="card"><h3>Simulación</h3><p class="sm">${phase()}</p><div class="form"><button class="b2 p" id="bLive">${timer?'Pausar':'Simular en vivo'}</button><button class="b2" id="bStep">Siguiente hoyo</button><button class="b2" id="bAll">Simular todo</button><button class="b2 d" id="bReset">Reiniciar torneo</button></div></div>
+ <div class="card"><h3>Grupos de la Qualy</h3><p class="sm">Sorteo con un cabeza de serie por grupo. Solo antes del primer golpe.</p><div class="form"><button class="b2 p" id="bDraw" ${qStarted(S)?'disabled':''}>Sortear grupos</button><button class="b2" id="bPdf" ${qStarted(S)?'disabled':''}>Volver a los del PDF</button></div></div>
+ <div class="card"><h3>Campeones</h3><p class="sm">${S.pub?'Esta edición ya está publicada.':'Al terminar el torneo te pregunto si publicar al campeón y a los ucornianos.'}</p>${S.s&&sDone(S)&&!S.pub?'<button class="b2 p" id="bPub">Publicar ahora</button>':''}</div></div>
+ <div class="card" style="margin-top:14px"><h3>RUTs y PINs</h3><p class="sm">Los RUTs y cumpleaños solo los ven los jugadores que entraron con su PIN y tú. Pega aquí la lista de RUTs (sirve tal cual el mensaje de WhatsApp) y la app los asigna por nombre.</p><textarea class="in" id="rutTxt" rows="4" style="width:100%;padding:10px;font:inherit"></textarea><div class="form" style="margin-top:10px"><button class="b2 p" id="rutGo">Cargar RUTs</button><button class="b2" id="pinGo">Generar PINs que falten</button></div></div>
+ <h2>Jugadores</h2><p class="hint" style="margin-top:0">Puedes editar todo. Cada jugador solo puede cambiar su foto, cumpleaños, índice, si juega y su talla de polera.</p><div class="board scroll"><table><thead><tr><th>Jugador</th><th class="hide-s">RUT</th><th class="num">Índice</th><th>PIN</th><th></th></tr></thead><tbody>${IDS.map(id=>{const p=PM[id];return`<tr><td><div class="who">${av(id)}<span class="nm">${esc(p.name)}</span></div></td><td class="hide-s">${esc(p.rut)}</td><td class="num">${String(p.idx).replace('.',',')}</td><td class="num">${SEC[id]?.pin?esc(SEC[id].pin):'—'}</td><td style="white-space:nowrap"><button class="b2" data-edit="${id}">Editar</button> ${SEC[id]?.pin?`<button class="b2" data-wa="${id}">Mensaje</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
+function doStep(){const pm=()=>{const m={};if(S.teams&&sStarted(S))tRank(S).forEach((r,i)=>m['t'+r.t]=i);qRank(S).forEach((r,i)=>m[r.id]=i);return m};const a=pm(),more=step(S),b=pm();mv={};for(const k in b)if(k in a&&a[k]!==b[k])mv[k]=a[k]-b[k];if(S.teams&&view==='qualy'&&qDone(S)&&!sStarted(S))view='scramble';pushS();render();if(!more)publishDlg();return more}
+function stopLive(){clearInterval(timer);timer=null;render()}
+const normN=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function bindAdmin(){if(!isAdmin){$('#admLogin').onclick=adminLoginDlg;return}
+ $('#admOut').onclick=logout;$('#admMe').onclick=()=>{pickSel=me_pid;loginDlg()};
+ $('#rutGo').onclick=async()=>{const t=normN($('#rutTxt').value);let n=0;for(const id of IDS){const i=t.indexOf(normN(BASE.find(b=>b.id===id).name));if(i<0)continue;const m=t.slice(i).match(/(\d{1,2}\.?\d{3}\.?\d{3})\s*-\s*([\dk])/);if(!m)continue;const d=m[1].replace(/\./g,'');const rut=d.slice(0,-6).replace(/^0+/,'')+'.'+d.slice(-6,-3)+'.'+d.slice(-3)+'-'+m[2].toUpperCase();try{await setDoc(doc(fs,'private',id),{rut,at:Date.now()},{merge:true});n++}catch(e){}}toast(n+' RUTs cargados');$('#rutTxt').value=''};
+ $('#pinGo').onclick=async()=>{let n=0;for(const id of IDS){if(SEC[id]?.pin)continue;const pin=String(1000+Math.floor(Math.random()*9000));try{await setDoc(doc(fs,'secrets',id),{pin});n++}catch(e){}}toast(n?n+' PINs generados':'Todos ya tienen PIN')};
+ $('#main').querySelectorAll('[data-wa]').forEach(b=>b.onclick=async()=>{const id=b.dataset.wa,txt=`Hola ${PM[id].name.split(' ')[0]}! Esta es la app del XII° PL Invitational Marbella: ${URL_APP}\nEntra con tu nombre y tu PIN: ${SEC[id].pin}`;try{await navigator.clipboard.writeText(txt);toast('Mensaje copiado: pégalo en WhatsApp')}catch(e){toast('No se pudo copiar')}});
+ $('#bLive').onclick=()=>{if(timer)return stopLive();tab='tabla';timer=setInterval(()=>{if(!doStep())stopLive()},700);render()};
+ $('#bStep').onclick=()=>{stopLive();doStep()};
+ $('#bAll').onclick=()=>{stopLive();freeze(S);while(step(S));mv={};view='scramble';pushS();tab='tabla';render();toast('Torneo simulado completo');publishDlg()};
+ $('#bReset').onclick=()=>{stopLive();openDlg('Reiniciar torneo','','<p>Se borran scores, equipos y premios de esta edición. Perfiles, fotos y campeones publicados se mantienen.</p><div class="form"><button class="b2 d" id="yRes">Sí, reiniciar</button><button class="b2" data-close>Cancelar</button></div>',true);$('#yRes').onclick=()=>{const g=S.groups;S=blank(S.v);S.groups=g;mv={};askedPub=false;odds=null;view='qualy';pushS();$('#dlg').close();render()}};
+ $('#bDraw').onclick=()=>{const sd=shuf(seedsOf(S).slice()),rest=shuf(IDS.filter(i=>!sd.includes(i)));S.groups=sd.map((s,k)=>({n:k+1,ids:[s,...rest.slice(k*3,k*3+3)]}));pushS();render();toast('Grupos sorteados')};
+ $('#bPdf').onclick=()=>{S.groups=JSON.parse(JSON.stringify(PDF_GROUPS));pushS();render()};
+ if($('#bPub'))$('#bPub').onclick=()=>{askedPub=false;publishDlg()};
+ $('#main').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>profileDlg(b.dataset.edit))}
+
+// ---------- render ----------
+function render(){if(!S)return;const c=$('#conn');c.className='conn '+(mode==='vivo'?'on':mode==='conectando'?'':'off');$('#connT').textContent=mode==='vivo'?'En vivo':mode==='conectando'?'Conectando…':'Sin conexión';
+ const me=myPid();const tm=me?teamOf(me):null;$('#hola').innerHTML=me?`${av(me)}<span>Hola, <b>${esc(PM[me].name.split(' ')[0])}</b>${tm!=null?' · '+tname(tm):''} · <a href="#" id="miPerfil">Mi perfil</a></span>`:'';$('#bMe').innerHTML=me?'Mi perfil':isAdmin?'Admin':'Entrar';if($('#miPerfil'))$('#miPerfil').onclick=e=>{e.preventDefault();myProfileDlg()};
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-k="${k}">${l}</button>`).join('');const m=$('#main');
+ if(tab==='tabla')m.innerHTML=tablaView();else if(tab==='inscritos')m.innerHTML=inscritos();else if(tab==='ingresar'){m.innerHTML=ingresar();bindIng()}
+ else if(tab==='apuestas'){m.innerHTML=apuestas();$('#bOdds').onclick=()=>{odds=null;render()}}else if(tab==='campeones')m.innerHTML=campeones();else if(tab==='ucornianos')m.innerHTML=ucornianos();else{m.innerHTML=adminView();bindAdmin()}
+ const ha=$('#hAdd');if(ha)ha.onclick=async()=>{const e={ed:$('#hEd').value.trim(),year:$('#hY').value.trim(),team:$('#hT').value.trim(),qualy:$('#hQ')?.value.trim()||''};if(!e.ed||!e.team)return toast('Falta edición o equipo');H[ha.dataset.kind].push(e);H[ha.dataset.kind].sort((a,b)=>(+b.year||0)-(+a.year||0));try{await pushH();toast('Agregado')}catch(err){toast('No se pudo guardar')}render()};
+ m.querySelectorAll('[data-delh]').forEach(b=>b.onclick=async()=>{const k=tab==='campeones'?'champs':'ucor';H[k].splice(+b.dataset.delh,1);try{await pushH()}catch(e){}render()})}
+$('#tabs').onclick=e=>{const k=e.target.closest('.tab')?.dataset.k;if(k){tab=k;location.hash=k;render()}};
+$('#main').onclick=e=>{const v=e.target.closest('[data-v]');if(v){view=v.dataset.v;render();return}const mm=e.target.closest('[data-m]');if(mm){metric=mm.dataset.m;render();return}
+ if(e.target.closest('button'))return;const r=e.target.closest('[data-p],[data-t]');if(r)r.dataset.p?pCard(r.dataset.p):tCard(+r.dataset.t)};
+$('#main').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[tabindex][data-p],[tabindex][data-t]'))e.target.click()};
+$('#bMe').onclick=()=>{if(myPid())myProfileDlg();else if(isAdmin){tab='admin';render()}else{loginShown=true;loginDlg()}};
+$('#bShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'XII° PL Invitational',text:'Tabla en vivo del XII° PL Invitational Marbella',url:URL_APP});return}catch(e){if(e.name==='AbortError')return}}
+ openDlg('Compartir','',`<p>Cualquiera con el link puede ver la tabla en vivo. Los jugadores entran con su nombre y el PIN que les manda el administrador.</p><p class="sm" style="word-break:break-all">${URL_APP}</p><div class="form"><a class="b2 p" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent('XII° PL Invitational Marbella · tabla en vivo: '+URL_APP)}" target="_blank" rel="noopener">WhatsApp</a><button class="b2" id="cpLink">Copiar link</button></div>`,true);
+ $('#cpLink').onclick=async()=>{try{await navigator.clipboard.writeText(URL_APP);toast('Link copiado')}catch(e){toast('No se pudo copiar')}}};
+const fromHash=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h};
+addEventListener('hashchange',()=>{fromHash();render()});fromHash();
+}
+</script>
+</body>
+</html>
