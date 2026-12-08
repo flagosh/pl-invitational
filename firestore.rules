@@ -58,7 +58,7 @@ service cloud.firestore {
     match /form/{pid} {
       allow read: if true;
       allow delete: if isAdmin();
-      allow create, update: if isPlayer(pid)
+      allow create, update: if (isAdmin() || isPlayer(pid))
         && request.resource.data.keys().hasOnly(['idx', 'r', 'at'])
         && request.resource.data.r is string && request.resource.data.r.size() < 1500;
     }
@@ -66,7 +66,7 @@ service cloud.firestore {
     match /cg/{pid} {
       allow read: if isAdmin() || isPlayer(pid);
       allow delete: if isAdmin();
-      allow create, update: if isPlayer(pid)
+      allow create, update: if (isAdmin() || isPlayer(pid))
         && request.resource.data.keys().hasOnly(['img', 'at'])
         && request.resource.data.img is string && request.resource.data.img.size() < 700000;
     }

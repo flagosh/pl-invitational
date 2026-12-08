@@ -532,10 +532,14 @@ function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f=FORM[pid],p
  let img=null;
  const form=o=>{const rows=[0,1,2].map(i=>{const x=o.r[i]||{};return`<div class="cgr"><input class="in cgc" value="${esc(x.c||'')}" placeholder="Cancha" maxlength="40" aria-label="Cancha salida ${i+1}"><input class="in cgd" type="date" value="${esc(x.d||'')}" aria-label="Fecha"><input class="in cgs" inputmode="numeric" type="number" min="25" max="160" value="${x.s??''}" placeholder="Score" aria-label="Score"></div>`}).join('');
   $('#cgOut').innerHTML=`<h3 style="margin:14px 0 6px">Revisa lo que leí</h3><p class="sm" style="margin:0 0 8px">Corrige si algo quedó mal. Usa el score ajustado.</p><label class="lab">Índice</label><input class="in" id="cgI" type="number" step="0.1" min="-10" max="54" value="${o.idx??p.idx}" style="width:110px;text-align:center" ${locked?'disabled':''}>
-  ${rows}<div class="form" style="margin-top:12px"><button class="b2 p" id="cgSave">Confirmar y guardar</button></div>`;
+  ${rows}<div class="form" style="margin-top:12px"><button class="b2 p" id="cgSave">Confirmar y guardar</button></div><p id="cgErr" class="sm" style="color:var(--red);font-weight:600" role="alert"></p>`;
   $('#cgSave').onclick=async()=>{const cs=[...d.querySelectorAll('.cgc')],ds=[...d.querySelectorAll('.cgd')],ss=[...d.querySelectorAll('.cgs')];const r=cs.map((c,i)=>({c:c.value.trim().slice(0,40),d:ds[i].value,s:parseInt(ss[i].value,10)})).filter(x=>x.s>=25&&x.s<=160);
-   if(r.length<3)return toast('Faltan scores: necesito tus últimas 3 salidas');const ix=parseFloat($('#cgI').value);
-   try{await setDoc(doc(fs,'cg',pid),{img,at:Date.now()});await setDoc(doc(fs,'form',pid),{idx:Number.isFinite(ix)?ix:p.idx,r:JSON.stringify(r),at:Date.now()});if(!locked&&Number.isFinite(ix)&&ix!==p.idx)await mySave({idx:clamp(Math.round(ix*10)/10,-10,54)});toast('Pantallazo guardado');$('#dlg').close();render()}catch(e){toast(saveErr(e))}}};
+   const err=$('#cgErr'),btn=$('#cgSave');err.textContent='';if(r.length<3){err.textContent='Faltan scores: necesito tus últimas 3 salidas.';return}const ix=parseFloat($('#cgI').value);
+   btn.disabled=true;btn.textContent='Guardando…';
+   try{await setDoc(doc(fs,'form',pid),{idx:Number.isFinite(ix)?ix:p.idx,r:JSON.stringify(r),at:Date.now()});if(!locked&&Number.isFinite(ix)&&ix!==p.idx)await mySave({idx:clamp(Math.round(ix*10)/10,-10,54)});
+    let imgOk=true;if(img){try{await setDoc(doc(fs,'cg',pid),{img,at:Date.now()})}catch(e){imgOk=false}}
+    $('#dlg').close();toast(imgOk?'Pantallazo guardado':'Datos guardados, pero no se pudo guardar la imagen');render()}
+   catch(e){btn.disabled=false;btn.textContent='Confirmar y guardar';err.textContent=e&&e.code==='permission-denied'?(isAdmin?'Firebase no lo permite: falta pegar las reglas nuevas en Firebase (Firestore → Reglas → Publicar).':'No se pudo guardar: falta un permiso en Firebase. Avísale al administrador.'):'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'}}};
  $('#cgPick').onclick=()=>$('#cgF').click();
  $('#cgF').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#cgOut').innerHTML='<p class="sm" id="cgP">Leyendo el pantallazo…</p>';
   try{img=await shrink(file,1400)}catch(x){return toast('No pude abrir la imagen')}
