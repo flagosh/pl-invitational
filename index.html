@@ -121,7 +121,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .tpj .pr{grid-template-columns:11.5em minmax(0,1fr) 1.6em 0}.tpj .pr>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){.tpj .pr{grid-template-columns:10.5em minmax(0,1fr) 1.4em 0;font-size:14px}}
 .ask{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 8px}.ask.need{border:2px solid var(--red)}
-.copa{margin-top:22px;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,var(--card),var(--soft));border:1px solid var(--line);border-radius:18px;padding:18px}.copa h2{margin:2px 0 6px}.copai{flex:none;width:96px;display:grid;place-items:center}.copai img,.copai svg{width:100%;height:auto;max-height:180px;object-fit:contain}
+.copa{margin-top:22px;display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,var(--card),var(--soft));border:1px solid var(--line);border-radius:18px;padding:18px}.copa h2{margin:2px 0 6px}.copai{flex:none;width:112px;display:grid;place-items:center}.copai img,.copai svg{width:100%;height:auto;max-height:180px;object-fit:contain}.copai img{border-radius:12px;border:2px solid #c9a43a}
 .kick{margin:0;color:#c9a43a;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
 .champs{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.champ{background:var(--card);border:3px solid #c9a43a;border-radius:18px;overflow:hidden}.champ.last{border:3px solid #c9a43a}.champ img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%}.champ .cb{padding:14px 16px}.champ h3{margin:4px 0 6px;font-size:22px}.champ p{margin:0 0 4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -514,7 +514,7 @@ const HOF=[
  {y:2022,c:'Marbella',t:['Sebastián Lessmann','Cristóbal Lessmann','Pablo Meyer']},
  {y:2021,c:'Marbella',t:['Cristóbal Lessmann','Matías Raggio','Pablo Meyer']},
  {y:2019,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Felipe Lagos']}];
-const COPA_IMG=''; // foto de la copa: pendiente
+const COPA_IMG='champs/copa.jpg';
 const SEDE={Rocas:'Rocas de Santo Domingo',Marbella:'Marbella Country Club'};
 function hofAll(){const extra=(H.champs||[]).map((h,i)=>({y:+h.year||0,c:h.ed||'',t:String(h.team||'').split(/\s*[,/]\s*/).filter(Boolean),i}));return[...HOF,...extra].sort((a,b)=>b.y-a.y||(a.c==='Marbella'?-1:0)-(b.c==='Marbella'?-1:0))}
 const cupSvg=(c,d)=>`<svg class="cup" viewBox="0 0 64 72" aria-hidden="true"><path d="M14 8h36v6h8a2 2 0 0 1 2 2c0 9-6 16-14 17-2 6-6 10-10 11v8h8a3 3 0 0 1 3 3v3H17v-3a3 3 0 0 1 3-3h8v-8c-4-1-8-5-10-11C10 32 4 25 4 16a2 2 0 0 1 2-2h8V8Zm0 10H8c1 6 4 10 8 11-1-3-2-7-2-11Zm36 0c0 4-1 8-2 11 4-1 7-5 8-11h-6Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><rect x="14" y="58" width="36" height="9" rx="2" fill="${d}"/><path d="M22 12h4v14c0 4 2 7 4 9-5-1-8-5-8-10V12Z" fill="#fff" opacity=".35"/></svg>`;
