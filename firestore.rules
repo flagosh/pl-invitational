@@ -12,7 +12,8 @@ service cloud.firestore {
         && get(path('sessions', request.auth.uid)).data.pin == get(path('secrets', pid)).data.pin;
     }
     function locked() { return exists(path('state', 'main')) && get(path('state', 'main')).data.get('locked', false) == true; }
-    function playerKeys() { return locked() ? ['photo', 'juega', 'talla', 'at'] : ['photo', 'idx', 'juega', 'talla', 'at']; }
+    function playerKeys() { return locked() ? ['photo', 'juega', 'talla', 'clubs', 'at'] : ['photo', 'idx', 'juega', 'talla', 'clubs', 'at']; }
+    function okClubs() { return !('clubs' in request.resource.data) || (request.resource.data.clubs is list && request.resource.data.clubs.size() <= 2); }
     function smallPhoto() { return !('photo' in request.resource.data) || request.resource.data.photo.size() < 300000; }
 
     match /state/{id} { allow read: if true; allow write: if isAdmin(); }
@@ -21,16 +22,24 @@ service cloud.firestore {
     match /profiles/{pid} {
       allow read: if true;
       allow write: if isAdmin();
-      allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(playerKeys()) && smallPhoto();
-      allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(playerKeys()) && smallPhoto();
+      allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(playerKeys()) && smallPhoto() && okClubs();
+      allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(playerKeys()) && smallPhoto() && okClubs();
     }
 
-    // RUT y cumpleaños: solo admin y jugadores que entraron con su PIN
+    // Cumpleaños: solo admin y jugadores que entraron con su PIN
     match /private/{pid} {
       allow read: if isAdmin() || hasSess();
       allow write: if isAdmin();
       allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(['bday', 'at']);
       allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bday', 'at']);
+    }
+
+    // RUT: solo el administrador y el propio jugador
+    match /ruts/{pid} {
+      allow read: if isAdmin() || isPlayer(pid);
+      allow write: if isAdmin();
+      allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(['rut', 'at']) && request.resource.data.rut is string && request.resource.data.rut.size() <= 14;
+      allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rut', 'at']) && request.resource.data.rut is string && request.resource.data.rut.size() <= 14;
     }
 
     match /secrets/{pid} { allow read, write: if isAdmin(); }
