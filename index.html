@@ -109,8 +109,8 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .vote select{width:100%}
 .podc{background:var(--green);color:#fff;border-radius:18px;padding:20px 16px 18px;text-align:center}.podh{color:#fff;margin:0 0 14px;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(18px,4.6vw,24px)}
 .podg{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end}.pod .pn{font-weight:700;font-size:clamp(14px,3.6vw,18px);line-height:1.25}.pod .pt{color:#bfe8c9;font-weight:700;margin:4px 0 8px;font-size:15px}
-.pod .pb{background:rgba(255,255,255,.16);border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:44px;font-weight:800;position:relative}.s2 .pb{height:120px}.s3 .pb{height:95px}.s1 .pb{height:170px;background:#e8cf7a;color:#3d3205}.cup{font-size:78px;line-height:1}.p1{position:absolute;right:8px;bottom:8px;font-size:22px;background:rgba(0,0,0,.12);border-radius:8px;padding:0 9px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 6px;display:grid}.stats b{font-size:24px}.stats span{font-size:12px;color:#d6f0dc}
+.pod .pb{background:rgba(255,255,255,.16);border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:44px;font-weight:800;position:relative}.s2 .pb{height:120px}.s3 .pb{height:95px}.s1 .pb{height:170px}.s2 .pb,.s3 .pb,.s1 .pb{background:rgba(255,255,255,.16)}.cup{width:56%;max-width:96px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}.s1 .cup{width:66%;max-width:120px}.p1{position:absolute;right:8px;bottom:8px;font-size:18px;background:rgba(0,0,0,.18);border-radius:8px;padding:0 8px;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 6px;display:grid}.stats b{font-size:24px}.stats span{font-size:12px;color:#d6f0dc}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.hide-s{display:none}.board td{padding:8px 6px}.holes{grid-template-columns:repeat(5,minmax(0,1fr))}.pr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em 3.4em}.stackav{display:none}}
 </style>
@@ -452,14 +452,15 @@ const HOF=[
  {y:2019,c:'Rocas',t:['Matías Correa','Cristóbal Lessmann','Felipe Lagos']}];
 const SEDE={Rocas:'Rocas de Santo Domingo',Marbella:'Marbella Country Club'};
 function hofAll(){const extra=(H.champs||[]).map((h,i)=>({y:+h.year||0,c:h.ed||'',t:String(h.team||'').split(/\s*[,/]\s*/).filter(Boolean),i}));return[...HOF,...extra].sort((a,b)=>b.y-a.y||(a.c==='Marbella'?-1:0)-(b.c==='Marbella'?-1:0))}
+const cupSvg=(c,d)=>`<svg class="cup" viewBox="0 0 64 72" aria-hidden="true"><path d="M14 8h36v6h8a2 2 0 0 1 2 2c0 9-6 16-14 17-2 6-6 10-10 11v8h8a3 3 0 0 1 3 3v3H17v-3a3 3 0 0 1 3-3h8v-8c-4-1-8-5-10-11C10 32 4 25 4 16a2 2 0 0 1 2-2h8V8Zm0 10H8c1 6 4 10 8 11-1-3-2-7-2-11Zm36 0c0 4-1 8-2 11 4-1 7-5 8-11h-6Z" fill="${c}" stroke="${d}" stroke-width="1.5"/><rect x="14" y="58" width="36" height="9" rx="2" fill="${d}"/><path d="M22 12h4v14c0 4 2 7 4 9-5-1-8-5-8-10V12Z" fill="#fff" opacity=".35"/></svg>`;
 function campeones(){const all=hofAll();const cnt={};all.forEach(e=>e.t.forEach(n=>cnt[n]=(cnt[n]||0)+1));
  const rank=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||lastKey(a[0]).localeCompare(lastKey(b[0]),'es'));
  const lv=[...new Set(rank.map(r=>r[1]))].slice(0,3),place=k=>rank.filter(r=>r[1]===lv[k]);
  const yrs=all.map(e=>e.y).filter(Boolean),nm=k=>place(k).map(r=>esc(r[0])).join('<br>');
- const step=(k,cls)=>lv[k]==null?'<div></div>':`<div class="pod ${cls}"><div class="pn">${nm(k)}</div><div class="pt">${lv[k]} ${lv[k]===1?'título':'títulos'}</div><div class="pb">${k===0?'<span class="cup">🏆</span><span class="p1">1</span>':k+1}</div></div>`;
+ const step=(k,cls)=>lv[k]==null?'<div></div>':`<div class="pod ${cls}"><div class="pn">${nm(k)}</div><div class="pt">${lv[k]} ${lv[k]===1?'título':'títulos'}</div><div class="pb">${cupSvg(['#f2c94c','#d9dde3','#cd7f32'][k],['#b8860b','#8e959e','#8a4b17'][k])}<span class="p1">${k+1}</span></div></div>`;
  const cur=S.s&&sDone(S)&&!S.pub?(()=>{const w=tRank(S)[0];return`<div class="card" style="margin-bottom:14px"><h3>Campeón de esta simulación (por publicar)</h3><p>${tname(w.t)}: ${w.ids.map(i=>esc(PM[i].name)).join(', ')}</p></div>`})():'';
  return`${cur}<section class="podc"><h2 class="podh">Campeones · PL Invitational</h2><div class="podg">${step(1,'s2')}${step(0,'s1')}${step(2,'s3')}</div>
- <div class="stats"><div><b>${all.length}</b><span>torneos jugados</span></div><div><b>${Object.keys(cnt).length}</b><span>campeones distintos</span></div><div><b>${yrs.length?Math.min(...yrs)+'–'+Math.max(...yrs):'–'}</b><span>temporadas</span></div></div></section>
+ <div class="stats"><div><b>${all.length}</b><span>torneos jugados</span></div><div><b>${Object.keys(cnt).length}</b><span>campeones distintos</span></div></div></section>
  <div class="card" style="margin-top:16px"><h3>Títulos por jugador</h3>${rank.map(([n,v])=>`<div class="pr"><span>${esc(n)}</span><span class="bar"><i style="width:${(v/rank[0][1]*100).toFixed(0)}%"></i></span><b class="num">${v}</b><span></span></div>`).join('')}</div>
  <h2 style="margin-top:26px">Torneo a torneo</h2><p class="hint" style="margin-top:0">Los nombres grabados en la placa del trofeo, del más reciente al primero.</p>
  <div class="hof">${all.map(e=>`<div class="hofr"><div class="hy"><b>${e.y||''}</b><span>${esc(SEDE[e.c]||e.c)}</span></div><div class="ht">${e.t.map(n=>`<span>${esc(n)}</span>`).join('')}</div>${isAdmin&&e.i!=null?`<button class="b2 d" data-delh="${e.i}">Borrar</button>`:''}</div>`).join('')}</div>
