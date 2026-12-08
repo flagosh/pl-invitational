@@ -42,6 +42,17 @@ service cloud.firestore {
       allow update: if isPlayer(pid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rut', 'at']) && request.resource.data.rut is string && request.resource.data.rut.size() <= 14;
     }
 
+    // Votación: todos ven los votos; cada jugador solo escribe el suyo
+    match /votes/{pid} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if (isAdmin() || isPlayer(pid))
+        && request.resource.data.keys().hasOnly(['win', 'lose', 'at'])
+        && request.resource.data.win is string && request.resource.data.lose is string
+        && request.resource.data.win.size() <= 20 && request.resource.data.lose.size() <= 20
+        && request.resource.data.win != request.resource.data.lose;
+    }
+
     match /secrets/{pid} { allow read, write: if isAdmin(); }
 
     match /sessions/{uid} {
