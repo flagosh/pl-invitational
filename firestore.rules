@@ -71,6 +71,20 @@ service cloud.firestore {
         && request.resource.data.img is string && request.resource.data.img.size() < 700000;
     }
 
+    match /entries/{key} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create: if isAdmin() || (isPlayer(request.resource.data.by)
+        && request.resource.data.keys().hasOnly(['by', 'at', 'sc', 'photo'])
+        && request.resource.data.sc is string && request.resource.data.sc.size() < 4000
+        && (!('photo' in request.resource.data) || request.resource.data.photo.size() < 400000));
+      allow update: if isAdmin() || (isPlayer(request.resource.data.by)
+        && resource.data.get('ok', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['by', 'at', 'sc', 'photo'])
+        && request.resource.data.sc is string && request.resource.data.sc.size() < 4000
+        && (!('photo' in request.resource.data) || request.resource.data.photo.size() < 400000));
+    }
+
     match /logins/{pid} {
       allow read: if isAdmin() || isPlayer(pid);
       allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(['first', 'last', 'n']);
