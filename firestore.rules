@@ -95,6 +95,14 @@ service cloud.firestore {
         && request.resource.data.h.size() <= 30;
     }
 
+    match /tnames/{pid} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow create, update: if isPlayer(pid)
+        && request.resource.data.keys().hasOnly(['n', 'at'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 24;
+    }
+
     match /logins/{pid} {
       allow read: if isAdmin() || isPlayer(pid);
       allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(['first', 'last', 'n']);
