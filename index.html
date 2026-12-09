@@ -730,7 +730,7 @@ function surN(n){const all=new Set([...Object.values(PM).map(p=>p.name),...hofAl
 function campeones(){const all=hofAll();const cnt={};all.forEach(e=>e.t.forEach(n=>cnt[n]=(cnt[n]||0)+1));
  const rank=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||lastKey(a[0]).localeCompare(lastKey(b[0]),'es'));
  const lv=[...new Set(rank.map(r=>r[1]))].slice(0,3),place=k=>rank.filter(r=>r[1]===lv[k]);
- const yrs=all.map(e=>e.y).filter(Boolean),nm=k=>place(k).map(r=>esc(r[0])).join('<br>');
+ const yrs=all.map(e=>e.y).filter(Boolean),nm=k=>{const pl=place(k);return pl.map(r=>{if(pl.length<2)return esc(r[0]);const o=surOf(r[0]);return'<span style="white-space:nowrap">'+esc(o.f?o.f[0].toUpperCase()+'. '+o.l:o.l)+'</span>'}).join('<br>')};
  const step=(k,cls)=>lv[k]==null?'<div></div>':`<div class="pod ${cls}"><div class="pn">${nm(k)}</div><div class="pt">${lv[k]} ${lv[k]===1?'título':'títulos'}</div><div class="pb">${cupSvg(['#f2c94c','#d9dde3','#cd7f32'][k],['#b8860b','#8e959e','#8a4b17'][k])}<span class="p1">${k+1}</span></div></div>`;
  const cur=S.s&&sDone(S)&&!S.pub?(()=>{const w=tRank(S)[0];return`<div class="card" style="margin-bottom:14px"><h3>Campeón de esta simulación (por publicar)</h3><p>${tname(w.t)}: ${w.ids.map(i=>esc(PM[i].name)).join(', ')}</p></div>`})():'';
  const v=all[0],vig=v?`<section class="vig"><div class="vig-c">${cupSvg('#f2c94c','#b8860b')}</div><div class="vig-t"><div class="vig-k">Campeones vigentes · ${esc(v.c)} ’${String(v.y).slice(-2)}</div><div class="vig-n">${v.t.map(n=>'<span style="white-space:nowrap">'+esc(surN(n))+'</span>').join(' · ')}</div></div></section>`:'';
