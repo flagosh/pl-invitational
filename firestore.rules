@@ -85,6 +85,16 @@ service cloud.firestore {
         && (!('photo' in request.resource.data) || request.resource.data.photo.size() < 400000));
     }
 
+    match /marks/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow create, update: if (id == 'ba' || id == 'fd')
+        && isPlayer(request.resource.data.by)
+        && request.resource.data.keys().hasOnly(['t', 'by', 'at', 'h'])
+        && request.resource.data.t is int && request.resource.data.h is list
+        && request.resource.data.h.size() <= 30;
+    }
+
     match /logins/{pid} {
       allow read: if isAdmin() || isPlayer(pid);
       allow create: if isPlayer(pid) && request.resource.data.keys().hasOnly(['first', 'last', 'n']);
