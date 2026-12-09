@@ -727,8 +727,8 @@ function loginStats(){const f=t=>{if(!t||!isFinite(t))return'—';const d=new Da
 const surOf=n=>{const w=String(n).trim().split(/\s+/),k=w.length>2&&/^(del?|la|los|van|von)$/i.test(w.at(-2))?w.length-2:w.length-1;return{f:w.slice(0,k).join(' '),l:w.slice(k).join(' ')}};
 function surN(n){const all=new Set([...Object.values(PM).map(p=>p.name),...hofAll().flatMap(e=>e.t)].map(x=>String(x).trim()).filter(Boolean)),o=surOf(n),key=x=>normN(x);
  const dup=[...all].filter(x=>key(surOf(x).l)===key(o.l)&&key(x)!==key(n)).length>0;return dup&&o.f?o.f[0].toUpperCase()+'. '+o.l:o.l}
-function campeones(){const all=hofAll();const cnt={};all.forEach(e=>e.t.forEach(n=>cnt[n]=(cnt[n]||0)+1));
- const rank=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||lastKey(a[0]).localeCompare(lastKey(b[0]),'es'));
+function campeones(){const all=hofAll();const cnt={},fst={};all.forEach(e=>{const w=e.y*2+(e.c==='Marbella'?1:0);e.t.forEach(n=>{cnt[n]=(cnt[n]||0)+1;fst[n]=Math.min(fst[n]??1e9,w)})});
+ const rank=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||fst[a[0]]-fst[b[0]]||lastKey(a[0]).localeCompare(lastKey(b[0]),'es'));
  const lv=[...new Set(rank.map(r=>r[1]))].slice(0,3),place=k=>rank.filter(r=>r[1]===lv[k]);
  const yrs=all.map(e=>e.y).filter(Boolean),nm=k=>{const pl=place(k);return pl.map(r=>{if(pl.length<2)return esc(r[0]);const o=surOf(r[0]);return'<span style="white-space:nowrap">'+esc(o.f?o.f[0].toUpperCase()+'. '+o.l:o.l)+'</span>'}).join('<br>')};
  const step=(k,cls)=>lv[k]==null?'<div></div>':`<div class="pod ${cls}"><div class="pn">${nm(k)}</div><div class="pt">${lv[k]} ${lv[k]===1?'título':'títulos'}</div><div class="pb">${cupSvg(['#f2c94c','#d9dde3','#cd7f32'][k],['#b8860b','#8e959e','#8a4b17'][k])}<span class="p1">${k+1}</span></div></div>`;
