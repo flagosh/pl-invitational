@@ -494,6 +494,8 @@ function bindIng(){document.querySelectorAll('[data-appr]').forEach(b=>b.onclick
 let photoCb=null,photoMax=160;
 function photoPicker(title,max,cb){photoCb=cb;photoMax=max;openDlg(title,'',`<div class="form"><button class="b2 p" id="phCam">Tomar foto</button><button class="b2" id="phGal">Elegir de la galería</button><button class="b2" data-close>Cancelar</button></div><div id="phPrev"></div>`,true);
  $('#phCam').onclick=()=>$('#fCam').click();$('#phGal').onclick=()=>$('#fGal').click()}
+// Imagen para leer: tal cual si es normal; si es muy grande se achica en PNG (el JPEG empeora la lectura).
+function ocrSrc(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height);if(m<=3000){URL.revokeObjectURL(u);return res(file)}const s=3000/m,c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/png'))};im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
 function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');const w=Math.round(im.width*s),h=Math.round(im.height*s);
  if(max<=200){const m=Math.min(im.width,im.height);c.width=c.height=max;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,max,max)}else{c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h)}
  URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||(max<=200?.82:.6)))};im.onerror=rej;im.src=u})}
@@ -621,15 +623,18 @@ function bindVotes(){const sync=()=>{const w=$('#vW'),l=$('#vL');if(!w||!l)retur
 const cgDate=t=>{const d=new Date(+t||0);return d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)};const CG_APP='https://apps.apple.com/app/id1399227844',CG_AGAIN=new Date(2027,2,5).getTime();
 const cgRounds=f=>{try{const r=JSON.parse(f.r||'[]');return Array.isArray(r)?r.filter(x=>x&&+x.s>0).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))).slice(0,3):[]}catch(e){return[]}};
 const needCG=pid=>{const f=FORM[pid];return !f||(Date.now()>=CG_AGAIN&&(+f.at||0)<CG_AGAIN)};
-let tessP=null;const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src=(window.__TESS&&window.__TESS.lib)||'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=e=>{tessP=null;rej(e)};document.head.appendChild(s)}));
-async function readCG(file,prog){const T=await loadTess();const w=await T.createWorker('spa',1,{...(window.__TESS||{}),logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}});
+let tessP=null;// El lector de texto (tesseract.js 5.1.1 + español) va dentro de la app, en tess/, para no depender de otra descarga.
+const TESS_OPT=()=>({workerPath:new URL('tess/worker.min.js',location.href).href,corePath:new URL('tess/core',location.href).href,langPath:new URL('tess/lang',location.href).href,...(window.__TESS||{})});
+let cgW=null,cgLog=null;const preloadCG=()=>{if(!cgW)cgW=loadTess().then(T=>T.createWorker('spa',1,{...TESS_OPT(),logger:m=>cgLog&&cgLog(m)})).catch(e=>{cgW=null;throw e});return cgW};
+const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src=(window.__TESS&&window.__TESS.lib)||'tess/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=e=>{tessP=null;rej(e)};document.head.appendChild(s)}));
+async function readCG(file,prog){cgLog=m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))};const w=await preloadCG();cgW=null;
  try{const r=await w.recognize(file,{},{blocks:true});const out={idx:null,r:[]};const words=[];(r.data.blocks||[]).forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(x=>words.push(x)))));
   const ix=words.find(x=>/ndice/i.test(x.text));if(ix){const b=ix.bbox,h=b.y1-b.y0;await w.setParameters({tessedit_char_whitelist:'0123456789.,+',tessedit_pageseg_mode:'7'});const r2=await w.recognize(file,{rectangle:{left:Math.max(0,Math.round(b.x0-3*h)),top:b.y1+2,width:Math.round(b.x1-b.x0+6*h),height:Math.round(h*4)}});const m=r2.data.text.replace(',','.').match(/(\+)?(\d{1,2}(?:\.\d)?)/);if(m)out.idx=(m[1]?-1:1)*parseFloat(m[2])}
   const L=r.data.text.split('\n').map(x=>x.trim()).filter(Boolean);
   L.forEach((ln,i)=>{const d=ln.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d\d)/);if(!d||out.r.length>=3)return;let c='';for(let k=i-1;k>=Math.max(0,i-3);k--){const m=L[k].match(/((?:C\.?\s?G\.?|Club|Golf)\b.*)$/i);if(m){c=m[1];break}}if(!c&&i>0)c=L[i-1].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z]{1,2}\s+)?/,'');
    let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){const m=L[k].match(/\b(\d{2,3})\s*AJUST/i)||L[k].match(/\b(\d{2,3})\s*SCORE/i);if(m){s=+m[1];break}}
    out.r.push({c:c.replace(/\s+/g,' ').trim().slice(0,40),d:`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`,s})});return out}finally{w.terminate()}}
-let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
+let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();preloadCG().catch(()=>{});const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
  const d=openDlg('Tu pantallazo de Chile Golf','',`<p>Sube un pantallazo del <b>inicio de la app Chile Golf</b>, donde salen tu índice y tus últimas 3 salidas. Con eso armamos el pronóstico de la Qualy en Apuestas.</p>
  <p class="sm">${f?'Último pantallazo: '+cgDate(f.at)+'. ':''}Lo pedimos ahora y de nuevo una semana antes del campeonato. La imagen solo la ve el administrador.</p>
  <p class="sm">¿No tienes la app? <a href="${CG_APP}" target="_blank" rel="noopener" style="color:var(--green2)">Descárgala en el App Store</a>.</p>
@@ -639,7 +644,7 @@ let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f
   $('#cgOut').innerHTML=`<h3 style="margin:14px 0 6px">Revisa lo que leí</h3><p class="sm" style="margin:0 0 8px">Corrige si algo quedó mal. Usa el score ajustado.</p><label class="lab">Índice</label><input class="in" id="cgI" type="number" step="0.1" min="-10" max="54" value="${o.idx??(p.idxOk?p.idx:'')}" style="width:110px;text-align:center" ${locked?'disabled':''}>
   ${rows}<div class="form" style="margin-top:12px"><button class="b2 p" id="cgSave">Confirmar y guardar</button></div><p id="cgErr" class="sm" style="color:var(--red);font-weight:600" role="alert"></p>`;
   $('#cgSave').onclick=async()=>{const cs=[...d.querySelectorAll('.cgc')],ds=[...d.querySelectorAll('.cgd')],ss=[...d.querySelectorAll('.cgs')];const r=cs.map((c,i)=>({c:c.value.trim().slice(0,40),d:ds[i].value,s:parseInt(ss[i].value,10)})).filter(x=>x.s>=25&&x.s<=160);
-   const err=$('#cgErr'),btn=$('#cgSave');err.textContent='';if(!r.length){err.textContent='Falta al menos un score de tus últimas salidas.';return}const ix=parseFloat($('#cgI').value);if(!Number.isFinite(ix)){err.textContent='Falta tu índice.';return}
+   const err=$('#cgErr'),btn=$('#cgSave');err.textContent='';if(r.length<3){err.textContent='Faltan scores: necesito tus últimas 3 salidas para la proyección de la Qualy.';return}const ix=parseFloat($('#cgI').value);if(!Number.isFinite(ix)){err.textContent='Falta tu índice.';return}
    btn.disabled=true;btn.textContent='Guardando…';
    try{await setDoc(doc(fs,'form',pid),{idx:Number.isFinite(ix)?ix:p.idx,r:JSON.stringify(r),at:Date.now()});if(!locked&&Number.isFinite(ix)&&ix!==p.idx)await mySave({idx:clamp(Math.round(ix*10)/10,-10,54)});
     let imgOk=true;if(img){try{await setDoc(doc(fs,'cg',pid),{img,at:Date.now()})}catch(e){imgOk=false}}
@@ -650,7 +655,7 @@ let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f
   $('#cgOut').innerHTML='<p class="sm" id="cgP">Leyendo el pantallazo…</p><p class="sm">Si se demora mucho, puedes <button class="lnk" id="cgMan" style="color:var(--green2)">completarlo a mano</button>.</p>';
   $('#cgMan').onclick=()=>{cgRun++;form({idx:null,r:[]})};
   try{img=await shrink(file,1400)}catch(x){img=null;form({idx:null,r:[]});return toast('No pude abrir la imagen: completa tus datos a mano')}
-  let o={idx:null,r:[]};try{o=await Promise.race([readCG(file,n=>{const el=$('#cgP');if(el)el.textContent='Leyendo el pantallazo… '+n+'%'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('lento')),45000))])}catch(x){}
+  let o={idx:null,r:[]};try{const src=await ocrSrc(file);o=await Promise.race([readCG(src,n=>{const el=$('#cgP');if(el)el.textContent='Leyendo el pantallazo… '+n+'%'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('lento')),90000))])}catch(x){}
   if(run!==cgRun)return;form(o);if(o.r.length<3)toast('No pude leer todo: complétalo a mano')}}
 // pronóstico de la Qualy: neto esperado en 9 hoyos según las 3 salidas vs el índice
 // Ronda de 9 o 18 hoyos: se elige la lectura más cercana a lo esperable (72 + índice) para 18 hoyos.
