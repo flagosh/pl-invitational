@@ -272,7 +272,7 @@ onSnapshot(doc(fs,'state','main'),s=>{stateSeen=true;mode='vivo';if(s.exists()){
 onSnapshot(doc(fs,'state','history'),s=>{try{H=s.exists()?JSON.parse(s.data().json):{champs:[],ucor:[]}}catch(e){H={champs:[],ucor:[]}}if(S)render()},()=>{});
 onSnapshot(doc(fs,'state','roster'),d=>{try{ROSTER=d.exists()?JSON.parse(d.data().json):{added:[],removed:[]}}catch(e){ROSTER={added:[],removed:[]}}rosterReady=true;resetEdition();if(S){refresh();render()}},()=>{});
 const pushRoster=()=>setDoc(doc(fs,'state','roster'),{json:JSON.stringify(ROSTER),at:Date.now()});
-onSnapshot(collection(fs,'form'),q=>{FORM={};q.forEach(d=>FORM[d.id]=d.data());if(S){refresh();render()}},()=>{});
+let formReady=false;onSnapshot(collection(fs,'form'),q=>{formReady=true;FORM={};q.forEach(d=>FORM[d.id]=d.data());if(S){refresh();render()}},()=>{formReady=true});
 onSnapshot(collection(fs,'votes'),q=>{VOTES={};q.forEach(d=>VOTES[d.id]=d.data());if(S&&tab==='apuestas')render()},()=>{});
 onSnapshot(collection(fs,'profiles'),q=>{PUB={};q.forEach(d=>PUB[d.id]=d.data());pubReady=true;resetEdition();if(S){refresh();render()}},()=>{});
 let unPriv=null,unSec=null,unRut=null,rutKey='',migrated=false;
@@ -807,7 +807,7 @@ function bindAdmin(){if(!isAdmin){$('#admLogin').onclick=adminLoginDlg;return}
 
 // ---------- render ----------
 let onbShown=false,cgShown=false;
-function render(){if(!S)return;tickBand();{const me=myPid();if(me&&!isAdmin&&!PM[me].juega&&!onbShown&&!$('#dlg').open){onbShown=true;setTimeout(()=>{if(!$('#dlg').open)myProfileDlg()},500)}else if(me&&!isAdmin&&PM[me].juega!=='no'&&needCG(me)&&!cgShown&&!$('#dlg').open){cgShown=true;setTimeout(()=>{if(!$('#dlg').open)cgDlg()},700)}}const c=$('#conn');c.className='conn '+(mode==='vivo'?'on':mode==='conectando'?'':'off');$('#connT').textContent=mode==='vivo'?'En vivo':mode==='conectando'?'Conectando…':'Sin conexión';
+function render(){if(!S)return;tickBand();{const me=myPid();if(!pubReady||!formReady){}else if(me&&!isAdmin&&PM[me]&&!PM[me].juega&&!onbShown&&!$('#dlg').open){onbShown=true;setTimeout(()=>{if(!$('#dlg').open&&PM[me]&&!PM[me].juega)myProfileDlg()},500)}else if(me&&!isAdmin&&PM[me]&&PM[me].juega!=='no'&&needCG(me)&&!cgShown&&!$('#dlg').open){cgShown=true;setTimeout(()=>{if(!$('#dlg').open&&needCG(me))cgDlg()},700)}}const c=$('#conn');c.className='conn '+(mode==='vivo'?'on':mode==='conectando'?'':'off');$('#connT').textContent=mode==='vivo'?'En vivo':mode==='conectando'?'Conectando…':'Sin conexión';
  const me=myPid();const tm=me?teamOf(me):null;$('#hola').innerHTML=me?`${av(me)}<span>Hola, <b>${esc(PM[me].name.split(' ')[0])}</b>${tm!=null?' · '+tname(tm):''} · <a href="#" id="miPerfil">Mi perfil</a></span>`:'';$('#bMe').innerHTML=me?'Mi perfil':isAdmin?'Admin':'Entrar';if($('#miPerfil'))$('#miPerfil').onclick=e=>{e.preventDefault();myProfileDlg()};
  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-k="${k}">${l}</button>`).join('');const m=$('#main');
  if(tab==='tabla'){m.innerHTML=tablaView();bindMarks()}else if(tab==='equipos')m.innerHTML=equipos();else if(tab==='bases')m.innerHTML=basesView();else if(tab==='inscritos')m.innerHTML=inscritos();else if(tab==='ingresar'){m.innerHTML=ingresar();bindIng()}
