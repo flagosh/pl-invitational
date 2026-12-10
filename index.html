@@ -574,7 +574,7 @@ function myProfileDlg(){const pid=myPid();if(!pid)return loginDlg();const p=PM[p
  <label class="lab">Mi índice</label><p><b>${ixTxt(p)}</b></p><p class="sm">${locked?'El torneo ya comenzó: solo el administrador puede cambiarlo.':'Sale de tu pantallazo de Chile Golf. Para cambiarlo, sube uno nuevo.'}</p>
  <label class="lab">Mi RUT</label><input class="in" id="mR" inputmode="text" placeholder="12.345.678-9" maxlength="14" value="${esc(p.rut)}" style="width:180px;text-align:center"><p class="sm">Solo lo ven tú y el administrador.</p>
  <label class="lab">Mi cumpleaños</label><input class="in" type="date" id="mB" value="${esc(p.bday)}">
- <span class="lab">Mi club de golf (máximo 2)</span>${clubUI(p.clubs,'m')}
+ <span class="lab">Clubes de los que soy socio (máx. 2)</span>${clubUI(p.clubs,'m')}
  <span class="lab">Talla de polera</span>${seg('talla',[['S','S'],['M','M'],['L','L'],['XL','XL'],['XXL','XXL']],p.talla)}
  <p class="sm">Así te ven los demás en la tabla y en tu equipo.</p>
  <div class="form"><button class="b2 p" id="mPh">Cambiar mi foto</button><button class="b2" data-close>Cerrar</button></div>
