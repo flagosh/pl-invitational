@@ -438,8 +438,8 @@ function mBoard(o){const H=o.par.length,hs=Array.from({length:H},(_,i)=>i);
  <div class="sb-f"><span><i>Rojo</i> bajo par · verde sobre par · E par</span><span>${o.m}</span></div></div></section>`}
 const run=(arr,f)=>{let a=0;return arr.map((x,i)=>x==null?null:(a+=f(x,i)))};
 const capN=n=>esc(surN(n));
-// Orden de salida de la Qualy: grupos del admin (si están publicados) o, por mientras, el orden de la última Qualy (Marbella 2026: G4, G1, G2, G3, G5)
-function qOrder(){if(S.gset&&S.groups&&S.groups.length)return S.groups.slice().sort((a,b)=>(a.o??a.n)-(b.o??b.n)).map(g=>({n:g.n,ids:g.ids}));const b=BASE.slice(0,20).map(x=>x.id);return[4,1,2,3,5].map((n,k)=>({n,ids:b.slice(k*4,k*4+4)}))}
+// Orden de salida de la Qualy: grupos del admin (si están publicados) o, por mientras, el orden de la última Qualy (Marbella 2026), renumerado G1..G5
+function qOrder(){if(S.gset&&S.groups&&S.groups.length)return S.groups.slice().sort((a,b)=>(a.o??a.n)-(b.o??b.n)).map(g=>({n:g.n,ids:g.ids}));const b=BASE.slice(0,20).map(x=>x.id);return[1,2,3,4,5].map((n,k)=>({n,ids:b.slice(k*4,k*4+4)}))}
 function qBoard(){let R=qRank(S);const done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
  const pre=!R.some(r=>r.n);let rows;
  if(pre){// 4 cupos por grupo (CS, B, C, D), aunque estén vacíos
