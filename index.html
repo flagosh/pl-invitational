@@ -651,8 +651,10 @@ function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f=FORM[pid],p
   let o={idx:null,r:[]};try{o=await readCG(file,n=>{const el=$('#cgP');if(el)el.textContent='Leyendo el pantallazo… '+n+'%'})}catch(x){}
   form(o);if(o.r.length<3)toast('No pude leer todo: complétalo a mano')}}
 // pronóstico de la Qualy: neto esperado en 9 hoyos según las 3 salidas vs el índice
+// Ronda de 9 o 18 hoyos: se elige la lectura más cercana a lo esperable (72 + índice) para 18 hoyos.
+const is9=(s,ix)=>{const e=72+Math.max(0,+ix||0);return Math.abs(2*s-e)<Math.abs(s-e)};
 function forecast(){const ids=activeIds().filter(i=>PM[i].idxOk&&FORM[i]&&cgRounds(FORM[i]).length);if(!ids.length)return null;
- const rows=ids.map(id=>{const p=PM[id],f=FORM[id],r=f?cgRounds(f):[],ix=+p.idx||0,exp=72+ix,sc=r.map(x=>x.s<60?x.s*2:x.s);
+ const rows=ids.map(id=>{const p=PM[id],f=FORM[id],r=f?cgRounds(f):[],ix=+p.idx||0,exp=72+ix,sc=r.map(x=>is9(+x.s,ix)?x.s*2:+x.s);
   const avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:exp,dev=avg-exp,pct=dev/exp*100,tr=sc.length===3?sc[0]-sc[2]:0;
   return{id,ix,r,avg,exp,dev,pct,has:!!sc.length,tr,mu:pct/100*(36+ix/2),sd:2+.03*Math.max(0,ix)}});
  let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};const g=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
