@@ -441,11 +441,18 @@ const capN=n=>esc(surN(n));
 // Orden de salida de la Qualy: grupos del admin (si están publicados) o, por mientras, el orden de la última Qualy (Marbella 2026: G4, G1, G2, G3, G5)
 function qOrder(){if(S.gset&&S.groups&&S.groups.length)return S.groups.slice().sort((a,b)=>(a.o??a.n)-(b.o??b.n)).map(g=>({n:g.n,ids:g.ids}));const b=BASE.slice(0,20).map(x=>x.id);return[4,1,2,3,5].map((n,k)=>({n,ids:b.slice(k*4,k*4+4)}))}
 function qBoard(){let R=qRank(S);const done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
- const pre=!R.some(r=>r.n),gOf={};if(pre){const by={};R.forEach(r=>by[r.id]=r);const out=[];qOrder().forEach(g=>{const m=g.ids.filter(i=>by[i]);m.forEach(i=>{out.push(by[i]);gOf[i]=g.n;delete by[i]})});R.forEach(r=>{if(by[r.id]){out.push(r);gOf[r.id]=''}});R=out}
- const rows=R.map((r,i)=>{const p=PM[r.id],k=key(r),same=R.filter(x=>x.n&&key(x)===k);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';if(r.n&&!(done&&!G)&&same.length>1)pos='T'+pos;
+ const pre=!R.some(r=>r.n);let rows;
+ if(pre){// 4 cupos por grupo (CS, B, C, D), aunque estén vacíos
+  const by={};R.forEach(r=>by[r.id]=r);const gs=qOrder().map(g=>({n:g.n,sl:[0,1,2,3].map(k=>g.ids[k]&&by[g.ids[k]]?g.ids[k]:null)}));
+  const used=new Set(gs.flatMap(g=>g.sl).filter(Boolean)),rest=R.filter(r=>!used.has(r.id)).map(r=>r.id);
+  rest.forEach(id=>{const c=Math.max(0,'ABCD'.indexOf(catLive(id)));let g=gs.find(g=>g.sl[c]==null)||gs.find(g=>g.sl.includes(null));if(!g){g={n:gs.length+1,sl:[null,null,null,null]};gs.push(g)}const k=g.sl[c]==null?c:g.sl.indexOf(null);g.sl[k]=id});
+  while(gs.length<5)gs.push({n:gs.length+1,sl:[null,null,null,null]});
+  rows=gs.flatMap(g=>g.sl.map((id,k)=>{const ge=k===3;if(!id)return{attr:ge?'class="gend"':'',pos:'G'+g.n,name:'&nbsp;',sub:'&nbsp;',cells:[],tot:null};const r=by[id],p=PM[id];
+   return{attr:`tabindex="0" data-p="${id}"${ge?' class="gend"':''}`,pos:'G'+g.n,name:`${capN(p.name)}${isCS(id)?'<span class="tag" title="Cabeza de serie">CS</span>':''}`,sub:`Índ. ${ixTxt(p)} · por salir`,cells:[],tot:null}}))
+ }else rows=R.map((r,i)=>{const p=PM[r.id],k=key(r),same=R.filter(x=>x.n&&key(x)===k);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';if(r.n&&!(done&&!G)&&same.length>1)pos='T'+pos;
   const why=done&&!G&&i>0&&R[i-1].tp===r.tp?` · desemp. ${tieWhy(R[i-1],r)}`:'';
   const cells=run(S.q[r.id],(x,h)=>G?x-SUR.par[h]:r.nets[h]-SUR.par[h]);
-  const ge=pre&&R[i+1]&&gOf[R[i+1].id]!==gOf[r.id];return{attr:`tabindex="0" data-p="${r.id}"${ge?' class="gend"':''}`,pos:pre?(gOf[r.id]?'G'+gOf[r.id]:'–'):String(pos),name:`${capN(p.name)}${isCS(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''} <span class="mv">${arrow(r.id)}</span>`,sub:`Índ. ${ixTxt(p)} · ${r.n===9?'F':r.n?'H'+r.n:'por salir'}${why}`,cells,tot:r.n?k:null}});
+  return{attr:`tabindex="0" data-p="${r.id}"`,pos:String(pos),name:`${capN(p.name)}${isCS(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''} <span class="mv">${arrow(r.id)}</span>`,sub:`Índ. ${ixTxt(p)} · ${r.n===9?'F':r.n?'H'+r.n:'por salir'}${why}`,cells,tot:r.n?k:null}});
  return mBoard({k:'QUALY · '+(G?'GROSS':'NETO'),par:SUR.par,rows,grp:pre,m:pre?'Orden de salida por grupo (G = grupo) · Cancha Blanca':'Cancha Blanca · 9 hoyos'})}
 function sTop(){const R=S.teams?tRank(S).filter(r=>r.n):[],done=S.teams&&sDone(S);
  const st=(k,cls)=>{const r=R[k];return`<div class="pod ${cls}"><div class="pn">${r?tname(r.t):'Por definir'}</div><div class="pt">${r?fmt(r.tp):'–'}</div><div class="pb${k===0?' gold':''}">${k===0?cupSvg('#f2c94c','#b8860b'):k+1}${k===0?'<span class="p1">1</span>':''}</div></div>`};
