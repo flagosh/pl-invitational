@@ -160,13 +160,13 @@ body.lbbg main>h2,body.lbbg main>.hint,body.lbbg main>p.hint{color:#fff;text-sha
 .sb-w{display:flex;align-items:center;gap:6px}.sb-p{min-width:18px;font-size:15px;color:#5d7a63}.sb-p.g{color:#b8860b}
 .sb-n{text-transform:uppercase;font-weight:600;color:#1c2a20;font-size:clamp(15px,4vw,17px);letter-spacing:0;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-s{font:500 11px Inter,sans-serif;color:#6b7d70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb-t td.u{color:#c3122f}.sb-t td.o{color:#13703a}.sb-t td.e{color:#13703a}.sb-t tbody tr:nth-child(4n):not(:last-child) td,.sb-t.s18 tbody tr:not(:last-child) td{border-bottom:4px solid var(--sbk)}.sb-t .h9{border-right:3px solid var(--sbk)}
+.sb-t td.u{color:#c3122f}.sb-t td.o{color:#13703a}.sb-t td.e{color:#13703a}.sb-t:not(.grp) tbody tr:nth-child(4n):not(:last-child) td,.sb-t.grp tbody tr.gend td,.sb-t.s18 tbody tr:not(:last-child) td{border-bottom:4px solid var(--sbk)}.sb-t .h9{border-right:3px solid var(--sbk)}
 .sb-t .sb-tot{position:sticky;right:0;z-index:1;min-width:36px;border-left:3px solid var(--sbk);font-size:20px;background:#f1f0e6}.sb-t .sb-tot.u{color:#c3122f}
 .sb-t tbody tr{cursor:pointer}.sb-t tbody tr:hover td{background:#eef4ec}
 .sb-t .tag{font-size:10px;margin-left:4px;vertical-align:2px}.sb-n .mv{font-size:11px}
 .sb-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:var(--sbk);color:#fff;font:500 12px Inter,sans-serif;padding:6px 10px;border-radius:0 0 6px 6px;margin-top:-4px}.sb-f i{font-style:normal;color:#ff8a9a;font-weight:700}
 .sb-t tbody td:not(.sb-l){padding:2px}.sb-t .tl{display:flex;align-items:center;justify-content:center;height:100%;min-height:29px;background:#fff;border:1px solid #d6d6cc;border-radius:2px;box-shadow:inset 1px 1px 3px rgba(0,0,0,.22),inset -1px -1px 0 #fff}
-.sb-t .sb-p.tl{min-width:24px;width:24px;min-height:28px;flex:0 0 24px}.sb-t .sb-tot .tl{background:#f7f6ee}
+.sb-t .sb-p.tl{font-size:14px;min-width:24px;width:24px;min-height:28px;flex:0 0 24px}.sb-t .sb-tot .tl{background:#f7f6ee}
 .sb-bw{position:relative;margin:0 9px}.sb-post{position:absolute;top:-22px;bottom:-2px;width:9px;border-radius:2px;background:linear-gradient(90deg,#c9c9c0,#fff 35%,#f1f1ea 65%,#b5b5ac);box-shadow:0 2px 4px rgba(0,0,0,.35);z-index:2}.sb-post.l{left:-9px}.sb-post.r{right:-9px}
 .sb-post::before{content:'';position:absolute;left:50%;top:-12px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4e4dc 55%,#a8a89f);box-shadow:0 1px 2px rgba(0,0,0,.35)}
 @media(min-width:700px){.sb-bw{margin:0 14px}.sb-post{width:14px;top:-30px}.sb-post.l{left:-14px}.sb-post.r{right:-14px}.sb-post::before{width:22px;height:22px;margin-left:-11px;top:-18px}.sb-t .tl{min-height:34px}}
@@ -433,17 +433,20 @@ const tpc=x=>x<0?'tp num under':'tp num';
 
 function mBoard(o){const H=o.par.length,hs=Array.from({length:H},(_,i)=>i);
  const h9=i=>H===18&&i===8?' h9':'',cell=(v,i)=>v==null?`<td class="${h9(i)}"><span class="tl"></span></td>`:`<td class="${v<0?'u':v>0?'o':'e'}${h9(i)}"><span class="tl">${v===0?'E':Math.abs(v)}</span></td>`;
- return`<section class="sb"><div class="sb-a"><small>PL INVITATIONAL · ${o.k}</small><b>LEADERBOARD</b></div><div class="sb-bw"><i class="sb-post l"></i><i class="sb-post r"></i><div class="sb-b"><table class="sb-t${H===18?' s18':''}"><thead><tr><th class="sb-l">HOYO</th>${hs.map(i=>`<th class="${h9(i)}">${i+1}</th>`).join('')}<th class="sb-tot">TOT</th></tr><tr><th class="sb-l">PAR</th>${o.par.map((x,i)=>`<th class="${h9(i)}">${x}</th>`).join('')}<th class="sb-tot">${o.par.reduce((a,b)=>a+b,0)}</th></tr></thead>
+ return`<section class="sb"><div class="sb-a"><small>PL INVITATIONAL · ${o.k}</small><b>LEADERBOARD</b></div><div class="sb-bw"><i class="sb-post l"></i><i class="sb-post r"></i><div class="sb-b"><table class="sb-t${H===18?' s18':''}${o.grp?' grp':''}"><thead><tr><th class="sb-l">HOYO</th>${hs.map(i=>`<th class="${h9(i)}">${i+1}</th>`).join('')}<th class="sb-tot">TOT</th></tr><tr><th class="sb-l">PAR</th>${o.par.map((x,i)=>`<th class="${h9(i)}">${x}</th>`).join('')}<th class="sb-tot">${o.par.reduce((a,b)=>a+b,0)}</th></tr></thead>
  <tbody>${o.rows.map(r=>`<tr ${r.attr||''}><td class="sb-l"><div class="sb-w"><span class="sb-p tl${r.pos==='1'?' g':''}">${r.pos}</span><div style="min-width:0"><div class="sb-n">${r.name}</div><div class="sb-s">${r.sub}</div></div></div></td>${hs.map(i=>cell(r.cells[i],i)).join('')}<td class="sb-tot ${r.tot!=null&&r.tot<0?'u':''}"><span class="tl">${r.tot==null?'':fmt(r.tot)}</span></td></tr>`).join('')}</tbody></table></div>
  <div class="sb-f"><span><i>Rojo</i> bajo par · verde sobre par · E par</span><span>${o.m}</span></div></div></section>`}
 const run=(arr,f)=>{let a=0;return arr.map((x,i)=>x==null?null:(a+=f(x,i)))};
 const capN=n=>esc(surN(n));
-function qBoard(){const R=qRank(S),done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
+// Orden de salida de la Qualy: grupos del admin (si están publicados) o, por mientras, el orden de la última Qualy (Marbella 2026: G4, G1, G2, G3, G5)
+function qOrder(){if(S.gset&&S.groups&&S.groups.length)return S.groups.slice().sort((a,b)=>(a.o??a.n)-(b.o??b.n)).map(g=>({n:g.n,ids:g.ids}));const b=BASE.slice(0,20).map(x=>x.id);return[4,1,2,3,5].map((n,k)=>({n,ids:b.slice(k*4,k*4+4)}))}
+function qBoard(){let R=qRank(S);const done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
+ const pre=!R.some(r=>r.n),gOf={};if(pre){const by={};R.forEach(r=>by[r.id]=r);const out=[];qOrder().forEach(g=>{const m=g.ids.filter(i=>by[i]);m.forEach(i=>{out.push(by[i]);gOf[i]=g.n;delete by[i]})});R.forEach(r=>{if(by[r.id]){out.push(r);gOf[r.id]=''}});R=out}
  const rows=R.map((r,i)=>{const p=PM[r.id],k=key(r),same=R.filter(x=>x.n&&key(x)===k);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';if(r.n&&!(done&&!G)&&same.length>1)pos='T'+pos;
   const why=done&&!G&&i>0&&R[i-1].tp===r.tp?` · desemp. ${tieWhy(R[i-1],r)}`:'';
   const cells=run(S.q[r.id],(x,h)=>G?x-SUR.par[h]:r.nets[h]-SUR.par[h]);
-  return{attr:`tabindex="0" data-p="${r.id}"`,pos:String(pos),name:`${capN(p.name)}${isCS(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''} <span class="mv">${arrow(r.id)}</span>`,sub:`Índ. ${ixTxt(p)} · ${r.n===9?'F':r.n?'H'+r.n:'por salir'}${why}`,cells,tot:r.n?k:null}});
- return mBoard({k:'QUALY · '+(G?'GROSS':'NETO'),par:SUR.par,rows,m:'Cancha Blanca · 9 hoyos'})}
+  const ge=pre&&R[i+1]&&gOf[R[i+1].id]!==gOf[r.id];return{attr:`tabindex="0" data-p="${r.id}"${ge?' class="gend"':''}`,pos:pre?(gOf[r.id]?'G'+gOf[r.id]:'–'):String(pos),name:`${capN(p.name)}${isCS(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''} <span class="mv">${arrow(r.id)}</span>`,sub:`Índ. ${ixTxt(p)} · ${r.n===9?'F':r.n?'H'+r.n:'por salir'}${why}`,cells,tot:r.n?k:null}});
+ return mBoard({k:'QUALY · '+(G?'GROSS':'NETO'),par:SUR.par,rows,grp:pre,m:pre?'Orden de salida por grupo (G = grupo) · Cancha Blanca':'Cancha Blanca · 9 hoyos'})}
 function sTop(){const R=S.teams?tRank(S).filter(r=>r.n):[],done=S.teams&&sDone(S);
  const st=(k,cls)=>{const r=R[k];return`<div class="pod ${cls}"><div class="pn">${r?tname(r.t):'Por definir'}</div><div class="pt">${r?fmt(r.tp):'–'}</div><div class="pb${k===0?' gold':''}">${k===0?cupSvg('#f2c94c','#b8860b'):k+1}${k===0?'<span class="p1">1</span>':''}</div></div>`};
  const bg=R.length?R.slice().sort((a,b)=>a.gp-b.gp)[0]:null;
