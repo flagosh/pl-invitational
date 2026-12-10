@@ -1,0 +1,55 @@
+// Notificaciones push del PL Invitational.
+// - sendPush: cuando la app crea un evento en push/{id} (birdie, bogey o salida de C/D en el Scramble),
+//   lo manda a los celulares que activaron ese tipo de aviso.
+// - birthdays: todos los días a las 9:00 (hora de Chile) avisa quién está de cumpleaños.
+// Todo queda dentro del uso gratuito de Firebase para un grupo de este tamaño.
+const functions = require('firebase-functions/v1');
+const admin = require('firebase-admin');
+admin.initializeApp();
+const db = admin.firestore();
+const APP_URL = 'https://flagosh.github.io/pl-invitational/';
+
+async function sendTo(kind, title, body, tag) {
+  const subs = await db.collection('push_subs').where('p.' + kind, '==', true).get();
+  const docs = subs.docs.filter(d => typeof d.data().tok === 'string');
+  for (let i = 0; i < docs.length; i += 500) {
+    const chunk = docs.slice(i, i + 500);
+    const res = await admin.messaging().sendEachForMulticast({
+      tokens: chunk.map(d => d.data().tok),
+      notification: { title, body },
+      webpush: {
+        notification: { icon: APP_URL + 'icon-192.png', badge: APP_URL + 'icon-192.png', tag: tag || kind },
+        fcmOptions: { link: APP_URL }
+      }
+    });
+    // Borra los celulares que ya no aceptan avisos (app borrada, permiso quitado).
+    await Promise.all(res.responses.map((r, k) => {
+      const c = r.error && r.error.code;
+      return c === 'messaging/registration-token-not-registered' || c === 'messaging/invalid-registration-token'
+        ? chunk[k].ref.delete() : null;
+    }));
+  }
+  return docs.length;
+}
+
+exports.sendPush = functions.firestore.document('push/{id}').onCreate(async (snap, ctx) => {
+  const e = snap.data() || {};
+  if (!['birdie', 'bogey', 'drive'].includes(e.k)) return null;
+  if (Date.now() - (+e.at || 0) > 30 * 60 * 1000) return null; // no avisar eventos viejos
+  await sendTo(e.k, String(e.title || '').slice(0, 80), String(e.body || '').slice(0, 200), ctx.params.id);
+  return null;
+});
+
+exports.birthdays = functions.pubsub.schedule('0 9 * * *').timeZone('America/Santiago').onRun(async () => {
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
+  const md = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  const [priv, namesDoc] = await Promise.all([db.collection('private').get(), db.doc('state/names').get()]);
+  let names = {};
+  try { names = JSON.parse((namesDoc.exists && namesDoc.data().json) || '{}'); } catch (e) { names = {}; }
+  const who = priv.docs.filter(d => typeof d.data().bday === 'string' && d.data().bday.slice(5, 10) === md)
+    .map(d => names[d.id] || d.id);
+  if (!who.length) return null;
+  const list = who.length === 1 ? who[0] : who.slice(0, -1).join(', ') + ' y ' + who.at(-1);
+  await sendTo('bday', '🎂 Cumpleaños en la Cantera', 'Hoy está de cumpleaños ' + list + '. ¡Salud!', 'bday-' + md);
+  return null;
+});

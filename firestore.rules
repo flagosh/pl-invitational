@@ -123,5 +123,23 @@ service cloud.firestore {
         && exists(path('secrets', request.resource.data.pid))
         && get(path('secrets', request.resource.data.pid)).data.pin == request.resource.data.pin;
     }
+    // Notificaciones push: cada celular guarda sus preferencias; solo el admin (y el servidor) leen los tokens
+    match /push_subs/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isPlayer(request.resource.data.pid)
+        && request.resource.data.keys().hasOnly(['pid', 'tok', 'p', 'at'])
+        && request.resource.data.tok is string && request.resource.data.tok.size() <= 400
+        && request.resource.data.p is map;
+      allow delete: if isAdmin() || isPlayer(resource.data.pid);
+    }
+    // Eventos del Scramble que disparan una notificación (solo se crean, nunca se editan)
+    match /push/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if (isAdmin() || isPlayer(request.resource.data.by))
+        && request.resource.data.keys().hasOnly(['k', 'title', 'body', 'by', 'at'])
+        && request.resource.data.k in ['birdie', 'bogey', 'drive']
+        && request.resource.data.title is string && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string && request.resource.data.body.size() <= 200;
+    }
   }
 }
