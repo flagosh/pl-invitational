@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="appv" content="2026-12-10.2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -904,7 +905,13 @@ addEventListener('hashchange',()=>{fromHash();render()});fromHash();
  addEventListener('touchstart',e=>{y0=(scrollY<=0&&!document.querySelector('dialog[open]')&&e.touches.length===1)?e.touches[0].clientY:null;dy=0},{passive:true});
  addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){dy=0;el.style.opacity=0;return}show(dy*.6)},{passive:true});
  addEventListener('touchend',async()=>{if(y0==null)return;const go=dy*.6>85;y0=null;if(!go){el.style.opacity=0;el.style.transform='translate(-50%,-60px)';return}
-  el.classList.add('load');el.lastChild.textContent=' Actualizando…';try{await fetch(location.pathname,{cache:'reload'})}catch(x){}location.reload()},{passive:true})}
+  el.classList.add('load');el.lastChild.textContent=' Actualizando…';freshLoad()},{passive:true})}
+
+// Carga la última versión publicada (evita el caché del iPhone)
+function freshLoad(){location.replace(location.pathname+'?v='+Date.now()+location.hash)}
+{const cur=document.querySelector('meta[name=appv]')?.content;let last=0;
+ const check=async()=>{if(Date.now()-last<60000)return;last=Date.now();try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/name="appv" content="([^"]+)"/)||[])[1];if(v&&cur&&v!==cur&&sessionStorage.getItem('appvTry')!==v){sessionStorage.setItem('appvTry',v);const go=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select')?setTimeout(go,3000):freshLoad();go()}}catch(x){}};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});setInterval(check,5*60000);setTimeout(check,4000)}
 </script>
 </body>
 </html>
