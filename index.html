@@ -311,7 +311,7 @@ function simP(h,par){if(par===3&&Math.random()<.0015)return 1;const mu=.05+h/18*
 function simT(avg,par){if(par===3&&Math.random()<.004)return 1;return par+clamp(Math.round(-.42+avg*.03+rn()*.62),par===5?-2:-1,3)}
 function qStat(X,id){const h=h9(X,id),nets=[];let n=0,g=0,tp=0,gp=0;X.q[id].forEach((x,i)=>{if(x==null)return;n++;g+=x;gp+=x-SUR.par[i];const net=x-stk(h,SUR.si[i],9);nets[i]=net;tp+=net-SUR.par[i]});return{id,n,g,gp,tp,h,nets}}
 const sumN=(s,f)=>s.nets.slice(f).reduce((x,y)=>x+(y||0),0);
-const cmpQ=X=>(a,b)=>((b.n>0)-(a.n>0))||(a.tp-b.tp)||(a.n===9&&b.n===9?(sumN(a,3)-sumN(b,3)||sumN(a,6)-sumN(b,6)||sumN(a,8)-sumN(b,8)||X.coin[a.id]-X.coin[b.id]):0);
+const cmpQ=X=>(a,b)=>((b.n>0)-(a.n>0))||(a.tp-b.tp)||(a.n===9&&b.n===9?(sumN(a,3)-sumN(b,3)||sumN(a,6)-sumN(b,6)||sumN(a,8)-sumN(b,8)||X.coin[a.id]-X.coin[b.id]):0)||(!a.n&&!b.n?HC(X,a.id)-HC(X,b.id):0);
 const qRank=X=>P(X).map(i=>qStat(X,i)).sort(cmpQ(X));
 const qDone=X=>P(X).length>0&&P(X).every(i=>X.q[i].every(x=>x!=null));
 const qStarted=X=>P(X).some(i=>X.q[i].some(x=>x!=null));
