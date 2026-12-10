@@ -220,7 +220,7 @@ const BASE=[
 function normN(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 let ROSTER={added:[],removed:[]};
 const allP=()=>[...BASE,...(ROSTER.added||[]).filter(a=>a&&a.id&&!BASE.some(b=>b.id===a.id)).map(a=>({id:a.id,name:a.name,short:a.short||a.name.split(' ')[0],hcp:Number.isFinite(parseFloat(a.hcp))&&!a.prov?+a.hcp:null,note:'',rut:'',juega:a.juega||''}))];
-const lastKey=n=>{const w=normN(String(n||'')).trim().split(/\s+/);const l=w.length>2&&w.at(-2)==='ruiz'?'ruiz':(w.length>1?w.at(-1):w[0]);return l+' '+w.join(' ')};
+const lastKey=n=>{const w=normN(String(n||'')).trim().split(/\s+/);const l=w.length>2&&w.at(-2)==='ruiz'?'ruiz':w.length>2&&/^(del?|la|los|van|von)$/.test(w.at(-2))?w.at(-2)+w.at(-1):(w.length>1?w.at(-1):w[0]);return l+' '+w.join(' ')};
 const byLast=ids=>ids.slice().sort((a,b)=>lastKey(PM[a]?.name).localeCompare(lastKey(PM[b]?.name),'es'));
 let IDS=BASE.map(p=>p.id);
 const activeIds=()=>IDS.filter(i=>PM[i]&&PM[i].juega==='si');
