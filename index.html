@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="PL Invitational">
 <title>PL Invitational</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: club de amigos, festivo pero ordenado; el tablero manda.
    IDEA: el parche bordado PL y el tablero manual junto al green del 18.
@@ -146,27 +146,28 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 
 body.lbbg::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,20,10,.35),rgba(4,20,10,.7)),url(bg/rocas.jpg) center 80%/cover no-repeat}
 body.lbbg main>h2,body.lbbg main>.hint,body.lbbg main>p.hint{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}body.lbbg main>.hint b{color:#fff}
-.sb{margin:14px auto 0;max-width:1000px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-.sb-a{background:#fbfaf4;color:#0f5523;text-align:center;border-radius:50% 50% 0 0/100% 100% 0 0;padding:22px 12px 4px;border:4px solid #0f5523;border-bottom:0;margin:0 6%}
-.sb-a small{display:block;font:700 clamp(10px,2.8vw,13px) 'Barlow Condensed',sans-serif;letter-spacing:clamp(.08em,.8vw,.28em);white-space:nowrap;color:#0f5523;opacity:.85}
-.sb-a b{display:block;font:700 clamp(30px,8vw,48px)/1 'Barlow Condensed',sans-serif;letter-spacing:.14em}
-.sb-b{background:#fbfaf4;border:4px solid #0f5523;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.sb-t{border-collapse:collapse;width:100%;font-family:'Barlow Condensed',sans-serif;color:#0f5523}
-.sb-t th,.sb-t td{border:1px solid #cfd9cf;text-align:center;padding:0;height:34px;min-width:21px;font-weight:700;font-size:17px}@media(min-width:700px){.sb-t th,.sb-t td{min-width:30px;font-size:20px;height:40px}.sb-t .sb-l{min-width:190px}}
-.sb-t thead th{background:#fbfaf4;font-size:15px;color:#0f5523;height:24px}
-.sb-t thead tr:first-child th{border-top:0}.sb-t thead tr:last-child th{border-bottom:3px solid #0f5523;color:#5d7a63}
-.sb-t .sb-l{position:sticky;left:0;z-index:1;background:#fbfaf4;text-align:left;width:118px;min-width:118px;max-width:118px;padding:3px 4px;box-shadow:3px 0 0 #0f5523}@media(min-width:700px){.sb-t .sb-l{width:auto;max-width:none}}
-.sb-t thead .sb-l{font-size:13px;letter-spacing:.18em}
+.sb,.lbhero{--sbk:#0f5523;--sbt:#0f5523}.sb{margin:14px auto 0;max-width:1000px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.sb-a{background:#fbfaf4;color:var(--sbt);text-align:center;border-radius:50% 50% 0 0/100% 100% 0 0;padding:22px 12px 4px;border:4px solid var(--sbk);border-bottom:0;margin:0 6%}
+.sb-a small{display:block;font:600 clamp(8.5px,2.3vw,12px) Inter,sans-serif;letter-spacing:clamp(.05em,.6vw,.28em);white-space:nowrap;color:#0f5523;opacity:.85}
+.sb-a b{display:block;font:800 clamp(26px,7.2vw,52px)/1 Inter,'Helvetica Neue',Arial,sans-serif;letter-spacing:.02em}
+.sb-b{background:#fbfaf4;border:4px solid var(--sbk);border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sb-t{border-collapse:collapse;width:100%;font-family:Oswald,'Barlow Condensed',sans-serif;color:#1c2a20}
+.sb-t th,.sb-t td{border:1px solid #cfd9cf;text-align:center;padding:0;height:34px;min-width:21px;font-weight:500;font-size:18px}@media(min-width:700px){.sb-t th,.sb-t td{min-width:30px;font-size:20px;height:40px}.sb-t .sb-l{min-width:190px}}
+.sb-t thead th{background:#fbfaf4;font:500 16px Inter,'Helvetica Neue',Arial,sans-serif;color:#1c2a20;height:26px}
+.sb-t thead tr:first-child th{border-top:0}.sb-t thead tr:last-child th{border-bottom:3px solid var(--sbk);color:#5d7a63}
+.sb-t .sb-l{position:sticky;left:0;z-index:1;background:#fbfaf4;text-align:left;width:118px;min-width:118px;max-width:118px;padding:3px 4px;box-shadow:3px 0 0 var(--sbk)}@media(min-width:700px){.sb-t .sb-l{width:auto;max-width:none}}
+.sb-t thead .sb-l{font-size:14px;letter-spacing:.2em;text-align:center}
 .sb-w{display:flex;align-items:center;gap:6px}.sb-p{min-width:18px;font-size:15px;color:#5d7a63}.sb-p.g{color:#b8860b}
-.sb-n{text-transform:uppercase;font-size:16px;letter-spacing:0;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-n{text-transform:uppercase;font-weight:600;color:#1c2a20;font-size:clamp(15px,4vw,17px);letter-spacing:0;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-s{font:500 11px Inter,sans-serif;color:#6b7d70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb-t td.u{color:#c3122f}.sb-t td.o{color:#0f5523}.sb-t td.e{color:#0f5523}
-.sb-t .sb-tot{position:sticky;right:0;z-index:1;min-width:36px;border-left:3px solid #0f5523;font-size:20px;background:#f1f0e6}.sb-t .sb-tot.u{color:#c3122f}
+.sb-t td.u{color:#c3122f}.sb-t td.o{color:#13703a}.sb-t td.e{color:#13703a}.sb-t tbody tr:nth-child(4n):not(:last-child) td{border-bottom:4px solid var(--sbk)}.sb-t .h9{border-right:3px solid var(--sbk)}
+.sb-t .sb-tot{position:sticky;right:0;z-index:1;min-width:36px;border-left:3px solid var(--sbk);font-size:20px;background:#f1f0e6}.sb-t .sb-tot.u{color:#c3122f}
 .sb-t tbody tr{cursor:pointer}.sb-t tbody tr:hover td{background:#eef4ec}
 .sb-t .tag{font-size:10px;margin-left:4px;vertical-align:2px}.sb-n .mv{font-size:11px}
-.sb-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:#0f5523;color:#fff;font:500 12px Inter,sans-serif;padding:6px 10px;border-radius:0 0 6px 6px;margin-top:-4px}.sb-f i{font-style:normal;color:#ff8a9a;font-weight:700}
+.sb-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:var(--sbk);color:#fff;font:500 12px Inter,sans-serif;padding:6px 10px;border-radius:0 0 6px 6px;margin-top:-4px}.sb-f i{font-style:normal;color:#ff8a9a;font-weight:700}
+.k-blk{--sbk:#16181a!important;--sbt:#16181a!important}.k-yel{--sbk:#f2c230!important;--sbt:#0f5523!important}.sb.k-yel .sb-f{color:#14301c}.sb.k-yel .sb-f i{color:#c3122f}
 .sbcd{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:10px}.sbcd h3{margin:0 0 4px;font-size:18px}.sbcd .lb-cd{margin:6px 0 0}
-body.lbbg .status{gap:6px}@media(max-width:600px){body.lbbg .status{gap:5px;margin-bottom:6px}body.lbbg .status .seg button{min-height:32px;padding:0 10px;font-size:14px}body.lbbg .status .b2{min-height:38px;padding:0 10px}body.lbbg .status .avt{display:none}body.lbbg .status .chip{font-size:13px;flex-basis:100%;justify-content:center;max-width:max-content}}.lbhero{aspect-ratio:2.4;max-height:300px;margin:4px calc(-1*max(4vw,16px)) 0;background:url(bg/rocas.jpg) 50% 52%/max(180%,100vw) auto no-repeat;background-position:50% 52%;border-bottom:4px solid #0f5523}@media(min-width:1100px){.lbhero{margin:4px 0 0;border-radius:16px;border:4px solid #0f5523;background-size:100% auto;background-position:50% 48%;aspect-ratio:4.55}}.lbhero+.sb,.lbhero+h2{margin-top:-44px;position:relative}body.lbbg .status .chip{background:rgba(255,255,255,.9);color:#13231a}
+body.lbbg .status{gap:6px}@media(max-width:600px){body.lbbg .status{gap:5px;margin-bottom:6px}body.lbbg .status .seg button{min-height:32px;padding:0 10px;font-size:14px}body.lbbg .status .b2{min-height:38px;padding:0 10px}body.lbbg .status .avt{display:none}body.lbbg .status .chip{font-size:13px;flex-basis:100%;justify-content:center;max-width:max-content}}.lbhero{aspect-ratio:2.4;max-height:300px;margin:4px calc(-1*max(4vw,16px)) 0;background:url(bg/rocas.jpg) 50% 52%/max(180%,100vw) auto no-repeat;background-position:50% 52%;border-bottom:4px solid var(--sbk)}@media(min-width:1100px){.lbhero{margin:4px 0 0;border-radius:16px;border:4px solid var(--sbk);background-size:100% auto;background-position:50% 48%;aspect-ratio:4.55}}.lbhero+.sb,.lbhero+h2{margin-top:-44px;position:relative}body.lbbg .status .chip{background:rgba(255,255,255,.9);color:#13231a}
 body.lbbg .podc{background:rgba(7,22,12,.78)}
 </style>
 </head>
@@ -426,9 +427,9 @@ const tpc=x=>x<0?'tp num under':'tp num';
 
 
 function mBoard(o){const H=o.par.length,hs=Array.from({length:H},(_,i)=>i);
- const cell=v=>v==null?'<td></td>':`<td class="${v<0?'u':v>0?'o':'e'}">${v===0?'E':Math.abs(v)}</td>`;
- return`<section class="sb"><div class="sb-a"><small>PL INVITATIONAL · ${o.k}</small><b>LEADERBOARD</b></div><div class="sb-b"><table class="sb-t"><thead><tr><th class="sb-l">HOYO</th>${hs.map(i=>`<th>${i+1}</th>`).join('')}<th class="sb-tot">TOT</th></tr><tr><th class="sb-l">PAR</th>${o.par.map(x=>`<th>${x}</th>`).join('')}<th class="sb-tot">${o.par.reduce((a,b)=>a+b,0)}</th></tr></thead>
- <tbody>${o.rows.map(r=>`<tr ${r.attr||''}><td class="sb-l"><div class="sb-w"><span class="sb-p${r.pos==='1'?' g':''}">${r.pos}</span><div style="min-width:0"><div class="sb-n">${r.name}</div><div class="sb-s">${r.sub}</div></div></div></td>${hs.map(i=>cell(r.cells[i])).join('')}<td class="sb-tot ${r.tot!=null&&r.tot<0?'u':''}">${r.tot==null?'':fmt(r.tot)}</td></tr>`).join('')}</tbody></table></div>
+ const h9=i=>H===18&&i===8?' h9':'',cell=(v,i)=>v==null?`<td class="${h9(i)}"></td>`:`<td class="${v<0?'u':v>0?'o':'e'}${h9(i)}">${v===0?'E':Math.abs(v)}</td>`;
+ return`<section class="sb ${window.SBK||''}"><div class="sb-a"><small>PL INVITATIONAL · ${o.k}</small><b>LEADERBOARD</b></div><div class="sb-b"><table class="sb-t"><thead><tr><th class="sb-l">HOYO</th>${hs.map(i=>`<th class="${h9(i)}">${i+1}</th>`).join('')}<th class="sb-tot">TOT</th></tr><tr><th class="sb-l">PAR</th>${o.par.map((x,i)=>`<th class="${h9(i)}">${x}</th>`).join('')}<th class="sb-tot">${o.par.reduce((a,b)=>a+b,0)}</th></tr></thead>
+ <tbody>${o.rows.map(r=>`<tr ${r.attr||''}><td class="sb-l"><div class="sb-w"><span class="sb-p${r.pos==='1'?' g':''}">${r.pos}</span><div style="min-width:0"><div class="sb-n">${r.name}</div><div class="sb-s">${r.sub}</div></div></div></td>${hs.map(i=>cell(r.cells[i],i)).join('')}<td class="sb-tot ${r.tot!=null&&r.tot<0?'u':''}">${r.tot==null?'':fmt(r.tot)}</td></tr>`).join('')}</tbody></table></div>
  <div class="sb-f"><span><i>Rojo</i> bajo par · verde sobre par · E par</span><span>${o.m}</span></div></section>`}
 const run=(arr,f)=>{let a=0;return arr.map((x,i)=>x==null?null:(a+=f(x,i)))};
 const capN=n=>esc(surN(n));
@@ -471,7 +472,7 @@ const edNow=()=>{const d=new Date();return{ed:d.getMonth()<=5?'Rocas':'Marbella'
 function withFinal(fn){const k=S,kt=TN;S=JSON.parse(JSON.stringify(k.final));TN=S.tn||{};S.closed=true;try{return fn()}finally{S=k;TN=kt}}
 const showFinal=()=>S.final&&!S.teams&&!qStarted(S);
 function finalView(){const f=S.final;return`<h2>Resultado final · ${esc(f.ed||'')} ${esc(f.year||'')}</h2><p class="hint" style="margin-top:0">Torneo cerrado. Esta tabla queda hasta que parta la próxima Qualy.</p>`+withFinal(()=>{const m=metric;metric='neto';try{return sBoard()}finally{metric=m}}).replace(/ data-t="\d+"/g,'').replace(/<span class="seg" role="group">.*?<\/span>/,'')}
-function tablaView(){if(showFinal())return finalView();return`<div class="status"><span class="chip ${timer?'live':''}"><span class="dot"></span>${timer?'En vivo · ':''}${phase()}</span><span class="seg" role="group"><button aria-pressed="${view==='qualy'}" data-v="qualy">Qualy</button><button aria-pressed="${view==='scramble'}" data-v="scramble">Scramble</button></span><span class="seg" role="group"><button aria-pressed="${metric==='neto'}" data-m="neto">Neto</button><button aria-pressed="${metric==='gross'}" data-m="gross">Gross</button></span><button class="b2${avOn()?' p':''}" data-av="1" aria-pressed="${avOn()}">🔔<span class="avt"> Avisos ${avOn()?'activados':'desactivados'}</span></button></div><div class="lbhero" role="img" aria-label="Casa club de Rocas de Santo Domingo"></div>`+(view==='qualy'?qBoard():sBoard())+`<p class="hint">Toca un ${view==='qualy'?'jugador':'equipo'} para ver su tarjeta. El neto descuenta el índice en proporción a los hoyos jugados; cada casilla muestra cómo va respecto al par después de ese hoyo; las flechas, cuántos puestos subió o bajó en su último hoyo.</p><h2>Premios</h2>${premios()}<p class="hint">Las reglas completas están en la pestaña Bases.</p>`}
+function tablaView(){if(showFinal())return finalView();return`<div class="status"><span class="chip ${timer?'live':''}"><span class="dot"></span>${timer?'En vivo · ':''}${phase()}</span><span class="seg" role="group"><button aria-pressed="${view==='qualy'}" data-v="qualy">Qualy</button><button aria-pressed="${view==='scramble'}" data-v="scramble">Scramble</button></span><span class="seg" role="group"><button aria-pressed="${metric==='neto'}" data-m="neto">Neto</button><button aria-pressed="${metric==='gross'}" data-m="gross">Gross</button></span><button class="b2${avOn()?' p':''}" data-av="1" aria-pressed="${avOn()}">🔔<span class="avt"> Avisos ${avOn()?'activados':'desactivados'}</span></button></div><div class="lbhero ${window.SBK||''}" role="img" aria-label="Casa club de Rocas de Santo Domingo"></div>`+(view==='qualy'?qBoard():sBoard())+`<p class="hint">Toca un ${view==='qualy'?'jugador':'equipo'} para ver su tarjeta. El neto descuenta el índice en proporción a los hoyos jugados; cada casilla muestra cómo va respecto al par después de ese hoyo; las flechas, cuántos puestos subió o bajó en su último hoyo.</p><h2>Premios</h2>${premios()}<p class="hint">Las reglas completas están en la pestaña Bases.</p>`}
 
 // ---------- tarjetas y perfiles ----------
 function mark(g,par){const d=g-par;return d<=-1?`<span class="ring">${g}</span>`:d>=2?`<span class="sq">${g}</span>`:g}
