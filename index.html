@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="appv" content="2026-12-10.2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="PL Invitational">
 <title>PL Invitational</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: club de amigos, festivo pero ordenado; el tablero manda.
    IDEA: el parche bordado PL y el tablero manual junto al green del 18.
@@ -143,6 +144,42 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .vig{display:flex;align-items:center;gap:10px;margin:-10px 0 10px;padding:7px 12px;border-radius:14px;border:2px solid #d4af37;background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(212,175,55,.06))}.vig-c{flex:0 0 24px}.vig-t{flex:1;min-width:0;text-align:center;padding-right:30px}.vig-c .cup{width:24px;height:38px;display:block}.vig-k{font-family:"Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:#f2c94c}.vig-n{font-size:clamp(11.5px,3.5vw,13.5px);white-space:nowrap;font-weight:600;margin-top:2px;line-height:1.3}
 .pn-t{display:flex;flex-direction:column;align-items:center;font-size:clamp(13px,3.3vw,16px)}.pn-t span{white-space:nowrap}
 .chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--green2,#2e9e4f)}
+.pod .pb .cup{height:84%;width:auto;max-width:90%}.s1 .pb .cup{height:88%;width:auto;max-width:90%}.pod .pb{overflow:hidden}
+
+body.lbbg::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,20,10,.35),rgba(4,20,10,.7)),url(bg/rocas.jpg) center 80%/cover no-repeat}
+body.lbbg main>h2,body.lbbg main>.hint,body.lbbg main>p.hint{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}body.lbbg main>.hint b{color:#fff}
+.sb,.lbhero{--sbk:#0f5523;--sbt:#0f5523}.sb{margin:14px auto 0;max-width:1000px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.sb-a{background:#fbfaf4;color:var(--sbt);text-align:center;border-radius:50% 50% 0 0/100% 100% 0 0;padding:22px 12px 4px;border:4px solid var(--sbk);border-bottom:0;margin:0 6%}
+.sb-a small{display:block;font:600 clamp(8.5px,2.3vw,12px) Inter,sans-serif;letter-spacing:clamp(.05em,.6vw,.28em);white-space:nowrap;color:#0f5523;opacity:.85}
+.sb-a b{display:block;font:800 clamp(26px,7.2vw,52px)/1 Inter,'Helvetica Neue',Arial,sans-serif;letter-spacing:.02em}
+.sb-b{background:#fbfaf4;border:4px solid var(--sbk);border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sb-t{border-collapse:collapse;width:100%;font-family:Oswald,'Barlow Condensed',sans-serif;color:#1c2a20}
+.sb-t th,.sb-t td{border:1px solid #cfd9cf;text-align:center;padding:0;height:34px;min-width:21px;font-weight:500;font-size:18px}@media(min-width:700px){.sb-t th,.sb-t td{min-width:30px;font-size:20px;height:40px}.sb-t .sb-l{min-width:190px}}
+.sb-t thead th{background:#fbfaf4;font:500 16px Inter,'Helvetica Neue',Arial,sans-serif;color:#1c2a20;height:26px}
+.sb-t thead tr:first-child th{border-top:0}.sb-t thead tr:last-child th{border-bottom:3px solid var(--sbk);color:#5d7a63}
+.sb-t .sb-l{position:sticky;left:0;z-index:1;background:#fbfaf4;text-align:left;width:118px;min-width:118px;max-width:118px;padding:3px 4px;box-shadow:3px 0 0 var(--sbk)}@media(min-width:700px){.sb-t .sb-l{width:auto;max-width:none}}
+.sb-t thead .sb-l{font-size:14px;letter-spacing:.2em;text-align:center}
+.sb-w{display:flex;align-items:center;gap:6px}.sb-p{min-width:18px;font-size:15px;color:#5d7a63}.sb-p.g{color:#b8860b}
+.sb-n{text-transform:uppercase;font-weight:600;color:#1c2a20;font-size:clamp(15px,4vw,17px);letter-spacing:0;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-s{font:500 11px Inter,sans-serif;color:#6b7d70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-t td.u{color:#c3122f}.sb-t td.o{color:#13703a}.sb-t td.e{color:#13703a}.sb-t:not(.grp) tbody tr:nth-child(4n):not(:last-child) td,.sb-t.grp tbody tr.gend td,.sb-t.s18 tbody tr:not(:last-child) td{border-bottom:4px solid var(--sbk)}.sb-t .h9{border-right:3px solid var(--sbk)}
+.sb-t .sb-tot{position:sticky;right:0;z-index:1;min-width:36px;border-left:3px solid var(--sbk);font-size:20px;background:#f1f0e6}.sb-t .sb-tot.u{color:#c3122f}
+.sb-t tbody tr{cursor:pointer}.sb-t tbody tr:hover td{background:#eef4ec}
+.sb-t .tag{font-size:10px;margin-left:4px;vertical-align:2px}.sb-n .mv{font-size:11px}
+.sb-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:var(--sbk);color:#fff;font:500 12px Inter,sans-serif;padding:6px 10px;border-radius:0 0 6px 6px;margin-top:-4px}.sb-f i{font-style:normal;color:#ff8a9a;font-weight:700}
+.sb-t tbody td:not(.sb-l){padding:2px}.sb-t .tl{display:flex;align-items:center;justify-content:center;height:100%;min-height:29px;background:#fff;border:1px solid #d6d6cc;border-radius:2px;box-shadow:inset 1px 1px 3px rgba(0,0,0,.22),inset -1px -1px 0 #fff}
+.sb-t .sb-p.tl{font-size:14px;min-width:24px;width:24px;min-height:28px;flex:0 0 24px}.sb-t .sb-tot .tl{background:#f7f6ee}
+.sb-bw{position:relative;margin:0 9px}.sb-post{position:absolute;top:-22px;bottom:-2px;width:9px;border-radius:2px;background:linear-gradient(90deg,#c9c9c0,#fff 35%,#f1f1ea 65%,#b5b5ac);box-shadow:0 2px 4px rgba(0,0,0,.35);z-index:2}.sb-post.l{left:-9px}.sb-post.r{right:-9px}
+.sb-post::before{content:'';position:absolute;left:50%;top:-12px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4e4dc 55%,#a8a89f);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+@media(min-width:700px){.sb-bw{margin:0 14px}.sb-post{width:14px;top:-30px}.sb-post.l{left:-14px}.sb-post.r{right:-14px}.sb-post::before{width:22px;height:22px;margin-left:-11px;top:-18px}.sb-t .tl{min-height:34px}}
+@media(max-width:699px){.sb-bw{margin:0 6px}.sb-post{width:6px;top:-18px}.sb-post.l{left:-6px}.sb-post.r{right:-6px}.sb-post::before{width:12px;height:12px;margin-left:-6px;top:-9px}.sb-t tbody td:not(.sb-l){padding:1px}.sb-t th,.sb-t td{min-width:19px}.sb-t .sb-l{width:104px;min-width:104px;max-width:104px}.sb-t .sb-tot{min-width:32px}.sb-t .sb-p.tl{min-width:20px;width:20px;flex-basis:20px;font-size:14px}.sb-w{gap:4px}}
+@media(max-width:699px){.sb-t .sb-l{width:120px;min-width:120px;max-width:120px;padding:2px 3px}.sb-t th,.sb-t td{min-width:18px}.sb-t .sb-p{min-width:20px;width:20px;flex:0 0 20px}.sb-n.n2{font-size:14px}.sb-n.n3{font-size:12.5px}.sb-n .tag{font-size:9px;padding:0 3px;margin-left:2px}.sb-n .mv{font-size:9px}.sb-w{gap:3px}}
+.sb-b.grpb{overflow:visible}.sb-t.grp .sb-p{position:absolute;left:-25px;top:50%;transform:translateY(-50%);z-index:3}.sb-t.grp .sb-p.tl{box-shadow:0 1px 3px rgba(0,0,0,.35),inset 1px 1px 3px rgba(0,0,0,.15);background:#fff;font-weight:600}.sb-t.grp .sb-l{position:relative;z-index:4}@media(max-width:699px){.sb-t.grp .sb-n.n2,.sb-t.grp .sb-n.n3{font-size:15.5px}.sb-t.grp .sb-l{padding-left:5px}}
+@media(min-width:700px){.sb-t.grp .sb-p{left:-34px}}
+.sbcd{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:10px}.sbcd h3{margin:0 0 4px;font-size:18px}.sbcd .lb-cd{margin:6px 0 0}
+body.lbbg .status{gap:6px}@media(max-width:600px){body.lbbg .status{gap:5px;margin-bottom:6px}body.lbbg .status .seg button{min-height:32px;padding:0 10px;font-size:14px}body.lbbg .status .b2{min-height:38px;padding:0 10px}body.lbbg .status .avt{display:none}body.lbbg .status .chip{font-size:13px;flex-basis:100%;justify-content:center;max-width:max-content}}.lbhero{aspect-ratio:2.4;max-height:300px;margin:4px calc(-1*max(4vw,16px)) 0;background:url(bg/rocas.jpg) 50% 52%/max(270%,100vw) auto no-repeat;background-position:52% 53%;border-radius:8px}@media(min-width:1100px){.lbhero{margin:4px 0 0;background-size:160% auto;background-position:52% 51%;aspect-ratio:4.55}}.lbhero+.sb,.lbhero+h2{margin-top:-44px;position:relative}body.lbbg .status .chip{background:rgba(255,255,255,.9);color:#13231a}
+body.lbbg .podc{background:rgba(7,22,12,.78)}
+#ptr{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate(-50%,-60px);opacity:0;z-index:999;background:#fff;color:#0f5523;font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:99px;box-shadow:0 3px 12px rgba(0,0,0,.3);pointer-events:none;transition:opacity .15s}#ptr span{display:inline-block;transition:transform .2s}#ptr.go span{transform:rotate(180deg)}#ptr.load span{animation:ptrs 1s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -180,7 +217,7 @@ const BASE=[
 ['seba','Sebastián Lessmann','Seba L.',3,'',''],['meyer','Pablo Meyer','Meyer',13,'',''],['sierra','Cristian Sierra','Sierra',17,'',''],['yanez','Fernando Yañez','Nano Yañez',24,'',''],
 ['lucas','Lucas Morandé','Lucas M.',-1,'',''],['cifu','Rafael Cifuentes','Petete',14,'',''],['henri','Javier Henriquez','Henriquez',14,'Blancas · Senior',''],['edu','Eduardo Helfmann','Cachito',33,'',''],
 ['prieto','Fernando Prieto','Afi',-1,'',''],['eu','Eugenio Lessmann','Eu L.',17,'',''],['recabal','Gonzalo Recabal','Recabal',15,'',''],['benja','Benjamin Lagos','Benja',30,'',''],
-['nico','Nicolás del Solar','Nico DS',1,'',''],['montes','Agustín Montes','Montes',null,'Reemplaza a Leay',''],['pato','Pato Valenzuela','Pato V.',15,'',''],['felipe','Felipe Lagos','Lagos',20,'',''],
+['nico','Nicolás del Solar','Pilin',1,'',''],['montes','Agustín Montes','Cucho',null,'Reemplaza a Leay',''],['pato','Pato Valenzuela','Pato V.',15,'',''],['felipe','Felipe Lagos','Lagos',20,'',''],
 ['munita','Juan Carlos Munita','Munita',10,'',''],['oliveros','Alberto Oliveros','Oliveros',13,'Blancas · Senior',''],['toba','Cristóbal Lessmann','Toba L.',14,'',''],['siegmund','Cristian Siegmund','Siegmund',18,'','']
 ].map(([id,name,short,hcp,note,rut])=>({id,name,short,hcp,note,rut}));
 // resto de "La Cantera" (chat de WhatsApp): inscritos, pero parten en "No juego" hasta que confirmen
@@ -189,7 +226,7 @@ const BASE=[
 function normN(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 let ROSTER={added:[],removed:[]};
 const allP=()=>[...BASE,...(ROSTER.added||[]).filter(a=>a&&a.id&&!BASE.some(b=>b.id===a.id)).map(a=>({id:a.id,name:a.name,short:a.short||a.name.split(' ')[0],hcp:Number.isFinite(parseFloat(a.hcp))&&!a.prov?+a.hcp:null,note:'',rut:'',juega:a.juega||''}))];
-const lastKey=n=>{const w=normN(String(n||'')).trim().split(/\s+/);const l=w.length>2&&w.at(-2)==='ruiz'?'ruiz':(w.length>1?w.at(-1):w[0]);return l+' '+w.join(' ')};
+const lastKey=n=>{const w=normN(String(n||'')).trim().split(/\s+/);const l=w.length>2&&w.at(-2)==='ruiz'?'ruiz':w.length>2&&/^(del?|la|los|van|von)$/.test(w.at(-2))?w.at(-2)+w.at(-1):(w.length>1?w.at(-1):w[0]);return l+' '+w.join(' ')};
 const byLast=ids=>ids.slice().sort((a,b)=>lastKey(PM[a]?.name).localeCompare(lastKey(PM[b]?.name),'es'));
 let IDS=BASE.map(p=>p.id);
 const activeIds=()=>IDS.filter(i=>PM[i]&&PM[i].juega==='si');
@@ -200,7 +237,7 @@ const SCR={par:[4,4,5,4,4,3,5,3,4,4,5,4,3,4,5,4,3,4],si:[13,9,5,11,1,17,7,15,3,4
 const SLOT=[[1,10,11,20],[2,9,12,19],[3,8,13,18],[4,7,14,17],[5,6,15,16]];
 const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const $=s=>document.querySelector(s);
-const ixTxt=p=>p&&p.idxOk?String(p.idx).replace('.',','):'—';
+const ix1=v=>(Math.round(+v*10)/10).toFixed(1).replace('.',','),ixTxt=p=>p&&p.idxOk?ix1(p.idx):'—';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okPhoto=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<400000;
 const hc=h=>h<0?'+'+(-h):''+h;
@@ -248,8 +285,8 @@ function overlay(X){if(!X)return X;X=JSON.parse(JSON.stringify(X));for(const k o
  if(k[0]==='q'){for(const [pid,arr] of Object.entries(dt)){if(!X.q||!X.q[pid]||!Array.isArray(arr))continue;arr.forEach((v,i)=>{if(v!=null&&i<9){freeze(X);X.q[pid][i]=v}})}}
  else{const t=+k.slice(2);if(!X.teams||!X.teams[t]||!X.s||!X.s[t])continue;(dt.g||[]).forEach((v,i)=>{if(v!=null&&i<18)X.s[t][i]=v});if(X.drives&&X.drives[t])(dt.d||[]).forEach((x,i)=>{if(x&&X.teams[t].includes(x))X.drives[t][i]=x})}}return X}
 let PREV=null;// ---------- Notificaciones push ----------
-const PUSH_K=[['bday','🎂 Cumpleaños de los canteranos'],['birdie','🐦 Birdies y águilas del Scramble'],['bogey','😬 Bogeys del Scramble'],['drive','🏌️ Salidas de los jugadores C y D']];
-const pushP=()=>{try{return{bday:true,birdie:true,bogey:true,drive:true,...JSON.parse(localStorage.getItem('plPushP')||'{}')}}catch(e){return{bday:true,birdie:true,bogey:true,drive:true}}};
+const PUSH_K=[['torneo','📣 Avisos del torneo (pantallazo, salidas, resultados)'],['bday','🎂 Cumpleaños de los canteranos'],['birdie','🐦 Birdies y águilas del Scramble'],['bogey','😬 Bogeys del Scramble'],['drive','🏌️ Salidas de los jugadores C y D']];
+const pushP=()=>{try{return{torneo:true,bday:true,birdie:true,bogey:true,drive:true,...JSON.parse(localStorage.getItem('plPushP')||'{}')}}catch(e){return{torneo:true,bday:true,birdie:true,bogey:true,drive:true}}};
 const pushTok=()=>localStorage.getItem('plPushTok')||'',tokId=t=>t.replace(/[^A-Za-z0-9_-]/g,'_').slice(-120);
 const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -307,7 +344,7 @@ onSnapshot(doc(fs,'state','main'),s=>{stateSeen=true;mode='vivo';if(s.exists()){
 onSnapshot(doc(fs,'state','history'),s=>{try{H=s.exists()?JSON.parse(s.data().json):{champs:[],ucor:[]}}catch(e){H={champs:[],ucor:[]}}if(S)render()},()=>{});
 onSnapshot(doc(fs,'state','roster'),d=>{try{ROSTER=d.exists()?JSON.parse(d.data().json):{added:[],removed:[]}}catch(e){ROSTER={added:[],removed:[]}}rosterReady=true;resetEdition();if(S){refresh();render()}},()=>{});
 const pushRoster=()=>setDoc(doc(fs,'state','roster'),{json:JSON.stringify(ROSTER),at:Date.now()});
-onSnapshot(collection(fs,'form'),q=>{FORM={};q.forEach(d=>FORM[d.id]=d.data());if(S){refresh();render()}},()=>{});
+let formReady=false;onSnapshot(collection(fs,'form'),q=>{formReady=true;FORM={};q.forEach(d=>FORM[d.id]=d.data());if(S){refresh();render()}},()=>{formReady=true});
 let CFG={},SUBS=null;onSnapshot(doc(fs,'state','config'),d=>{CFG=d.exists()?d.data():{};if(S)render();pushRefresh()},()=>{});
 onSnapshot(collection(fs,'votes'),q=>{VOTES={};q.forEach(d=>VOTES[d.id]=d.data());if(S&&tab==='apuestas')render()},()=>{});
 onSnapshot(collection(fs,'profiles'),q=>{PUB={};q.forEach(d=>PUB[d.id]=d.data());pubReady=true;resetEdition();if(S){refresh();render()}},()=>{});
@@ -346,19 +383,28 @@ function simP(h,par){if(par===3&&Math.random()<.0015)return 1;const mu=.05+h/18*
 function simT(avg,par){if(par===3&&Math.random()<.004)return 1;return par+clamp(Math.round(-.42+avg*.03+rn()*.62),par===5?-2:-1,3)}
 function qStat(X,id){const h=h9(X,id),nets=[];let n=0,g=0,tp=0,gp=0;X.q[id].forEach((x,i)=>{if(x==null)return;n++;g+=x;gp+=x-SUR.par[i];const net=x-stk(h,SUR.si[i],9);nets[i]=net;tp+=net-SUR.par[i]});return{id,n,g,gp,tp,h,nets}}
 const sumN=(s,f)=>s.nets.slice(f).reduce((x,y)=>x+(y||0),0);
-const cmpQ=X=>(a,b)=>((b.n>0)-(a.n>0))||(a.tp-b.tp)||(a.n===9&&b.n===9?(sumN(a,3)-sumN(b,3)||sumN(a,6)-sumN(b,6)||sumN(a,8)-sumN(b,8)||X.coin[a.id]-X.coin[b.id]):0);
+const cmpQ=X=>(a,b)=>((b.n>0)-(a.n>0))||(a.tp-b.tp)||(a.n===9&&b.n===9?(sumN(a,3)-sumN(b,3)||sumN(a,6)-sumN(b,6)||sumN(a,8)-sumN(b,8)||X.coin[a.id]-X.coin[b.id]):0)||(!a.n&&!b.n?HC(X,a.id)-HC(X,b.id):0);
 const qRank=X=>P(X).map(i=>qStat(X,i)).sort(cmpQ(X));
 const qDone=X=>P(X).length>0&&P(X).every(i=>X.q[i].every(x=>x!=null));
 const qStarted=X=>P(X).some(i=>X.q[i].some(x=>x!=null));
 function tieWhy(a,b){for(const [f,l] of [[3,'últimos 6'],[6,'últimos 3'],[8,'último hoyo']])if(sumN(a,f)!==sumN(b,f))return l;return'moneda'}
 const nTeams=X=>Math.max(1,Math.round(P(X).length/4));
 // cabezas de serie = categoría A (los índices más bajos, uno por equipo); son los capitanes
-const seedsOf=X=>X.seeds||P(X).slice().sort((a,b)=>HC(X,a)-HC(X,b)||IDS.indexOf(a)-IDS.indexOf(b)).slice(0,nTeams(X));
+// Cabezas de serie por defecto (Felipe 2026-12-10): solo ellos pueden ser categoría A.
+const SEED_IDS=['facu','yayo','seba','lucas','moreno','munita','prieto','raggio','nico'];
+// Categorías: A = cabezas de serie inscritos (por índice, hasta G cupos); B, C y D = el resto por índice, G por categoría.
+// fill=true (sorteo): si faltan cabezas de serie, la A se completa con los mejores índices del resto.
+function catsOf(X,fill,G){const byI=(a,b)=>HC(X,a)-HC(X,b)||IDS.indexOf(a)-IDS.indexOf(b),ids=P(X).slice().sort(byI);G=G||Math.max(5,Math.ceil(ids.length/4));
+ const A=ids.filter(i=>SEED_IDS.includes(i)).slice(0,G);let rest=ids.filter(i=>!A.includes(i));if(fill)while(A.length<G&&rest.length)A.push(rest.shift());
+ return{A,B:rest.slice(0,G),C:rest.slice(G,2*G),D:rest.slice(2*G),G}}
+// Insignia CS: solo los cabezas de serie de la lista que están en la A.
+const isCS=id=>SEED_IDS.includes(id)&&(S.teams?seedsOf(S).includes(id):catLive(id)==='A');
+const seedsOf=X=>X.seeds||catsOf(X,true,nTeams(X)).A.slice(0,nTeams(X));
 // equipos en serpiente por posición: con 20 jugadores da 1/10/11/20, 2/9/12/19, etc. (bases)
 const snake=(ov,T)=>{const t=Array.from({length:T},()=>[]);ov.forEach((id,k)=>{const r=Math.floor(k/T),j=k%T;t[r%2?T-1-j:j].push(id)});return t};
 // grupos por categorías (bases): A, B, C y D por índice de menor a mayor, un jugador de cada una por grupo, lo más parejos posible
-function autoGroups(X,rand){const ids=P(X).slice().sort((a,b)=>HC(X,a)-HC(X,b)||IDS.indexOf(a)-IDS.indexOf(b)),G=Math.max(1,Math.ceil(ids.length/4));
- const cats=[0,1,2,3].map(c=>ids.slice(c*G,(c+1)*G));const perm=cats.map((c,k)=>{const a=c.slice();if(rand)shuf(a);else if(k%2)a.reverse();while(a.length<G)a.push(null);return a});
+function autoGroups(X,rand){const G=Math.max(1,Math.ceil(P(X).length/4)),cc=catsOf(X,true,G);
+ const cats=[cc.A,cc.B,cc.C,cc.D.slice(0,G)];const perm=cats.map((c,k)=>{const a=c.slice();if(rand)shuf(a);else if(k%2)a.reverse();while(a.length<G)a.push(null);return a});
  const costOf=pm=>{const v=[...Array(G).keys()].map(g=>pm.reduce((t,c)=>t+(c[g]?HC(X,c[g]):0),0)),m=v.reduce((a,b)=>a+b,0)/G;return v.reduce((a,x)=>a+(x-m)**2,0)};
  let best=null,bc=Infinity;for(let r=0;r<40;r++){const pm=perm.map(c=>r?shuf(c.slice()):c.slice());let cur=costOf(pm);
   for(let it=0;it<3000&&G>1;it++){const c=Math.floor(Math.random()*4),i=Math.floor(Math.random()*G),j=Math.floor(Math.random()*G);if(i===j)continue;const q=pm[c];[q[i],q[j]]=[q[j],q[i]];const n=costOf(pm);if(n<=cur)cur=n;else[q[i],q[j]]=[q[j],q[i]]}
@@ -366,10 +412,10 @@ function autoGroups(X,rand){const ids=P(X).slice().sort((a,b)=>HC(X,a)-HC(X,b)||
  perm.splice(0,4,...best);
  const g=[...Array(G).keys()].map(k=>({n:k+1,ids:perm.map(c=>c[k]).filter(Boolean)}));return rand?shuf(g).map((x,k)=>({...x,n:k+1})):g}
 // categoría en vivo: inscritos ordenados por índice, divididos en 4 (A-D); se recalcula con cada nuevo inscrito. Con grupos sorteados manda el grupo.
-const catLive=id=>{const ids=P(S).slice().sort((a,b)=>HC(S,a)-HC(S,b)||IDS.indexOf(a)-IDS.indexOf(b)),k=ids.indexOf(id);if(k<0)return'';const G=Math.max(5,Math.ceil(ids.length/4));return'ABCD'[Math.min(3,Math.floor(k/G))]};
+const catLive=id=>{const c=catsOf(S,false);return'ABCD'.split('').find(k=>c[k].includes(id))||''};
 const catIn=(X,id)=>{if(X.gset){const g=(X.groups||[]).find(x=>x.ids.includes(id));if(g)return'ABCD'[g.ids.indexOf(id)]||''}return catLive(id)};
 function catCard(){const ids=P(S);if(!ids.length)return'';const by={A:[],B:[],C:[],D:[]};ids.slice().sort((a,b)=>HC(S,a)-HC(S,b)||IDS.indexOf(a)-IDS.indexOf(b)).forEach(i=>{const c=catLive(i);if(by[c])by[c].push(i)});
- return`<div class="card"><h3>Categorías</h3><p class="sm" style="margin:0 0 8px">Por índice, de menor a mayor, entre los ${ids.length} que van a Santo Domingo. Primero se llena la A (5 cupos), luego la B, la C y la D. Se actualizan cada vez que alguien se inscribe. Los A son los capitanes.</p>${'ABCD'.split('').map(c=>`<div class="catrow"><b class="cat">${c}</b><div class="catl">${by[c].length?by[c].map(i=>'<span class="catp">'+esc(PM[i].short||PM[i].name)+' <span class="sm">'+ixTxt(PM[i])+'</span></span>').join(''):'<span class="sm">—</span>'}</div></div>`).join('')}</div>`}
+ return`<div class="card"><h3>Categorías</h3><p class="sm" style="margin:0 0 8px">Por índice, de menor a mayor, entre los ${ids.length} que van a Santo Domingo. La A es para los cabezas de serie (5 cupos); el resto se reparte por índice en B, C y D. Se actualizan cada vez que alguien se inscribe. Los A son los capitanes.</p>${'ABCD'.split('').map(c=>`<div class="catrow"><b class="cat">${c}</b><div class="catl">${by[c].length?by[c].map(i=>'<span class="catp">'+esc(PM[i].short||PM[i].name)+' <span class="sm">'+ixTxt(PM[i])+'</span></span>').join(''):'<span class="sm">—</span>'}</div></div>`).join('')}</div>`}
 function normalize(X){for(const i of Object.keys(PM)){if(!X.q[i])X.q[i]=Array(9).fill(null);if(X.coin[i]==null)X.coin[i]=Math.random()}
  if(!X.ids&&!qStarted(X)){const want=P(X).slice().sort().join(),have=X.groups.flatMap(g=>g.ids).sort().join();if(want!==have){X.groups=autoGroups(X,false)}}}
 function project(X){const R=qRank(X),sd=seedsOf(X),ov=[...R.filter(s=>sd.includes(s.id)),...R.filter(s=>!sd.includes(s.id))].map(s=>s.id);return{ov,teams:snake(ov,nTeams(X))}}
@@ -407,7 +453,7 @@ function step(X){
 let tab='campeones',view='qualy',metric='neto',mv={},timer=null,ing={k:'q',id:'seba'},askedPub=false,loginShown=false;
 const CLUBS=['Marbella Country Club','Rocas de Santo Domingo','Club de Golf Los Leones','Prince of Wales Country Club','Club de Golf Sport Francés','Club de Golf La Dehesa','Club de Golf Valle Escondido','Lomas de La Dehesa','Club de Golf Hacienda Chicureo','Las Brisas de Chicureo','Las Brisas de Santo Domingo','Club de Polo y Equitación San Cristóbal','Club de Golf Cachagua','Granadilla Country Club','Club de Golf Los Lirios','Club de Golf La Serena','Club de Golf Las Araucarias','Club de Golf Pucón','Sainte Martine Country Club','Mapocho Country Club'];
 const clubsTxt=p=>(p.clubs||[]).filter(Boolean).join(' · ');
-const TABS=[['campeones','Campeones'],['tabla','Tabla'],['ingresar','Ingresar'],['equipos','Equipos'],['inscritos','Canteranos PL'],['apuestas','Apuestas'],['bases','Bases'],['admin','Admin']];
+const TABS=[['campeones','Campeones'],['tabla','Leaderboard'],['ingresar','Ingresar'],['equipos','Equipos'],['inscritos','Canteranos PL'],['apuestas','Apuestas'],['bases','Bases'],['admin','Admin']];
 const ini=n=>esc(String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
 const av=(id,c='')=>{const p=PM[id];return`<span class="av ${c}">${p.photo?`<img src="${p.photo}" alt="">`:ini(p.name)}</span>`};
 function openDlg(t,sub,body,narrow){const d=$('#dlg');d.className=narrow?'n':'';d.innerHTML=`<div class="dh"><div><h3>${t}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="b" data-close>Cerrar</button></div><div class="db">${body}</div>`;if(!d.open)d.showModal();return d}
@@ -425,10 +471,30 @@ function phase(){if(!S)return'';if(!S.teams){const m=Math.max(0,...P(S).map(i=>S
 const arrow=k=>mv[k]>0?`<span class="up">▲${mv[k]}</span>`:mv[k]<0?`<span class="dn">▼${-mv[k]}</span>`:'';
 const tpc=x=>x<0?'tp num under':'tp num';
 
-function qBoard(){const R=qRank(S),done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
- return`<div class="board scroll"><table><thead><tr><th>Pos</th><th>Jugador</th><th class="num">Hoyo</th><th class="num hide-s">${G?'Neto':'Gross'}</th><th class="num">${G?'Gross':'Neto'}</th><th></th></tr></thead><tbody>${R.map((r,i)=>{const p=PM[r.id],k=key(r),same=R.filter(x=>x.n&&key(x)===k);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';if(r.n&&!(done&&!G)&&same.length>1)pos='T'+pos;
- const why=done&&!G&&i>0&&R[i-1].tp===r.tp?` · desempate ${tieWhy(R[i-1],r)}`:'';
- return`<tr tabindex="0" data-p="${r.id}"><td class="pos">${pos}</td><td><div class="who">${av(r.id)}<div><span class="nm">${esc(p.name)}</span>${seedsOf(S).includes(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''}<div class="sm">Índice ${ixTxt(PM[r.id])}${why}</div></div></div></td><td class="num">${r.n===9?'F':r.n||'–'}</td><td class="num hide-s">${r.n?(G?fmt(r.tp):r.g):'–'}</td><td class="${tpc(k)}">${r.n?fmt(k):'–'}</td><td class="mv">${arrow(r.id)}</td></tr>`}).join('')}</tbody></table></div>`}
+
+function mBoard(o){const H=o.par.length,hs=Array.from({length:H},(_,i)=>i);
+ const h9=i=>H===18&&i===8?' h9':'',cell=(v,i)=>v==null?`<td class="${h9(i)}"><span class="tl"></span></td>`:`<td class="${v<0?'u':v>0?'o':'e'}${h9(i)}"><span class="tl">${v===0?'E':Math.abs(v)}</span></td>`;
+ return`<section class="sb"><div class="sb-a"><small>PL INVITATIONAL · ${o.k}</small><b>LEADERBOARD</b></div><div class="sb-bw"><i class="sb-post l"></i><i class="sb-post r"></i><div class="sb-b${o.grp?' grpb':''}"><table class="sb-t${H===18?' s18':''}${o.grp?' grp':''}"><thead><tr><th class="sb-l">HOYO</th>${hs.map(i=>`<th class="${h9(i)}">${i+1}</th>`).join('')}<th class="sb-tot">TOT</th></tr><tr><th class="sb-l">PAR</th>${o.par.map((x,i)=>`<th class="${h9(i)}">${x}</th>`).join('')}<th class="sb-tot">${o.par.reduce((a,b)=>a+b,0)}</th></tr></thead>
+ <tbody>${o.rows.map(r=>`<tr ${r.attr||''}><td class="sb-l"><div class="sb-w"><span class="sb-p${r.pos?' tl':''}${r.pos==='1'?' g':''}">${r.pos}</span><div style="min-width:0"><div class="sb-n${(()=>{const L=r.name.replace(/<span[^>]*>.*?<\/span>/g,'').replace(/<[^>]+>|&nbsp;/g,'').trim().length+(/>CS</.test(r.name)?3:0)+(/class="(up|dn)"/.test(r.name)?2:0);return L>=13?' n3':L>=10?' n2':''})()}">${r.name}</div><div class="sb-s">${r.sub}</div></div></div></td>${hs.map(i=>cell(r.cells[i],i)).join('')}<td class="sb-tot ${r.tot!=null&&r.tot<0?'u':''}"><span class="tl">${r.tot==null?'':fmt(r.tot)}</span></td></tr>`).join('')}</tbody></table></div>
+ <div class="sb-f"><span><i>Rojo</i> bajo par · verde sobre par · E par</span><span>${o.m}</span></div></div></section>`}
+const run=(arr,f)=>{let a=0;return arr.map((x,i)=>x==null?null:(a+=f(x,i)))};
+const capN=n=>esc(surN(n));
+// Orden de salida de la Qualy: grupos del admin (si están publicados) o, por mientras, el orden de la última Qualy (Marbella 2026), renumerado G1..G5
+function qOrder(){if(S.gset&&S.groups&&S.groups.length)return S.groups.slice().sort((a,b)=>(a.o??a.n)-(b.o??b.n)).map(g=>({n:g.n,ids:g.ids}));const b=BASE.slice(0,20).map(x=>x.id);return[1,2,3,4,5].map((n,k)=>({n,ids:b.slice(k*4,k*4+4)}))}
+function qBoard(){let R=qRank(S);const done=qDone(S),G=metric==='gross';const key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
+ const pre=!R.some(r=>r.n);let rows;
+ if(pre){// 4 cupos por grupo (CS, B, C, D), aunque estén vacíos
+  const by={};R.forEach(r=>by[r.id]=r);const gs=qOrder().map(g=>({n:g.n,sl:[0,1,2,3].map(k=>g.ids[k]&&by[g.ids[k]]?g.ids[k]:null)}));
+  const used=new Set(gs.flatMap(g=>g.sl).filter(Boolean)),rest=R.filter(r=>!used.has(r.id)).map(r=>r.id);
+  rest.forEach(id=>{const c=Math.max(0,'ABCD'.indexOf(catLive(id)));let g=gs.find(g=>g.sl[c]==null)||gs.find(g=>g.sl.includes(null));if(!g){g={n:gs.length+1,sl:[null,null,null,null]};gs.push(g)}const k=g.sl[c]==null?c:g.sl.indexOf(null);g.sl[k]=id});
+  while(gs.length<5)gs.push({n:gs.length+1,sl:[null,null,null,null]});
+  rows=gs.flatMap(g=>g.sl.map((id,k)=>{const ge=k===3,gp=k?'':'G'+g.n;if(!id)return{attr:ge?'class="gend"':'',pos:gp,name:'&nbsp;',sub:'&nbsp;',cells:[],tot:null};const r=by[id],p=PM[id];
+   return{attr:`tabindex="0" data-p="${id}"${ge?' class="gend"':''}`,pos:gp,name:`${capN(p.name)}${isCS(id)?'<span class="tag" title="Cabeza de serie">CS</span>':''}`,sub:`Índ. ${ixTxt(p)}`,cells:[],tot:null}}))
+ }else rows=R.map((r,i)=>{const p=PM[r.id],k=key(r),same=R.filter(x=>x.n&&key(x)===k);let pos=r.n?(done&&!G?i+1:R.findIndex(x=>x.n&&key(x)===k)+1):'–';if(r.n&&!(done&&!G)&&same.length>1)pos='T'+pos;
+  const why=done&&!G&&i>0&&R[i-1].tp===r.tp?` · desemp. ${tieWhy(R[i-1],r)}`:'';
+  const cells=run(S.q[r.id],(x,h)=>G?x-SUR.par[h]:r.nets[h]-SUR.par[h]);
+  return{attr:`tabindex="0" data-p="${r.id}"`,pos:String(pos),name:`${capN(p.name)}${isCS(r.id)?'<span class="tag" title="Cabeza de serie">CS</span>':''} <span class="mv">${arrow(r.id)}</span>`,sub:`Índ. ${ixTxt(p)} · ${r.n===9?'F':r.n?'H'+r.n:'por salir'}${why}`,cells,tot:r.n?k:null}});
+ return mBoard({k:'QUALY · '+(G?'GROSS':'NETO'),par:SUR.par,rows,grp:pre,m:pre?'Orden de salida por grupo (G = grupo) · Cancha Blanca':'Cancha Blanca · 9 hoyos'})}
 function sTop(){const R=S.teams?tRank(S).filter(r=>r.n):[],done=S.teams&&sDone(S);
  const st=(k,cls)=>{const r=R[k];return`<div class="pod ${cls}"><div class="pn">${r?tname(r.t):'Por definir'}</div><div class="pt">${r?fmt(r.tp):'–'}</div><div class="pb${k===0?' gold':''}">${k===0?cupSvg('#f2c94c','#b8860b'):k+1}${k===0?'<span class="p1">1</span>':''}</div></div>`};
  const bg=R.length?R.slice().sort((a,b)=>a.gp-b.gp)[0]:null;
@@ -436,17 +502,17 @@ function sTop(){const R=S.teams?tRank(S).filter(r=>r.n):[],done=S.teams&&sDone(S
  return`<section class="podc" style="margin-top:12px"><h2 class="podh">${done?'Campeones':'Scramble'} · PL Invitational</h2><div class="podg">${st(1,'s2')}${st(0,'s1')}${st(2,'s3')}</div>
  <div class="pl-l"><p>Mejor gross ${bg?`<b>${tname(bg.t)}</b> ${fmt(bg.gp)} (${bg.g})`:'Por definir'}</p><p>Fairest Drive ${fd}</p><p>Best Approach ${ba}</p></div></section>
  <div class="grid aw2">${markCard('fd')}${markCard('ba')}</div>`}
-function sBoard(){if(!S.teams){const n=Math.max(5,nTeams(S));return sTop()+`<section class="lb"><div class="lb-h"><b>Leaderboard</b><span class="seg" role="group"><button aria-pressed="${metric!=='gross'}" data-m="neto">Neto</button><button aria-pressed="${metric==='gross'}" data-m="gross">Gross</button></span></div><div class="lb-r lb-th"><div>Pos</div><div>Equipo</div><div class="lb-s">Gross</div><div class="lb-s on">Neto</div></div>${Array.from({length:n},(_,t)=>`<div class="lb-r"><div class="lb-p"><b>–</b></div><div class="lb-i"><div class="lb-n">Equipo ${t+1}</div><div class="sm">Por armar · sale de los resultados de la Qualy</div></div><div class="lb-s"><b>–</b></div><div class="lb-s on"><b>–</b></div></div>`).join('')}</section>`}
+function sBoard(){if(!S.teams){const n=Math.max(5,nTeams(S));return mBoard({k:'SCRAMBLE · '+(metric==='gross'?'GROSS':'NETO'),par:SCR.par,rows:Array.from({length:n},(_,t)=>({pos:'–',name:'Equipo '+(t+1),sub:'Por armar · sale de la Qualy',cells:[],tot:null})),m:'Roja + Azul · 18 hoyos'})+sTop()}
  const G=metric==='gross',R=tRank(S),done=sDone(S),key=r=>G?r.gp:r.tp;if(G)R.sort((a,b)=>((b.n>0)-(a.n>0))||a.gp-b.gp);
  const ab=id=>{const w=PM[id].name.split(' ');return esc(w[0]+(w.length>1?' '+w[w.length>2&&normN(w.at(-2))==='del'?w.length-2:w.length-1][0]+'.':''))};
  const sal=r=>{if(!r.n)return'';const c={},p3={};r.ids.forEach(i=>{c[i]=0;p3[i]=0});(S.drives[r.t]||[]).forEach((i,h)=>{if(S.s[r.t][h]!=null&&c[i]!=null){c[i]++;if(SCR.par[h]===3)p3[i]++}});
   return`<div class="lb-cd">${r.ids.slice(2,4).map((i,k)=>{const ok=c[i]>=4&&p3[i]>=1,f=[];if(c[i]<4)f.push('faltan '+(4-c[i]));if(!p3[i])f.push('falta par 3');return`<span class="${ok?'ok':r.n===18?'bad':''}"><b>${'CD'[k]}</b> ${esc(PM[i].short||PM[i].name)}: ${c[i]} salida${c[i]===1?'':'s'}${p3[i]?' · par 3 ✓':''}${ok?' ✓':f.length?' · '+f.join(', '):''}</span>`}).join('')}</div>`};
  const parPl=r=>S.s[r.t].reduce((a,x,h)=>a+(x==null?0:SCR.par[h]),0);
  const rows=R.map((r,i)=>{const k=key(r),tied=r.n&&R.filter(x=>x.n&&key(x)===k).length>1;const pos=r.n?(done&&!G?String(i+1):(tied?'T':'')+(R.findIndex(x=>x.n&&key(x)===k)+1)):'–';
-  const net=parPl(r)+r.tp,st=r.n===18?'Terminó ✓':r.n?r.n+' hoyos jugados':'Por salir';
-  return`<div class="lb-r" tabindex="0" data-t="${r.t}"><div class="lb-p"><b class="${pos==='1'?'gold':''}">${pos}</b><span class="mv">${arrow('t'+r.t)}</span></div><div class="lb-i"><span class="stackav lb-av">${r.ids.map(id=>av(id)).join('')}</span><div class="lb-n">${tname(r.t)}${done&&!G&&i===0?'<span class="tag">Campeón</span>':''}</div><div class="sm">${r.ids.map(i=>esc(PM[i].short||PM[i].name)).join(' · ')}</div><div class="sm">Índice ${r.th} · ${st}${r.disc?` · −${r.disc} por premios`:''}</div>${sal(r)}</div>
-  <div class="lb-s ${G?'on':''}"><b class="${r.gp<0&&r.n?'under':''}">${r.n?fmt(r.gp):'–'}</b><span>${r.n?r.g:''}</span></div><div class="lb-s ${G?'':'on'}"><b class="${r.tp<0&&r.n?'under':''}">${r.n?fmt(r.tp):'–'}</b><span>${r.n?net:''}</span></div></div>`}).join('');
- return sTop()+`<section class="lb"><div class="lb-h"><b>Leaderboard</b><span class="seg" role="group"><button aria-pressed="${!G}" data-m="neto">Neto</button><button aria-pressed="${G}" data-m="gross">Gross</button></span></div><div class="lb-r lb-th"><div>Pos</div><div>Equipo</div><div class="lb-s ${G?'on':''}">Gross</div><div class="lb-s ${G?'':'on'}">Neto</div></div>${rows}</section>${S.po&&S.po.txt.length?`<p class="hint"><b>Desempate:</b> ${esc(S.po.txt.join(' '))}</p>`:''}`}
+  const st=r.n===18?'F':r.n?'H'+r.n:'por salir',cells=run(S.s[r.t],(x,h)=>G?x-SCR.par[h]:x-stk(r.th,SCR.si[h],18)-SCR.par[h]);
+  return{attr:`tabindex="0" data-t="${r.t}"`,pos,name:`${esc(tname(r.t))}${done&&!G&&i===0?'<span class="tag">Campeón</span>':''} <span class="mv">${arrow('t'+r.t)}</span>`,sub:`${r.ids.map(i=>esc(surN(PM[i].name))).join(' · ')} · Índ. ${ix1(r.th)} · ${st}${r.disc?` · −${r.disc} premios`:''}`,cells,tot:r.n?k:null,r}});
+ const cd=rows.filter(x=>x.r.n).map(x=>`<div><b>${esc(tname(x.r.t))}</b>${sal(x.r)}</div>`).join('');
+ return mBoard({k:'SCRAMBLE · '+(G?'GROSS':'NETO'),par:SCR.par,rows,m:'Roja + Azul · 18 hoyos'})+(cd?`<section class="sbcd"><h3>Salidas jugadores C y D</h3>${cd}</section>`:'')+sTop()+`${S.po&&S.po.txt.length?`<p class="hint"><b>Desempate:</b> ${esc(S.po.txt.join(' '))}</p>`:''}`}
 function premios(){const R=qRank(S),qd=qDone(S),done=sDone(S);let ch='';
  if(S.s){let worst=null,list=[];S.s.forEach((a,t)=>{const th=Math.round(tAvg(S,S.teams[t])/2);a.forEach((x,i)=>{if(x==null)return;const v=x-stk(th,SCR.si[i],18)-SCR.par[i];if(worst==null||v>worst){worst=v;list=[]}if(v===worst)list.push(tname(t)+' en el hoyo '+(i+1))})});if(worst!=null)ch=`<b>${fmt(worst)} neto</b>: ${list.join(', ')}`}
  const hist=h=>h&&h.length?`<p class="note">La marca pasó por: ${h.map(tname).join(' → ')}</p>`:'';const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
@@ -456,13 +522,13 @@ function premios(){const R=qRank(S),qd=qDone(S),done=sDone(S);let ch='';
  ${card('Fairest Drive · hoyo 9 Azul',S.fd?(S.fd.win==null?'<p>Ningún equipo quedó en el fairway.</p>':`<p><b>${tname(S.fd.win)}</b>${S.fd.y?' con '+S.fd.y+' yardas en el fairway':''}. Gana un golpe de descuento.</p>`)+hist(S.fd.h):'<p class="sm">Pendiente · requisito Jäger.</p>')}
  ${card('Chacal',ch?`<p>${ch}</p><p class="note">Peor score neto sobre par en un hoyo del Scramble${done?'':' (hasta ahora)'}.</p>`:'<p class="sm">Se calcula durante el Scramble.</p>')}
  ${card('Hoyo en 1',S.aces.length?S.aces.map(a=>`<p><b>${esc(PM[a.who]?.name||'')}</b>${a.team!=null?' ('+tname(a.team)+')':''} · ${esc(a.where)}. Pozo: $10.000 por jugador.</p>`).join(''):'<p class="sm">Nadie todavía. Si pasa, cada jugador pone $10.000 para el pozo.</p>')}</div>`}
-function bases(){return`<details><summary>Bases del torneo</summary><ul class="rules"><li>Qualy medal play al neto, índice completo, 9 hoyos de la Cancha Blanca. Empates: últimos 6, 3 y 1 hoyos; luego moneda.</li><li>Cabezas de serie: la categoría A (los 5 índices más bajos), uno por equipo y capitán; ordenados 1° a 5° por su Qualy.</li><li>Scramble de 5 equipos de 4 en Roja + Azul, al neto con el 50% del promedio de los índices.</li><li>Cada jugador pone al menos 4 salidas, una en un par 3.</li><li>Best Approach (hoyo 6 Roja, solo en green) y Fairest Drive (hoyo 9 Azul) dan un golpe de descuento. Requisito Jäger.</li><li>Empate en el Scramble: 1 hoyo de desempate, match desde 100 yardas, putt de 5 metros.</li><li>Sour o destilado obligatorio en la pasada y 2 cervezas por vuelta: lo fiscaliza el Comité.</li><li>Inscripción $85.000 por persona.</li></ul>
+function bases(){return`<details><summary>Bases del torneo</summary><ul class="rules"><li>Qualy medal play al neto, índice completo, 9 hoyos de la Cancha Blanca. Empates: últimos 6, 3 y 1 hoyos; luego moneda.</li><li>Cabezas de serie: la categoría A (cabezas de serie predefinidos, 5 cupos), uno por equipo y capitán; ordenados 1° a 5° por su Qualy.</li><li>Scramble de 5 equipos de 4 en Roja + Azul, al neto con el 50% del promedio de los índices.</li><li>Cada jugador pone al menos 4 salidas, una en un par 3.</li><li>Best Approach (hoyo 6 Roja, solo en green) y Fairest Drive (hoyo 9 Azul) dan un golpe de descuento. Requisito Jäger.</li><li>Empate en el Scramble: 1 hoyo de desempate, match desde 100 yardas, putt de 5 metros.</li><li>Sour o destilado obligatorio en la pasada y 2 cervezas por vuelta: lo fiscaliza el Comité.</li><li>Inscripción $85.000 por persona.</li></ul>
  <p class="note">Supuestos: índice completo en 9 hoyos = mitad del índice; índice de juego = índice redondeado, congelado al primer golpe de la Qualy.</p></details>`}
 const edNow=()=>{const d=new Date();return{ed:d.getMonth()<=5?'Rocas':'Marbella',year:String(d.getFullYear())}};
 function withFinal(fn){const k=S,kt=TN;S=JSON.parse(JSON.stringify(k.final));TN=S.tn||{};S.closed=true;try{return fn()}finally{S=k;TN=kt}}
 const showFinal=()=>S.final&&!S.teams&&!qStarted(S);
 function finalView(){const f=S.final;return`<h2>Resultado final · ${esc(f.ed||'')} ${esc(f.year||'')}</h2><p class="hint" style="margin-top:0">Torneo cerrado. Esta tabla queda hasta que parta la próxima Qualy.</p>`+withFinal(()=>{const m=metric;metric='neto';try{return sBoard()}finally{metric=m}}).replace(/ data-t="\d+"/g,'').replace(/<span class="seg" role="group">.*?<\/span>/,'')}
-function tablaView(){if(showFinal())return finalView();return`<div class="status"><span class="chip ${timer?'live':''}"><span class="dot"></span>${timer?'En vivo · ':''}${phase()}</span><span class="seg" role="group"><button aria-pressed="${view==='qualy'}" data-v="qualy">Qualy</button><button aria-pressed="${view==='scramble'}" data-v="scramble">Scramble</button></span>${view==='qualy'?`<span class="seg" role="group"><button aria-pressed="${metric==='neto'}" data-m="neto">Neto</button><button aria-pressed="${metric==='gross'}" data-m="gross">Gross</button></span>`:''}<button class="b2${avOn()?' p':''}" data-av="1" aria-pressed="${avOn()}">🔔 Avisos ${avOn()?'activados':'desactivados'}</button></div>`+(view==='qualy'?qBoard():sBoard())+`<p class="hint">Toca un ${view==='qualy'?'jugador':'equipo'} para ver su tarjeta. El neto descuenta el índice en proporción a los hoyos jugados; las flechas muestran cuántos puestos subió o bajó en su último hoyo.</p><h2>Premios</h2>${premios()}<p class="hint">Las reglas completas están en la pestaña Bases.</p>`}
+function tablaView(){if(showFinal())return finalView();return`<div class="status"><span class="chip ${timer?'live':''}"><span class="dot"></span>${timer?'En vivo · ':''}${phase()}</span><span class="seg" role="group"><button aria-pressed="${view==='qualy'}" data-v="qualy">Qualy</button><button aria-pressed="${view==='scramble'}" data-v="scramble">Scramble</button></span><span class="seg" role="group"><button aria-pressed="${metric==='neto'}" data-m="neto">Neto</button><button aria-pressed="${metric==='gross'}" data-m="gross">Gross</button></span><button class="b2${avOn()?' p':''}" data-av="1" aria-pressed="${avOn()}">🔔<span class="avt"> Avisos ${avOn()?'activados':'desactivados'}</span></button></div><div class="lbhero" role="img" aria-label="Casa club de Rocas de Santo Domingo"></div>`+(view==='qualy'?qBoard():sBoard())+`<p class="hint">Toca un ${view==='qualy'?'jugador':'equipo'} para ver su tarjeta. El neto descuenta el índice en proporción a los hoyos jugados; cada casilla muestra cómo va respecto al par después de ese hoyo; las flechas, cuántos puestos subió o bajó en su último hoyo.</p><h2>Premios</h2>${premios()}<p class="hint">Las reglas completas están en la pestaña Bases.</p>`}
 
 // ---------- tarjetas y perfiles ----------
 function mark(g,par){const d=g-par;return d<=-1?`<span class="ring">${g}</span>`:d>=2?`<span class="sq">${g}</span>`:g}
@@ -473,7 +539,7 @@ function pCard(id){if(!P(S).includes(id))return openDlg(esc(PM[id].name),'Canter
 const tName2=t=>tname(t)+' · '+S.teams[t].map(i=>esc(PM[i].short)).join(', ');
 function tCard(t){const r=tStat(S,t),hs=[...Array(18).keys()],cnt={},p3={};r.ids.forEach(i=>{cnt[i]=0;p3[i]=0});S.drives[t].forEach((i,h)=>{if(S.s[t][h]!=null){cnt[i]++;if(SCR.par[h]===3)p3[i]++}});
  const half=(a,b,lab)=>`<div class="scroll" style="margin-bottom:12px"><table class="sc"><tr><th>${lab}</th>${hs.slice(a,b).map(i=>`<th>${i-a+1}</th>`).join('')}<th>Tot</th></tr><tr class="bd"><td>Par</td>${hs.slice(a,b).map(i=>`<td>${SCR.par[i]}</td>`).join('')}<td>36</td></tr><tr class="bd"><td>Ventaja</td>${hs.slice(a,b).map(i=>`<td>${SCR.si[i]}</td>`).join('')}<td></td></tr><tr><td>Gross</td>${hs.slice(a,b).map(i=>{const g=S.s[t][i];return`<td>${g==null?'':mark(g,SCR.par[i])}</td>`}).join('')}<td>${hs.slice(a,b).reduce((x,i)=>x+(S.s[t][i]||0),0)||''}</td></tr><tr class="bd"><td>Golpes</td>${hs.slice(a,b).map(i=>{const s=stk(r.th,SCR.si[i],18);return`<td>${s>0?'•'.repeat(s):''}</td>`}).join('')}<td></td></tr><tr><td>Salida</td>${hs.slice(a,b).map(i=>`<td class="sm">${S.s[t][i]==null?'':esc(PM[S.drives[t][i]].short.split(' ')[0])}</td>`).join('')}<td></td></tr></table></div>`;
- openDlg(tName2(t),`Scramble · Neto ${r.n?fmt(r.tp):'–'} · Índice equipo ${r.th}`,half(0,9,'Roja')+half(9,18,'Azul')+`<h3 style="margin:6px 0">Salidas por jugador</h3>${r.ids.map(i=>`<div class="row"><span class="who">${av(i,'s')} ${esc(PM[i].name)}</span><span class="num">${cnt[i]} salidas · ${p3[i]?'par 3 ✓':'falta par 3'}${sDone(S)?(cnt[i]>=4&&p3[i]?' · cumple':' · NO cumple'):''}</span></div>`).join('')}<p class="note">Mínimo 4 salidas por jugador y al menos una en un par 3.</p><div id="cardPh"></div>`);cardPhoto('t-'+t)}
+ openDlg(tName2(t),`Scramble · Neto ${r.n?fmt(r.tp):'–'} · Índice equipo ${ix1(r.th)}`,half(0,9,'Roja')+half(9,18,'Azul')+`<h3 style="margin:6px 0">Salidas por jugador</h3>${r.ids.map(i=>`<div class="row"><span class="who">${av(i,'s')} ${esc(PM[i].name)}</span><span class="num">${cnt[i]} salidas · ${p3[i]?'par 3 ✓':'falta par 3'}${sDone(S)?(cnt[i]>=4&&p3[i]?' · cumple':' · NO cumple'):''}</span></div>`).join('')}<p class="note">Mínimo 4 salidas por jugador y al menos una en un par 3.</p><div id="cardPh"></div>`);cardPhoto('t-'+t)}
 
 // ---------- inscritos ----------
 function inscritos(){const me=myPid();
@@ -482,7 +548,7 @@ function capCard(){const sd=S.gset?seedsOf(S):P(S).filter(i=>catLive(i)==='A');r
 function equipos(){const pr=S.teams?{teams:S.teams,ov:S.overall}:project(S);const pos=id=>pr.ov.indexOf(id)+1;
  if(!S.gset&&!qStarted(S))return`<h2>Equipos · próxima fecha</h2><p class="hint" style="margin-top:0">12 al 14 de marzo 2027 · Rocas de Santo Domingo.</p><div class="card"><h3>Grupos por asignar</h3><p>${P(S).length} ${P(S).length===1?'canterano confirmado':'canteranos confirmados'} hasta ahora. Los grupos de salida y los equipos se publican aquí cuando el administrador los arme.</p><p class="sm">Para inscribirte, entra con tu RUT y responde "Sí, voy" en tu perfil.</p></div>${catCard()}${capCard()}`;
  return`<h2>Equipos · próxima fecha</h2><p class="hint" style="margin-top:0">12 al 14 de marzo 2027 · Rocas de Santo Domingo. ${P(S).length} jugadores confirmados. Solo entran los que marcaron "Sí, juego" en su perfil.</p>
- <h2>Grupos de salida · Qualy</h2><p class="hint" style="margin-top:0">Grupos armados por el administrador. Horarios por confirmar con el club.</p><div class="grid">${S.groups.slice().sort((a,b)=>a.n-b.n).map((g,k)=>`<div class="card"><h3>Grupo ${g.n}${k===0?' · sale primero':''}</h3><p class="sm" style="margin:-4px 0 6px">Suma de índices: ${g.ids.reduce((a,i)=>a+HC(S,i),0)}</p>${g.ids.map(i=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} <b class="cat">${catIn(S,i)}</b> ${esc(PM[i].name)}${seedsOf(S).includes(i)?'<span class="tag">CS</span>':''}</span><span class="num sm">Índice ${ixTxt(PM[i])}</span></div>`).join('')}</div>`).join('')}</div>
+ <h2>Grupos de salida · Qualy</h2><p class="hint" style="margin-top:0">Grupos armados por el administrador. Horarios por confirmar con el club.</p><div class="grid">${S.groups.slice().sort((a,b)=>a.n-b.n).map((g,k)=>`<div class="card"><h3>Grupo ${g.n}${k===0?' · sale primero':''}</h3><p class="sm" style="margin:-4px 0 6px">Suma de índices: ${ix1(g.ids.reduce((a,i)=>a+HC(S,i),0))}</p>${g.ids.map(i=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} <b class="cat">${catIn(S,i)}</b> ${esc(PM[i].name)}${isCS(i)?'<span class="tag">CS</span>':''}</span><span class="num sm">Índice ${ixTxt(PM[i])}</span></div>`).join('')}</div>`).join('')}</div>
  <h2>Equipos del Scramble</h2><p class="hint" style="margin-top:0">${S.teams?'Armados con el resultado de la Qualy.':'Se arman con el resultado de la Qualy.'}</p><div class="grid">${S.teams?pr.teams.map((ids,t)=>`<div class="card"><h3>${tname(t)}</h3>${ids.map((i,k)=>`<div class="row prow" data-p="${i}"><span class="who">${av(i,'s')} ${k+1}° ronda · <b>${pos(i)}°</b> ${esc(PM[i].name)}</span><span class="num sm">Índice ${ixTxt(PM[i])}</span></div>`).join('')}<div class="row"><span class="sm">Índice equipo (50% de ${tAvg(S,ids).toFixed(2).replace('.',',')})</span><b class="num">${Math.round(tAvg(S,ids)/2)}</b></div></div>`).join(''):capCard()+'<div class="card"><p>Los equipos se arman al terminar la Qualy, según las posiciones (1/10/11/20, etc.).</p></div>'}</div>`}
 
 // ---------- ingresar ----------
@@ -530,9 +596,11 @@ function bindIng(){document.querySelectorAll('[data-appr]').forEach(b=>b.onclick
 let photoCb=null,photoMax=160;
 function photoPicker(title,max,cb){photoCb=cb;photoMax=max;openDlg(title,'',`<div class="form"><button class="b2 p" id="phCam">Tomar foto</button><button class="b2" id="phGal">Elegir de la galería</button><button class="b2" data-close>Cancelar</button></div><div id="phPrev"></div>`,true);
  $('#phCam').onclick=()=>$('#fCam').click();$('#phGal').onclick=()=>$('#fGal').click()}
-function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');const w=Math.round(im.width*s),h=Math.round(im.height*s);
+// Imagen para leer: tal cual si es normal; si es muy grande se achica en PNG (el JPEG empeora la lectura).
+function ocrSrc(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height);if(m<=3000){URL.revokeObjectURL(u);return res(file)}const s=3000/m,c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/png'))};im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');const w=Math.round(im.width*s),h=Math.round(im.height*s);
  if(max<=200){const m=Math.min(im.width,im.height);c.width=c.height=max;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,max,max)}else{c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h)}
- URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',max<=200?.82:.6))};im.onerror=rej;im.src=u})}
+ URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||(max<=200?.82:.6)))};im.onerror=rej;im.src=u})}
 for(const f of ['#fCam','#fGal'])$(f).onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file||!photoCb)return;try{const img=await shrink(file,photoMax);const prev=$('#phPrev');if(prev)prev.innerHTML=`<img class="photo" src="${img}" alt="Vista previa" style="max-width:${photoMax<=200?'140px':'100%'}"><div class="form" style="margin-top:10px"><button class="b2 p" id="phOk">Guardar foto</button><button class="b2" id="phAgain">Otra foto</button><button class="b2" data-close>Cancelar</button></div>`;
  $('#phOk').onclick=async()=>{const cb=photoCb;$('#dlg').close();await cb(img)};$('#phAgain').onclick=()=>$('#fGal').click()}catch(err){toast('No se pudo leer la imagen')}};
 
@@ -607,7 +675,7 @@ function myProfileDlg(){const pid=myPid();if(!pid)return loginDlg();const p=PM[p
  <label class="lab">Mi índice</label><p><b>${ixTxt(p)}</b></p><p class="sm">${locked?'El torneo ya comenzó: solo el administrador puede cambiarlo.':'Sale de tu pantallazo de Chile Golf. Para cambiarlo, sube uno nuevo.'}</p>
  <label class="lab">Mi RUT</label><input class="in" id="mR" inputmode="text" placeholder="12.345.678-9" maxlength="14" value="${esc(p.rut)}" style="width:180px;text-align:center"><p class="sm">Solo lo ven tú y el administrador.</p>
  <label class="lab">Mi cumpleaños</label><input class="in" type="date" id="mB" value="${esc(p.bday)}">
- <span class="lab">Mi club de golf (máximo 2)</span>${clubUI(p.clubs,'m')}
+ <span class="lab">Clubes de los que soy socio (máx. 2)</span>${clubUI(p.clubs,'m')}
  <span class="lab">Talla de polera</span>${seg('talla',[['S','S'],['M','M'],['L','L'],['XL','XL'],['XXL','XXL']],p.talla)}
  ${pushUI()}
  <p class="sm">Así te ven los demás en la tabla y en tu equipo.</p>
@@ -658,15 +726,18 @@ function bindVotes(){const sync=()=>{const w=$('#vW'),l=$('#vL');if(!w||!l)retur
 const cgDate=t=>{const d=new Date(+t||0);return d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)};const CG_APP='https://apps.apple.com/app/id1399227844',CG_AGAIN=new Date(2027,2,5).getTime();
 const cgRounds=f=>{try{const r=JSON.parse(f.r||'[]');return Array.isArray(r)?r.filter(x=>x&&+x.s>0).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))).slice(0,3):[]}catch(e){return[]}};
 const needCG=pid=>{const f=FORM[pid];return !f||(Date.now()>=CG_AGAIN&&(+f.at||0)<CG_AGAIN)};
-let tessP=null;const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src=(window.__TESS&&window.__TESS.lib)||'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=e=>{tessP=null;rej(e)};document.head.appendChild(s)}));
-async function readCG(file,prog){const T=await loadTess();const w=await T.createWorker('spa',1,{...(window.__TESS||{}),logger:m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))}});
+let tessP=null;// El lector de texto (tesseract.js 5.1.1 + español) va dentro de la app, en tess/, para no depender de otra descarga.
+const TESS_OPT=()=>({workerPath:new URL('tess/worker.min.js',location.href).href,corePath:new URL('tess/core',location.href).href,langPath:new URL('tess/lang',location.href).href,...(window.__TESS||{})});
+let cgW=null,cgLog=null;const preloadCG=()=>{if(!cgW)cgW=loadTess().then(T=>T.createWorker('spa',1,{...TESS_OPT(),logger:m=>cgLog&&cgLog(m)})).catch(e=>{cgW=null;throw e});return cgW};
+const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src=(window.__TESS&&window.__TESS.lib)||'tess/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=e=>{tessP=null;rej(e)};document.head.appendChild(s)}));
+async function readCG(file,prog){cgLog=m=>{if(m.status==='recognizing text')prog(Math.round(m.progress*100))};const w=await preloadCG();cgW=null;
  try{const r=await w.recognize(file,{},{blocks:true});const out={idx:null,r:[]};const words=[];(r.data.blocks||[]).forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(x=>words.push(x)))));
   const ix=words.find(x=>/ndice/i.test(x.text));if(ix){const b=ix.bbox,h=b.y1-b.y0;await w.setParameters({tessedit_char_whitelist:'0123456789.,+',tessedit_pageseg_mode:'7'});const r2=await w.recognize(file,{rectangle:{left:Math.max(0,Math.round(b.x0-3*h)),top:b.y1+2,width:Math.round(b.x1-b.x0+6*h),height:Math.round(h*4)}});const m=r2.data.text.replace(',','.').match(/(\+)?(\d{1,2}(?:\.\d)?)/);if(m)out.idx=(m[1]?-1:1)*parseFloat(m[2])}
   const L=r.data.text.split('\n').map(x=>x.trim()).filter(Boolean);
   L.forEach((ln,i)=>{const d=ln.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d\d)/);if(!d||out.r.length>=3)return;let c='';for(let k=i-1;k>=Math.max(0,i-3);k--){const m=L[k].match(/((?:C\.?\s?G\.?|Club|Golf)\b.*)$/i);if(m){c=m[1];break}}if(!c&&i>0)c=L[i-1].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z]{1,2}\s+)?/,'');
    let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){const m=L[k].match(/\b(\d{2,3})\s*AJUST/i)||L[k].match(/\b(\d{2,3})\s*SCORE/i);if(m){s=+m[1];break}}
    out.r.push({c:c.replace(/\s+/g,' ').trim().slice(0,40),d:`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`,s})});return out}finally{w.terminate()}}
-function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
+let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();preloadCG().catch(()=>{});const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
  const d=openDlg('Tu pantallazo de Chile Golf','',`<p>Sube un pantallazo del <b>inicio de la app Chile Golf</b>, donde salen tu índice y tus últimas 3 salidas. Con eso armamos el pronóstico de la Qualy en Apuestas.</p>
  <p class="sm">${f?'Último pantallazo: '+cgDate(f.at)+'. ':''}Lo pedimos ahora y de nuevo una semana antes del campeonato. La imagen solo la ve el administrador.</p>
  <p class="sm">¿No tienes la app? <a href="${CG_APP}" target="_blank" rel="noopener" style="color:var(--green2)">Descárgala en el App Store</a>.</p>
@@ -676,17 +747,19 @@ function cgDlg(){const pid=myPid();if(!pid)return loginDlg();const f=FORM[pid],p
   $('#cgOut').innerHTML=`<h3 style="margin:14px 0 6px">Revisa lo que leí</h3><p class="sm" style="margin:0 0 8px">Corrige si algo quedó mal. Usa el score ajustado.</p><label class="lab">Índice</label><input class="in" id="cgI" type="number" step="0.1" min="-10" max="54" value="${o.idx??(p.idxOk?p.idx:'')}" style="width:110px;text-align:center" ${locked?'disabled':''}>
   ${rows}<div class="form" style="margin-top:12px"><button class="b2 p" id="cgSave">Confirmar y guardar</button></div><p id="cgErr" class="sm" style="color:var(--red);font-weight:600" role="alert"></p>`;
   $('#cgSave').onclick=async()=>{const cs=[...d.querySelectorAll('.cgc')],ds=[...d.querySelectorAll('.cgd')],ss=[...d.querySelectorAll('.cgs')];const r=cs.map((c,i)=>({c:c.value.trim().slice(0,40),d:ds[i].value,s:parseInt(ss[i].value,10)})).filter(x=>x.s>=25&&x.s<=160);
-   const err=$('#cgErr'),btn=$('#cgSave');err.textContent='';if(r.length<3){err.textContent='Faltan scores: necesito tus últimas 3 salidas.';return}const ix=parseFloat($('#cgI').value);if(!Number.isFinite(ix)){err.textContent='Falta tu índice.';return}
+   const err=$('#cgErr'),btn=$('#cgSave');err.textContent='';if(r.length<3){err.textContent='Faltan scores: necesito tus últimas 3 salidas para la proyección de la Qualy.';return}const ix=parseFloat($('#cgI').value);if(!Number.isFinite(ix)){err.textContent='Falta tu índice.';return}
    btn.disabled=true;btn.textContent='Guardando…';
    try{await setDoc(doc(fs,'form',pid),{idx:Number.isFinite(ix)?ix:p.idx,r:JSON.stringify(r),at:Date.now()});if(!locked&&Number.isFinite(ix)&&ix!==p.idx)await mySave({idx:clamp(Math.round(ix*10)/10,-10,54)});
     let imgOk=true;if(img){try{await setDoc(doc(fs,'cg',pid),{img,at:Date.now()})}catch(e){imgOk=false}}
     $('#dlg').close();toast(imgOk?'Pantallazo guardado':'Datos guardados, pero no se pudo guardar la imagen');render()}
    catch(e){btn.disabled=false;btn.textContent='Confirmar y guardar';err.textContent=e&&e.code==='permission-denied'?(isAdmin?'Firebase no lo permite: falta pegar las reglas nuevas en Firebase (Firestore → Reglas → Publicar).':'No se pudo guardar: falta un permiso en Firebase. Avísale al administrador.'):'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'}}};
  $('#cgPick').onclick=()=>$('#cgF').click();
- $('#cgF').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#cgOut').innerHTML='<p class="sm" id="cgP">Leyendo el pantallazo…</p>';
-  try{img=await shrink(file,1400)}catch(x){return toast('No pude abrir la imagen')}
-  let o={idx:null,r:[]};try{o=await readCG(file,n=>{const el=$('#cgP');if(el)el.textContent='Leyendo el pantallazo… '+n+'%'})}catch(x){}
-  form(o);if(o.r.length<3)toast('No pude leer todo: complétalo a mano')}}
+ $('#cgF').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const run=++cgRun;
+  $('#cgOut').innerHTML='<p class="sm" id="cgP">Leyendo el pantallazo…</p><p class="sm">Si se demora mucho, puedes <button class="lnk" id="cgMan" style="color:var(--green2)">completarlo a mano</button>.</p>';
+  $('#cgMan').onclick=()=>{cgRun++;form({idx:null,r:[]})};
+  try{img=await shrink(file,1400)}catch(x){img=null;form({idx:null,r:[]});return toast('No pude abrir la imagen: completa tus datos a mano')}
+  let o={idx:null,r:[]};try{const src=await ocrSrc(file);o=await Promise.race([readCG(src,n=>{const el=$('#cgP');if(el)el.textContent='Leyendo el pantallazo… '+n+'%'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('lento')),90000))])}catch(x){}
+  if(run!==cgRun)return;form(o);if(o.r.length<3)toast('No pude leer todo: complétalo a mano')}}
 // pronóstico de la Qualy: neto esperado en 9 hoyos según las 3 salidas vs el índice
 // Ronda de 9 o 18 hoyos: se elige la lectura más cercana a lo esperable (72 + índice) para 18 hoyos.
 const is9=(s,ix)=>{const e=72+Math.max(0,+ix||0);return Math.abs(2*s-e)<Math.abs(s-e)};
@@ -701,8 +774,8 @@ function forecastBlock(){const R=forecast();if(!R)return'';const me=myPid(),miss
  const tr=x=>!x.has||x.r.length<3?'<span class="sm" style="text-align:center">—</span>':x.tr<=-3?'<span class="tr up" title="Mejorando">▼</span>':x.tr>=3?'<span class="tr dn" title="Empeorando">▲</span>':'<span class="tr eq" title="Estable">▶</span>';
  const n1=v=>(Math.round(v*10)/10).toString().replace('.',','),sg=v=>(v>0?'+':v<0?'−':'')+n1(Math.abs(v));
  const pf=x=>x.has?`<span class="sm"><b class="${x.dev<0?'up':x.dev>0?'dn':''}">${sg(x.dev)} golpes (${sg(x.pct)}%)</b></span>`:'<span class="sm">Sin pantallazo: solo su índice</span>';
- return`<div class="card fc"><h3>📈 Pronóstico de la Qualy</h3><p class="sm" style="margin:0 0 10px">Probabilidades de ganar la Qualy en base a tus últimas 3 salidas.</p>
- ${R.map((x,i)=>`<div class="fr"><b class="num">${i+1}</b><span class="who">${av(x.id,'s')}<span><span class="nm">${esc(PM[x.id].short||PM[x.id].name)}</span><span class="sm">Índice ${ixTxt(PM[x.id])}${x.has?` · Promedio <b>${n1(x.avg)}</b> (${x.r.map(y=>y.s).join(', ')})`:''}</span>${pf(x)}</span></span>${tr(x)}<span class="bar"><i style="width:${(x.p/R[0].p*100).toFixed(1)}%"></i></span><b class="num">${(x.p*100).toFixed(0)}%</b></div>`).join('')}
+ return`<div class="card fc"><h3>📈 Pronóstico de la Qualy</h3><p class="sm" style="margin:0 0 10px">Probabilidades de ganar la Qualy en base a tus últimas 3 salidas.</p><p class="sm" style="margin:2px 0 6px">Tendencia (última vs. primera salida)<br><span style="white-space:nowrap"><span class="tr up">▼</span> mejor · <span class="tr eq">▶</span> igual · <span class="tr dn">▲</span> peor</span></p>
+ ${R.map((x,i)=>`<div class="fr"><b class="num">${i+1}</b><span class="who">${av(x.id,'s')}<span><span class="nm">${esc(PM[x.id].short||PM[x.id].name)}</span><span class="sm">Índice ${ixTxt(PM[x.id])}${x.has?` · Promedio <b>${n1(x.avg)}</b> (${x.r.slice().reverse().map(y=>y.s).join(', ')})`:''}</span>${pf(x)}</span></span>${tr(x)}<span class="bar"><i style="width:${(x.p/R[0].p*100).toFixed(1)}%"></i></span><b class="num">${(x.p*100).toFixed(0)}%</b></div>`).join('')}
  ${me&&needCG(me)?'<p style="margin:10px 0 0"><button class="lnk" id="fcUp" style="color:var(--green2)">Subir mi pantallazo</button></p>':''}</div>`}
 function cgAdmin(){const ids=byLast(IDS.filter(i=>PM[i].juega!=='no')),has=ids.filter(i=>FORM[i]),no=ids.filter(i=>!FORM[i]);
  return`<div class="card" style="margin-bottom:12px"><h3>Pantallazos Chile Golf</h3><div class="stats" style="margin:8px 0 12px"><div><b>${has.length}</b><span>lo subieron</span></div><div><b>${no.length}</b><span>faltan</span></div></div>
@@ -750,7 +823,7 @@ function basesView(){const R=(l,a,b)=>b===undefined?`<div class="br"><span class
  const eq=[[1,10,11,20],[2,9,12,19],[3,8,13,18],[4,7,14,17],[5,6,15,16]];
  return`<section class="bz"><h2>Bases del torneo</h2><p class="sub">Rocas de Santo Domingo (marzo – abril) y Marbella (octubre – noviembre), lado a lado. Donde la regla es igual, va en una sola fila.</p><div class="bk">
  ${sec('📅','Fecha y sede',R('Sede','Rocas de Santo Domingo','Marbella Country Club')+R('Época','Marzo – abril','Octubre – noviembre')+R('Última edición','XI · 27 al 29 de marzo 2026','XII · 2 al 4 de octubre 2026')+R('Competencia','Sábado del fin de semana'),true)}
- ${sec('⛳','Qualy',R('Cancha','Blanca, primeros 9 hoyos','Sur (Pacífico Sur), primeros 9 hoyos')+R('Formato','Medal play al neto, índice completo')+R('Cabezas de serie','Los 5 índices más bajos (categoría A): son los capitanes, uno por equipo, ordenados 1° a 5° según su Qualy')+R('Empates','Últimos 6, 3 y 1 hoyos; si sigue, moneda al aire'))}
+ ${sec('⛳','Qualy',R('Cancha','Blanca, primeros 9 hoyos','Sur (Pacífico Sur), primeros 9 hoyos')+R('Formato','Medal play al neto, índice completo')+R('Cabezas de serie','Categoría A: cabezas de serie predefinidos por el comité (5 cupos, por índice). Son los capitanes, uno por equipo, ordenados 1° a 5° según su Qualy')+R('Empates','Últimos 6, 3 y 1 hoyos; si sigue, moneda al aire'))}
  ${sec('👥','Equipos del Scramble',R('Armado',`Según posiciones de la Qualy<table class="tq"><tbody>${eq.map((r,k)=>`<tr><td>Equipo ${k+1}</td>${r.map(n=>`<td>${n}°</td>`).join('')}</tr>`).join('')}</tbody></table>`)+R('Ajustes','El Comité puede ajustar los equipos para que queden parejos, evitando que los índices más bajos o más altos queden juntos'))}
  ${sec('🏌️','Scramble',R('Canchas','Roja + Azul','Andes Pro + Pacífico Norte')+R('Equipos','5 equipos de 4 jugadores, al neto')+R('Índice','50% del promedio de los 4 índices')+R('Salidas','Mínimo 4 por jugador en los 18 hoyos y una en un par 3 (si no, descalifica)'))}
  ${sec('🏆','Premios',R('Best Approach','Hoyo 6 Roja','Hoyo 6 Andes Pro')+R('Fairest Drive','Hoyo 9 Azul','Hoyo 2 Pacífico Norte')+R('Cómo se marca','El primer grupo marca su mejor bola, los siguientes la mueven si la mejoran y el último se la lleva. Golpe de descuento al equipo ganador (Best Approach solo en green). Requisito Jäger.')+R('Qualy','Premio al ganador')+R('Scramble','Premio a cada jugador del equipo ganador, que graba sus nombres en la Copa PL')+R('Chacal','Premio especial al grupo con el peor score neto en un hoyo')+R('Hoyo en 1','Cada jugador aporta $10.000 a un pozo para quien lo haga'))}
@@ -849,7 +922,7 @@ function bindAdmin(){if(!isAdmin){$('#admLogin').onclick=adminLoginDlg;return}
 
 // ---------- render ----------
 let onbShown=false,cgShown=false;
-function render(){if(!S)return;tickBand();{const me=myPid();if(me&&!isAdmin&&!PM[me].juega&&!onbShown&&!$('#dlg').open){onbShown=true;setTimeout(()=>{if(!$('#dlg').open)myProfileDlg()},500)}else if(me&&!isAdmin&&PM[me].juega!=='no'&&needCG(me)&&!cgShown&&!$('#dlg').open){cgShown=true;setTimeout(()=>{if(!$('#dlg').open)cgDlg()},700)}}const c=$('#conn');c.className='conn '+(mode==='vivo'?'on':mode==='conectando'?'':'off');$('#connT').textContent=mode==='vivo'?'En vivo':mode==='conectando'?'Conectando…':'Sin conexión';
+function render(){if(!S)return;document.body.classList.toggle('lbbg',tab==='tabla');tickBand();{const me=myPid();if(!pubReady||!formReady){}else if(me&&!isAdmin&&PM[me]&&!PM[me].juega&&!onbShown&&!$('#dlg').open){onbShown=true;setTimeout(()=>{if(!$('#dlg').open&&PM[me]&&!PM[me].juega)myProfileDlg()},500)}else if(me&&!isAdmin&&PM[me]&&PM[me].juega!=='no'&&needCG(me)&&!cgShown&&!$('#dlg').open){cgShown=true;setTimeout(()=>{if(!$('#dlg').open&&needCG(me))cgDlg()},700)}}const c=$('#conn');c.className='conn '+(mode==='vivo'?'on':mode==='conectando'?'':'off');$('#connT').textContent=mode==='vivo'?'En vivo':mode==='conectando'?'Conectando…':'Sin conexión';
  const me=myPid();const tm=me?teamOf(me):null;$('#hola').innerHTML=me?`${av(me)}<span>Hola, <b>${esc(PM[me].name.split(' ')[0])}</b>${tm!=null?' · '+tname(tm):''} · <a href="#" id="miPerfil">Mi perfil</a></span>`:'';$('#bMe').innerHTML=me?'Mi perfil':isAdmin?'Admin':'Entrar';if($('#miPerfil'))$('#miPerfil').onclick=e=>{e.preventDefault();myProfileDlg()};
  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${k===tab}" data-k="${k}">${l}</button>`).join('');const m=$('#main');
  if(tab==='tabla'){m.innerHTML=tablaView();bindMarks()}else if(tab==='equipos')m.innerHTML=equipos();else if(tab==='bases')m.innerHTML=basesView();else if(tab==='inscritos')m.innerHTML=inscritos();else if(tab==='ingresar'){m.innerHTML=ingresar();bindIng()}
@@ -867,6 +940,20 @@ $('#bShare').onclick=async()=>{if(navigator.share){try{await navigator.share({ti
 const fromHash=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h};
 addEventListener('hashchange',()=>{fromHash();render()});fromHash();
 }
+
+// Deslizar hacia abajo para actualizar (iPhone / app en pantalla de inicio)
+{let y0=null,dy=0;const el=document.createElement('div');el.id='ptr';el.innerHTML='<span>↓</span> Desliza para actualizar';document.body.appendChild(el);
+ const show=d=>{el.style.transform=`translate(-50%,${Math.min(d,110)-60}px)`;el.style.opacity=Math.min(1,d/60);el.classList.toggle('go',d>85);el.lastChild.textContent=d>85?' Suelta para actualizar':' Desliza para actualizar'};
+ addEventListener('touchstart',e=>{y0=(scrollY<=0&&!document.querySelector('dialog[open]')&&e.touches.length===1)?e.touches[0].clientY:null;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){dy=0;el.style.opacity=0;return}show(dy*.6)},{passive:true});
+ addEventListener('touchend',async()=>{if(y0==null)return;const go=dy*.6>85;y0=null;if(!go){el.style.opacity=0;el.style.transform='translate(-50%,-60px)';return}
+  el.classList.add('load');el.lastChild.textContent=' Actualizando…';freshLoad()},{passive:true})}
+
+// Carga la última versión publicada (evita el caché del iPhone)
+function freshLoad(){location.replace(location.pathname+'?v='+Date.now()+location.hash)}
+{const cur=document.querySelector('meta[name=appv]')?.content;let last=0;
+ const check=async()=>{if(Date.now()-last<60000)return;last=Date.now();try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/name="appv" content="([^"]+)"/)||[])[1];if(v&&cur&&v!==cur&&sessionStorage.getItem('appvTry')!==v){sessionStorage.setItem('appvTry',v);const go=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select')?setTimeout(go,3000):freshLoad();go()}}catch(x){}};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});setInterval(check,5*60000);setTimeout(check,4000)}
 </script>
 </body>
 </html>

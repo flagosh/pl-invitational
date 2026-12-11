@@ -2,6 +2,8 @@
 // - sendPush: cuando la app crea un evento en push/{id} (birdie, bogey o salida de C/D en el Scramble),
 //   lo manda a los celulares que activaron ese tipo de aviso.
 // - birthdays: todos los días a las 9:00 (hora de Chile) avisa quién está de cumpleaños.
+// - recordatorioPantallazo: una semana antes del torneo (5 de marzo 2027, 10:00) pide subir el pantallazo
+//   actualizado de Chile Golf. La fecha se puede cambiar en state/config.cgRemind (AAAA-MM-DD).
 // Todo queda dentro del uso gratuito de Firebase para un grupo de este tamaño.
 const functions = require('firebase-functions/v1');
 const admin = require('firebase-admin');
@@ -51,5 +53,15 @@ exports.birthdays = functions.pubsub.schedule('0 9 * * *').timeZone('America/San
   if (!who.length) return null;
   const list = who.length === 1 ? who[0] : who.slice(0, -1).join(', ') + ' y ' + who.at(-1);
   await sendTo('bday', '🎂 Cumpleaños en la Cantera', 'Hoy está de cumpleaños ' + list + '. ¡Salud!', 'bday-' + md);
+  return null;
+});
+
+exports.recordatorioPantallazo = functions.pubsub.schedule('0 10 * * *').timeZone('America/Santiago').onRun(async () => {
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
+  const hoy = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  const cfg = (await db.doc('state/config').get()).data() || {};
+  if (hoy !== (cfg.cgRemind || '2027-03-05')) return null;
+  await sendTo('torneo', '⛳ Falta una semana para el PL',
+    'Sube tu pantallazo actualizado de Chile Golf (índice y últimas 3 salidas) para el pronóstico de la Qualy.', 'cg-' + hoy);
   return null;
 });
