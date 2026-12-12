@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-12.1">
+<meta name="appv" content="2026-12-12.2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -335,7 +335,10 @@ function privSubs(){logSubs();if(canSeePriv()&&!unPriv)unPriv=onSnapshot(collect
  if(isAdmin&&!unSec)unSec=onSnapshot(collection(fs,'secrets'),q=>{SEC={};q.forEach(d=>SEC[d.id]=d.data());secReady=true;syncSecrets();if(S&&tab==='admin')render()},()=>{});
  if(!isAdmin&&unSec){unSec();unSec=null;SEC={}}}
 onAuthStateChanged(auth,async u=>{isAdmin=!!u&&!u.isAnonymous;me_pid=null;let cached=null;try{cached=localStorage.getItem('plm-me')}catch(e){}
- if(u&&u.isAnonymous){try{const s=await getDoc(doc(fs,'sessions',u.uid));if(s.exists()&&typeof s.data().pid==='string'){me_pid=s.data().pid;try{localStorage.setItem('plm-me',me_pid)}catch(e){}}}catch(e){if(cached)me_pid=cached}}
+ if(u&&u.isAnonymous){try{const s=await getDoc(doc(fs,'sessions',u.uid));if(s.exists()&&typeof s.data().pid==='string'){me_pid=s.data().pid;try{localStorage.setItem('plm-me',me_pid);if(s.data().pin)localStorage.setItem('plm-tok',JSON.stringify({pid:me_pid,h:s.data().pin}))}catch(e){}}}catch(e){if(cached)me_pid=cached}}
+ // Sesión guardada en el celular: si Firebase perdió la sesión anónima (pasa en iPhone), se vuelve a entrar solo, sin pedir el RUT
+ if(!me_pid&&!isAdmin){let t=null;try{t=JSON.parse(localStorage.getItem('plm-tok')||'null')}catch(e){}
+  if(t&&t.pid&&t.h){if(!u){try{await signInAnonymously(auth);u=auth.currentUser}catch(e){}}if(u&&u.isAnonymous){try{try{await deleteDoc(doc(fs,'sessions',u.uid))}catch(e){}await setDoc(doc(fs,'sessions',u.uid),{pid:t.pid,pin:t.h,at:Date.now()});me_pid=t.pid}catch(e){if(e&&e.code==='permission-denied')try{localStorage.removeItem('plm-tok')}catch(x){}}}}}
  if(isAdmin){try{const a=localStorage.getItem('plm-admin-pid');if(IDS.includes(a))me_pid=a}catch(e){}}
  authReady=true;privSubs();resetEdition();if(S){refresh();render();maybeLogin()}linkLogin()});
 setTimeout(()=>{if(!S){mode='error';S=blank();refresh();render()}},12000);
@@ -577,7 +580,7 @@ const playerLink=id=>URL_APP+'?j='+id+'.'+SEC[id].pin;
 async function linkLogin(){if(!LINK||linkDone)return;linkDone=true;try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
  if(isAdmin){toast('Estás como administrador: el link es para el jugador');return}
  try{if(!auth.currentUser||!auth.currentUser.isAnonymous)await signInAnonymously(auth);const uid=auth.currentUser.uid;try{await deleteDoc(doc(fs,'sessions',uid))}catch(e){}
-  await setDoc(doc(fs,'sessions',uid),{pid:LINK.pid,pin:LINK.tok,at:Date.now()});me_pid=LINK.pid;privSubs();refresh();render();const go=()=>{if(PM[me_pid]){toast('Hola '+PM[me_pid].name.split(' ')[0]+', completa tus datos');myProfileDlg()}else setTimeout(go,400)};setTimeout(go,300)}
+  await setDoc(doc(fs,'sessions',uid),{pid:LINK.pid,pin:LINK.tok,at:Date.now()});me_pid=LINK.pid;try{localStorage.setItem('plm-tok',JSON.stringify({pid:LINK.pid,h:LINK.tok}))}catch(e){}privSubs();refresh();render();const go=()=>{if(PM[me_pid]){toast('Hola '+PM[me_pid].name.split(' ')[0]+', completa tus datos');myProfileDlg()}else setTimeout(go,400)};setTimeout(go,300)}
  catch(e){toast('Este link ya no sirve. Pídele uno nuevo al administrador.')}}
 // ---------- ingreso con RUT: el RUT nunca se guarda público; secrets/{pid}.pin = sha256 del RUT ----------
 const rutHash=async r=>{const m=String(r).replace(/[^\dkK]/g,'').toUpperCase().replace(/^0+/,'');const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pl-invitational|'+m));return Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('')};
@@ -587,7 +590,7 @@ async function rutLogin(pid,raw){if(!pid)return toast('Elige tu nombre');const r
   try{await deleteDoc(doc(fs,'sessions',uid))}catch(e){}
   await setDoc(doc(fs,'sessions',uid),{pid,pin:h,at:Date.now()});me_pid=pid;privSubs();
   try{await setDoc(doc(fs,'ruts',pid),{rut:r,at:Date.now()},{merge:true})}catch(e){}
-  try{localStorage.setItem('plm-me',pid)}catch(e){}$('#dlg').close();refresh();render();toast('Hola '+PM[pid].name.split(' ')[0]+'!');setTimeout(()=>myProfileDlg(),400)}
+  try{localStorage.setItem('plm-me',pid);localStorage.setItem('plm-tok',JSON.stringify({pid,h}))}catch(e){}$('#dlg').close();refresh();render();toast('Hola '+PM[pid].name.split(' ')[0]+'!');setTimeout(()=>myProfileDlg(),400)}
  catch(e){toast('Ese RUT no coincide con '+PM[pid].name+'. Si es un error, avísale al administrador.')}}
 let secReady=false,syncing=false,rosterReady=false,pubReady=false,resetting=false;
 // nueva edición (Rocas 2027): todos vuelven a "sin responder" y el torneo simulado se limpia, una sola vez
@@ -621,7 +624,7 @@ function loginDlg(){
   catch(e){toast('PIN incorrecto. Pídeselo al administrador.')}}}
 function adminLoginDlg(){openDlg('Administrador','Entra con el correo y la clave de administrador.',`<form id="admF"><div class="grid" style="grid-template-columns:1fr;gap:10px"><label>Correo<input class="in" type="email" id="aE" autocomplete="username" required></label><label>Clave<input class="in" type="password" id="aP" autocomplete="current-password" required></label></div><div class="form" style="margin-top:12px"><button class="b2 p" type="submit">Entrar</button><button class="b2" type="button" data-close>Cancelar</button></div></form>`,true);
  $('#admF').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$('#aE').value.trim(),$('#aP').value);$('#dlg').close();tab='admin';toast('Entraste como administrador')}catch(err){toast('Correo o clave incorrecta')}}}
-async function logout(){try{const u=auth.currentUser;if(u&&u.isAnonymous){try{await deleteDoc(doc(fs,'sessions',u.uid))}catch(e){}}try{localStorage.removeItem('plm-admin-pid');localStorage.removeItem('plm-me')}catch(e){}await signOut(auth)}catch(e){}me_pid=null;isAdmin=false;privSubs();$('#dlg').close();refresh();render();toast('Saliste')}
+async function logout(){try{const u=auth.currentUser;if(u&&u.isAnonymous){try{await deleteDoc(doc(fs,'sessions',u.uid))}catch(e){}}try{localStorage.removeItem('plm-tok');localStorage.removeItem('plm-admin-pid');localStorage.removeItem('plm-me')}catch(e){}await signOut(auth)}catch(e){}me_pid=null;isAdmin=false;privSubs();$('#dlg').close();refresh();render();toast('Saliste')}
 function teamOf(pid){if(!S.teams)return null;const t=S.teams.findIndex(ids=>ids.includes(pid));return t<0?null:t}
 const clubUI=(cur,pre)=>{const one=(v,n)=>{const other=v&&!CLUBS.includes(v);return`<select class="in" id="${pre}C${n}"><option value="">${n?'Segundo club (opcional)':'Elige tu club'}</option>${CLUBS.map(c=>`<option ${c===v?'selected':''}>${esc(c)}</option>`).join('')}<option value="__otro" ${other?'selected':''}>Otro…</option></select><input class="in" id="${pre}O${n}" placeholder="Nombre del club" maxlength="50" value="${other?esc(v):''}" style="${other?'':'display:none'}">`};return`<div class="clubs">${one(cur[0]||'',0)}${one(cur[1]||'',1)}</div>`};
 const clubRead=pre=>{const out=[];for(const n of [0,1]){const s=$('#'+pre+'C'+n).value;const v=s==='__otro'?$('#'+pre+'O'+n).value.trim():s;if(v&&!out.includes(v))out.push(v.slice(0,50))}return out};
