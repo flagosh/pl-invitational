@@ -910,7 +910,7 @@ addEventListener('hashchange',()=>{fromHash();render()});fromHash();
 // Carga la última versión publicada (evita el caché del iPhone)
 function freshLoad(){location.replace(location.pathname+'?v='+Date.now()+location.hash)}
 {const cur=document.querySelector('meta[name=appv]')?.content;let last=0;
- const check=async()=>{if(Date.now()-last<60000)return;last=Date.now();try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/name="appv" content="2026-12-12.1"]+)"/)||[])[1];if(v&&cur&&v!==cur&&sessionStorage.getItem('appvTry')!==v){sessionStorage.setItem('appvTry',v);const go=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select')?setTimeout(go,3000):freshLoad();go()}}catch(x){}};
+ const check=async()=>{if(Date.now()-last<60000)return;last=Date.now();try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/name="appv" content="([^"]+)"/)||[])[1];if(v&&cur&&v!==cur&&sessionStorage.getItem('appvTry')!==v){sessionStorage.setItem('appvTry',v);const go=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select')?setTimeout(go,3000):freshLoad();go()}}catch(x){}};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});setInterval(check,5*60000);setTimeout(check,4000)}
 </script>
 </body>
