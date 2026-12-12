@@ -3,7 +3,7 @@
 //   lo manda a los celulares que activaron ese tipo de aviso.
 // - birthdays: todos los días a las 9:00 (hora de Chile) avisa quién está de cumpleaños.
 // - recordatorioPantallazo: una semana antes del torneo (5 de marzo 2027, 10:00) pide subir el pantallazo
-//   actualizado de Chile Golf. La fecha se puede cambiar en state/config.cgRemind (AAAA-MM-DD).
+//   actualizado de Chile Golf, solo a los que dijeron que sí van. La fecha se puede cambiar en state/config.cgRemind (AAAA-MM-DD).
 // Todo queda dentro del uso gratuito de Firebase para un grupo de este tamaño.
 const functions = require('firebase-functions/v1');
 const admin = require('firebase-admin');
@@ -11,9 +11,12 @@ admin.initializeApp();
 const db = admin.firestore();
 const APP_URL = 'https://flagosh.github.io/pl-invitational/';
 
-async function sendTo(kind, title, body, tag) {
-  const subs = await db.collection('push_subs').where('p.' + kind, '==', true).get();
-  const docs = subs.docs.filter(d => typeof d.data().tok === 'string');
+async function sendTo(kind, title, body, tag, onlyPids) {
+  // Con onlyPids: a todos los celulares de esos jugadores que no hayan apagado ese tipo de aviso.
+  const subs = onlyPids ? await db.collection('push_subs').get()
+    : await db.collection('push_subs').where('p.' + kind, '==', true).get();
+  const docs = subs.docs.filter(d => typeof d.data().tok === 'string'
+    && (!onlyPids || (onlyPids.has(d.data().pid) && (d.data().p || {})[kind] !== false)));
   for (let i = 0; i < docs.length; i += 500) {
     const chunk = docs.slice(i, i + 500);
     const res = await admin.messaging().sendEachForMulticast({
@@ -61,7 +64,9 @@ exports.recordatorioPantallazo = functions.pubsub.schedule('0 10 * * *').timeZon
   const hoy = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
   const cfg = (await db.doc('state/config').get()).data() || {};
   if (hoy !== (cfg.cgRemind || '2027-03-05')) return null;
+  // Solo a los que dijeron que sí van (profiles/{pid}.juega == 'si').
+  const van = new Set((await db.collection('profiles').where('juega', '==', 'si').get()).docs.map(d => d.id));
   await sendTo('torneo', '⛳ Falta una semana para el PL',
-    'Sube tu pantallazo actualizado de Chile Golf (índice y últimas 3 salidas) para el pronóstico de la Qualy.', 'cg-' + hoy);
+    'Sube tu pantallazo actualizado de Chile Golf (índice y últimas 3 salidas) para el pronóstico de la Qualy.', 'cg-' + hoy, van);
   return null;
 });
