@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-10.2">
+<meta name="appv" content="2026-12-12.1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -734,8 +734,8 @@ async function readCG(file,prog){cgLog=m=>{if(m.status==='recognizing text')prog
  try{const r=await w.recognize(file,{},{blocks:true});const out={idx:null,r:[]};const words=[];(r.data.blocks||[]).forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(x=>words.push(x)))));
   const ix=words.find(x=>/ndice/i.test(x.text));if(ix){const b=ix.bbox,h=b.y1-b.y0;await w.setParameters({tessedit_char_whitelist:'0123456789.,+',tessedit_pageseg_mode:'7'});const r2=await w.recognize(file,{rectangle:{left:Math.max(0,Math.round(b.x0-3*h)),top:b.y1+2,width:Math.round(b.x1-b.x0+6*h),height:Math.round(h*4)}});const m=r2.data.text.replace(',','.').match(/(\+)?(\d{1,2}(?:\.\d)?)/);if(m)out.idx=(m[1]?-1:1)*parseFloat(m[2])}
   const L=r.data.text.split('\n').map(x=>x.trim()).filter(Boolean);
-  L.forEach((ln,i)=>{const d=ln.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d\d)/);if(!d||out.r.length>=3)return;let c='';for(let k=i-1;k>=Math.max(0,i-3);k--){const m=L[k].match(/((?:C\.?\s?G\.?|Club|Golf)\b.*)$/i);if(m){c=m[1];break}}if(!c&&i>0)c=L[i-1].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z]{1,2}\s+)?/,'');
-   let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){const m=L[k].match(/\b(\d{2,3})\s*AJUST/i)||L[k].match(/\b(\d{2,3})\s*SCORE/i);if(m){s=+m[1];break}}
+  L.forEach((ln,i)=>{const d=ln.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d\d)/);if(!d||out.r.length>=3)return;let c='';const TAG=/hoyo\s*a\s*hoyo|score|ajust|ticket|tarjeta|salidas/i;for(let k=i-1;k>=Math.max(0,i-3);k--){const t=L[k].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z0-9]{1,2}\s+|[>=»]+\s*)*/,'').trim();if(TAG.test(t)||(t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g)||[]).length<4)continue;c=t;break}
+   let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){if(!/score|putt|aj|ust/i.test(L[k]))continue;const m=L[k].match(/\b(\d{2,3})\b/);if(m){s=+m[1];break}} // el primero es el ajustado (AJUST. · SCORE · PUTTS)
    out.r.push({c:c.replace(/\s+/g,' ').trim().slice(0,40),d:`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`,s})});return out}finally{w.terminate()}}
 let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();preloadCG().catch(()=>{});const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
  const d=openDlg('Tu pantallazo de Chile Golf','',`<p>Sube un pantallazo del <b>inicio de la app Chile Golf</b>, donde salen tu índice y tus últimas 3 salidas. Con eso armamos el pronóstico de la Qualy en Apuestas.</p>
@@ -952,7 +952,7 @@ addEventListener('hashchange',()=>{fromHash();render()});fromHash();
 // Carga la última versión publicada (evita el caché del iPhone)
 function freshLoad(){location.replace(location.pathname+'?v='+Date.now()+location.hash)}
 {const cur=document.querySelector('meta[name=appv]')?.content;let last=0;
- const check=async()=>{if(Date.now()-last<60000)return;last=Date.now();try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/name="appv" content="([^"]+)"/)||[])[1];if(v&&cur&&v!==cur&&sessionStorage.getItem('appvTry')!==v){sessionStorage.setItem('appvTry',v);const go=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select')?setTimeout(go,3000):freshLoad();go()}}catch(x){}};
+ const check=async()=>{if(Date.now()-last<60000)return;last=Date.now();try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/name="appv" content="2026-12-12.1"]+)"/)||[])[1];if(v&&cur&&v!==cur&&sessionStorage.getItem('appvTry')!==v){sessionStorage.setItem('appvTry',v);const go=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select')?setTimeout(go,3000):freshLoad();go()}}catch(x){}};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});setInterval(check,5*60000);setTimeout(check,4000)}
 </script>
 </body>
