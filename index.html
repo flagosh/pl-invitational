@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-13.2">
+<meta name="appv" content="2026-12-13.3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -701,7 +701,7 @@ async function readCG(file,prog,prevIdx){cgLog=m=>{if(m.status==='recognizing te
   const ix=words.find(x=>/ndice/i.test(x.text));if(ix){const b=ix.bbox,h=b.y1-b.y0;await w.setParameters({tessedit_char_whitelist:'0123456789.,+',tessedit_pageseg_mode:'7'});const r2=await w.recognize(file,{rectangle:{left:Math.max(0,Math.round(b.x0-4*h)),top:b.y1+2,width:Math.round(b.x1-b.x0+8*h),height:Math.round(h*5)}});const t2=r2.data.text.replace(/,/g,'.');const m=t2.match(/(\+)?\s*(\d{1,2})\s*\.\s*(\d)(?!\d)/)||t2.match(/(\+)?\s*(\d{1,2})()/);if(m)out.idx=(m[1]?-1:1)*parseFloat(m[2]+(m[3]?'.'+m[3]:''))}
   const L=r.data.text.split('\n').map(x=>x.trim()).filter(Boolean);
   {const k=L.findIndex(x=>/ndice/i.test(x));if(k>=0)for(let j=k;j<Math.min(L.length,k+4);j++){const m=L[j].replace(/,/g,'.').match(/(?:^|[^\d.])(\+)?\s*(\d{1,2})\s*\.\s*(\d)(?![\d\/])/);if(m){const v=(m[1]?-1:1)*parseFloat(m[2]+'.'+m[3]);if(out.idx==null||Number.isInteger(out.idx))out.idx=v;break}}}
-  if(out.idx!=null&&Number.isInteger(out.idx)&&out.idx>=10){const a=out.idx/10;if(out.idx>54||(prevIdx!=null&&Math.abs(a-prevIdx)<Math.abs(out.idx-prevIdx)))out.idx=a}
+  if(out.idx!=null&&Number.isInteger(out.idx)&&out.idx>=10){const a=out.idx/10;if(prevIdx!=null&&Math.abs(a-prevIdx)<Math.abs(out.idx-prevIdx))out.idx=a}
   if(out.idx!=null&&(out.idx>54||out.idx<-10))out.idx=null;
   const MES={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12,jan:1,apr:4,aug:8,dec:12};const fecha=ln=>{for(const y4 of [1,0])for(const m of ln.matchAll(y4?/(?:^|\D)(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)(?!\d)/g:/(?:^|\D)(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d\d)(?!\d)/g))if(+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12)return[0,m[1],m[2],m[3].length===2?'20'+m[3]:m[3]];let m;m=ln.match(/(\d{1,2})\s*(?:de\s*)?(ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic|jan|apr|aug|dec)[a-z.]*\s*(?:de\s*|,\s*)?(20\d\d)/i);return m?[0,m[1],String(MES[m[2].toLowerCase()]),m[3]]:null};
   L.forEach((ln,i)=>{const d=fecha(ln);if(!d||out.r.length>=3)return;let c='';const TAG=/hoyo\s*a\s*hoyo|score|ajust|ticket|tarjeta|salidas/i;for(let k=i-1;k>=Math.max(0,i-3);k--){const t=L[k].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z0-9]{1,2}\s+|[>=»]+\s*)*/,'').trim();if(TAG.test(t)||(t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g)||[]).length<4)continue;c=t;for(let z=0;z<3;z++)c=c.replace(/\s+(?:[A-Za-z]{1,2}[^\w.]*|[^\wÁÉÍÓÚÑáéíóúñ.]+)$/,'');break}
