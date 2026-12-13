@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-12.2">
+<meta name="appv" content="2026-12-13.1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -564,7 +564,7 @@ let photoCb=null,photoMax=160;
 function photoPicker(title,max,cb){photoCb=cb;photoMax=max;openDlg(title,'',`<div class="form"><button class="b2 p" id="phCam">Tomar foto</button><button class="b2" id="phGal">Elegir de la galería</button><button class="b2" data-close>Cancelar</button></div><div id="phPrev"></div>`,true);
  $('#phCam').onclick=()=>$('#fCam').click();$('#phGal').onclick=()=>$('#fGal').click()}
 // Imagen para leer: tal cual si es normal; si es muy grande se achica en PNG (el JPEG empeora la lectura).
-function ocrSrc(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height);if(m<=3000){URL.revokeObjectURL(u);return res(file)}const s=3000/m,c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/png'))};im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
+function ocrSrc(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height);if(m<=3000&&m>=1600){URL.revokeObjectURL(u);return res(file)}const s=m>3000?3000/m:2,c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/png'))};im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
 function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');const w=Math.round(im.width*s),h=Math.round(im.height*s);
  if(max<=200){const m=Math.min(im.width,im.height);c.width=c.height=max;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,max,max)}else{c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h)}
  URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||(max<=200?.82:.6)))};im.onerror=rej;im.src=u})}
@@ -700,13 +700,15 @@ async function readCG(file,prog){cgLog=m=>{if(m.status==='recognizing text')prog
  try{const r=await w.recognize(file,{},{blocks:true});const out={idx:null,r:[]};const words=[];(r.data.blocks||[]).forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(x=>words.push(x)))));
   const ix=words.find(x=>/ndice/i.test(x.text));if(ix){const b=ix.bbox,h=b.y1-b.y0;await w.setParameters({tessedit_char_whitelist:'0123456789.,+',tessedit_pageseg_mode:'7'});const r2=await w.recognize(file,{rectangle:{left:Math.max(0,Math.round(b.x0-3*h)),top:b.y1+2,width:Math.round(b.x1-b.x0+6*h),height:Math.round(h*4)}});const m=r2.data.text.replace(',','.').match(/(\+)?(\d{1,2}(?:\.\d)?)/);if(m)out.idx=(m[1]?-1:1)*parseFloat(m[2])}
   const L=r.data.text.split('\n').map(x=>x.trim()).filter(Boolean);
-  L.forEach((ln,i)=>{const d=ln.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d\d)/);if(!d||out.r.length>=3)return;let c='';const TAG=/hoyo\s*a\s*hoyo|score|ajust|ticket|tarjeta|salidas/i;for(let k=i-1;k>=Math.max(0,i-3);k--){const t=L[k].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z0-9]{1,2}\s+|[>=»]+\s*)*/,'').trim();if(TAG.test(t)||(t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g)||[]).length<4)continue;c=t;break}
-   let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){if(!/score|putt|aj|ust/i.test(L[k]))continue;const m=L[k].match(/\b(\d{2,3})\b/);if(m){s=+m[1];break}} // el primero es el ajustado (AJUST. · SCORE · PUTTS)
+  const MES={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12,jan:1,apr:4,aug:8,dec:12};const fecha=ln=>{for(const y4 of [1,0])for(const m of ln.matchAll(y4?/(?:^|\D)(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)(?!\d)/g:/(?:^|\D)(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d\d)(?!\d)/g))if(+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12)return[0,m[1],m[2],m[3].length===2?'20'+m[3]:m[3]];let m;m=ln.match(/(\d{1,2})\s*(?:de\s*)?(ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic|jan|apr|aug|dec)[a-z.]*\s*(?:de\s*|,\s*)?(20\d\d)/i);return m?[0,m[1],String(MES[m[2].toLowerCase()]),m[3]]:null};
+  L.forEach((ln,i)=>{const d=fecha(ln);if(!d||out.r.length>=3)return;let c='';const TAG=/hoyo\s*a\s*hoyo|score|ajust|ticket|tarjeta|salidas/i;for(let k=i-1;k>=Math.max(0,i-3);k--){const t=L[k].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z0-9]{1,2}\s+|[>=»]+\s*)*/,'').trim();if(TAG.test(t)||(t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g)||[]).length<4)continue;c=t;break}
+   let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){if(!/score|putt|aj|ust/i.test(L[k]))continue;const m=L[k].match(/\b(\d{2,3})\b/);if(m){s=+m[1];break}}
+   if(s==null)for(let k=i+1;k<Math.min(L.length,i+4)&&s==null;k++){if(fecha(L[k]))break;const m=L[k].match(/\b(\d{2,3})\b/g)||[];const v=m.map(Number).find(x=>x>=25&&x<=160);if(v)s=v} // el primero es el ajustado (AJUST. · SCORE · PUTTS)
    out.r.push({c:c.replace(/\s+/g,' ').trim().slice(0,40),d:`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`,s})});return out}finally{w.terminate()}}
 let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();preloadCG().catch(()=>{});const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
  const d=openDlg('Tu pantallazo de Chile Golf','',`<p>Sube un pantallazo del <b>inicio de la app Chile Golf</b>, donde salen tu índice y tus últimas 3 salidas. Con eso armamos el pronóstico de la Qualy en Apuestas.</p>
  <p class="sm">${f?'Último pantallazo: '+cgDate(f.at)+'. ':''}Lo pedimos ahora y de nuevo una semana antes del campeonato. La imagen solo la ve el administrador.</p>
- <p class="sm">¿No tienes la app? <a href="${CG_APP}" target="_blank" rel="noopener" style="color:var(--green2)">Descárgala en el App Store</a>.</p>
+ <p class="sm">¿No tienes la app? ${/android/i.test(navigator.userAgent)?'<a href="https://play.google.com/store/search?q=Chile%20Golf&c=apps" target="_blank" rel="noopener" style="color:var(--green2)">Descárgala en Google Play</a>':`<a href="${CG_APP}" target="_blank" rel="noopener" style="color:var(--green2)">Descárgala en el App Store</a>`}.</p>
  <input type="file" accept="image/*" id="cgF" hidden><div class="form"><button class="b2 p" id="cgPick">${f?'Subir pantallazo nuevo':'Subir pantallazo'}</button><button class="b2" data-close>Más tarde</button></div><div id="cgOut"></div>`,true);
  let img=null;
  const form=o=>{const rows=[0,1,2].map(i=>{const x=o.r[i]||{};return`<div class="cgr"><input class="in cgc" value="${esc(x.c||'')}" placeholder="Cancha" maxlength="40" aria-label="Cancha salida ${i+1}"><input class="in cgd" type="date" value="${esc(x.d||'')}" aria-label="Fecha"><input class="in cgs" inputmode="numeric" type="number" min="25" max="160" value="${x.s??''}" placeholder="Score" aria-label="Score"></div>`}).join('');
@@ -720,7 +722,7 @@ let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();preload
     $('#dlg').close();toast(imgOk?'Pantallazo guardado':'Datos guardados, pero no se pudo guardar la imagen');render()}
    catch(e){btn.disabled=false;btn.textContent='Confirmar y guardar';err.textContent=e&&e.code==='permission-denied'?(isAdmin?'Firebase no lo permite: falta pegar las reglas nuevas en Firebase (Firestore → Reglas → Publicar).':'No se pudo guardar: falta un permiso en Firebase. Avísale al administrador.'):'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'}}};
  $('#cgPick').onclick=()=>$('#cgF').click();
- $('#cgF').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;const run=++cgRun;
+ $('#cgF').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{file=new Blob([await file.arrayBuffer()],{type:file.type||'image/png'})}catch(x){}e.target.value='';const run=++cgRun;
   $('#cgOut').innerHTML='<p class="sm" id="cgP">Leyendo el pantallazo…</p><p class="sm">Si se demora mucho, puedes <button class="lnk" id="cgMan" style="color:var(--green2)">completarlo a mano</button>.</p>';
   $('#cgMan').onclick=()=>{cgRun++;form({idx:null,r:[]})};
   try{img=await shrink(file,1400)}catch(x){img=null;form({idx:null,r:[]});return toast('No pude abrir la imagen: completa tus datos a mano')}
