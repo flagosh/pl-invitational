@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-13.3">
+<meta name="appv" content="2026-12-13.4">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -309,7 +309,7 @@ onSnapshot(doc(fs,'state','main'),s=>{stateSeen=true;mode='vivo';if(s.exists()){
 onSnapshot(doc(fs,'state','history'),s=>{try{H=s.exists()?JSON.parse(s.data().json):{champs:[],ucor:[]}}catch(e){H={champs:[],ucor:[]}}if(S)render()},()=>{});
 onSnapshot(doc(fs,'state','roster'),d=>{try{ROSTER=d.exists()?JSON.parse(d.data().json):{added:[],removed:[]}}catch(e){ROSTER={added:[],removed:[]}}rosterReady=true;resetEdition();if(S){refresh();render()}},()=>{});
 const pushRoster=()=>setDoc(doc(fs,'state','roster'),{json:JSON.stringify(ROSTER),at:Date.now()});
-let formReady=false;onSnapshot(collection(fs,'form'),q=>{formReady=true;FORM={};q.forEach(d=>FORM[d.id]=d.data());if(S){refresh();render()}},()=>{formReady=true});
+let formReady=false;onSnapshot(collection(fs,'form'),q=>{formReady=true;FORM={};q.forEach(d=>FORM[d.id]=d.data());cgFixNames();if(S){refresh();render()}},()=>{formReady=true});
 onSnapshot(collection(fs,'votes'),q=>{VOTES={};q.forEach(d=>VOTES[d.id]=d.data());if(S&&tab==='apuestas')render()},()=>{});
 onSnapshot(collection(fs,'profiles'),q=>{PUB={};q.forEach(d=>PUB[d.id]=d.data());pubReady=true;resetEdition();if(S){refresh();render()}},()=>{});
 let unPriv=null,unSec=null,unRut=null,rutKey='',migrated=false;
@@ -340,7 +340,7 @@ onAuthStateChanged(auth,async u=>{isAdmin=!!u&&!u.isAnonymous;me_pid=null;let ca
  if(!me_pid&&!isAdmin){let t=null;try{t=JSON.parse(localStorage.getItem('plm-tok')||'null')}catch(e){}
   if(t&&t.pid&&t.h){if(!u){try{await signInAnonymously(auth);u=auth.currentUser}catch(e){}}if(u&&u.isAnonymous){try{try{await deleteDoc(doc(fs,'sessions',u.uid))}catch(e){}await setDoc(doc(fs,'sessions',u.uid),{pid:t.pid,pin:t.h,at:Date.now()});me_pid=t.pid}catch(e){if(e&&e.code==='permission-denied')try{localStorage.removeItem('plm-tok')}catch(x){}}}}}
  if(isAdmin){try{const a=localStorage.getItem('plm-admin-pid');if(IDS.includes(a))me_pid=a}catch(e){}}
- authReady=true;privSubs();resetEdition();if(S){refresh();render();maybeLogin()}linkLogin()});
+ authReady=true;privSubs();resetEdition();cgFixNames();if(S){refresh();render();maybeLogin()}linkLogin()});
 setTimeout(()=>{if(!S){mode='error';S=blank();refresh();render()}},12000);
 
 // ---------- simulación ----------
@@ -690,7 +690,9 @@ function bindVotes(){const sync=()=>{const w=$('#vW'),l=$('#vL');if(!w||!l)retur
  if($('#vGo'))$('#vGo').onclick=async()=>{const w=$('#vW').value,l=$('#vL').value;if(!w||!l)return toast('Elige ganador y perdedor');if(w===l)return toast('El ganador y el perdedor no pueden ser el mismo');try{await setDoc(doc(fs,'votes',myPid()),{win:w,lose:l,at:Date.now()});toast('Voto guardado')}catch(e){toast(saveErr(e))}}}
 // ---------- Chile Golf: pantallazo, forma y pronóstico ----------
 const cgDate=t=>{const d=new Date(+t||0);return d.getDate()+'/'+(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2)};const CG_APP='https://apps.apple.com/app/id1399227844',CG_AGAIN=new Date(2027,2,5).getTime();
-const cgRounds=f=>{try{const r=JSON.parse(f.r||'[]');return Array.isArray(r)?r.filter(x=>x&&+x.s>0).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))).slice(0,3):[]}catch(e){return[]}};
+const cgCourse=c=>{c=String(c||'').replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,'').replace(/\bSamto\b/g,'Santo').trim();for(let z=0;z<3;z++)c=c.replace(/\s+(?:(?![A-Z]{2}$)[A-Za-z]{1,2}[^\w.]*|[^\wÁÉÍÓÚÑáéíóúñ.]+)$/,'');return c.trim()};
+let cgFixed=false;async function cgFixNames(){if(!isAdmin||cgFixed||!formReady)return;cgFixed=true;for(const [id,f] of Object.entries(FORM)){try{const r=JSON.parse(f.r||'[]');if(!Array.isArray(r))continue;const n=r.map(x=>({...x,c:cgCourse(x.c)}));if(JSON.stringify(n)!==f.r)await setDoc(doc(fs,'form',id),{r:JSON.stringify(n)},{merge:true})}catch(e){}}}
+const cgRounds=f=>{try{const r=JSON.parse(f.r||'[]');return Array.isArray(r)?r.filter(x=>x&&+x.s>0).map(x=>({...x,c:cgCourse(x.c)})).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))).slice(0,3):[]}catch(e){return[]}};
 const needCG=pid=>{const f=FORM[pid];return !f||(Date.now()>=CG_AGAIN&&(+f.at||0)<CG_AGAIN)};
 let tessP=null;// El lector de texto (tesseract.js 5.1.1 + español) va dentro de la app, en tess/, para no depender de otra descarga.
 const TESS_OPT=()=>({workerPath:new URL('tess/worker.min.js',location.href).href,corePath:new URL('tess/core',location.href).href,langPath:new URL('tess/lang',location.href).href,...(window.__TESS||{})});
@@ -704,10 +706,10 @@ async function readCG(file,prog,prevIdx){cgLog=m=>{if(m.status==='recognizing te
   if(out.idx!=null&&Number.isInteger(out.idx)&&out.idx>=10){const a=out.idx/10;if(prevIdx!=null&&Math.abs(a-prevIdx)<Math.abs(out.idx-prevIdx))out.idx=a}
   if(out.idx!=null&&(out.idx>54||out.idx<-10))out.idx=null;
   const MES={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12,jan:1,apr:4,aug:8,dec:12};const fecha=ln=>{for(const y4 of [1,0])for(const m of ln.matchAll(y4?/(?:^|\D)(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)(?!\d)/g:/(?:^|\D)(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d\d)(?!\d)/g))if(+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12)return[0,m[1],m[2],m[3].length===2?'20'+m[3]:m[3]];let m;m=ln.match(/(\d{1,2})\s*(?:de\s*)?(ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic|jan|apr|aug|dec)[a-z.]*\s*(?:de\s*|,\s*)?(20\d\d)/i);return m?[0,m[1],String(MES[m[2].toLowerCase()]),m[3]]:null};
-  L.forEach((ln,i)=>{const d=fecha(ln);if(!d||out.r.length>=3)return;let c='';const TAG=/hoyo\s*a\s*hoyo|score|ajust|ticket|tarjeta|salidas/i;for(let k=i-1;k>=Math.max(0,i-3);k--){const t=L[k].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z0-9]{1,2}\s+|[>=»]+\s*)*/,'').trim();if(TAG.test(t)||(t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g)||[]).length<4)continue;c=t;for(let z=0;z<3;z++)c=c.replace(/\s+(?:[A-Za-z]{1,2}[^\w.]*|[^\wÁÉÍÓÚÑáéíóúñ.]+)$/,'');break}
+  L.forEach((ln,i)=>{const d=fecha(ln);if(!d||out.r.length>=3)return;let c='';const TAG=/hoyo\s*a\s*hoyo|score|ajust|ticket|tarjeta|salidas/i;for(let k=i-1;k>=Math.max(0,i-3);k--){const t=L[k].replace(/^[^A-Za-zÁÉÍÓÚÑ]*(?:[A-Za-z0-9]{1,2}\s+|[>=»]+\s*)*/,'').trim();if(TAG.test(t)||(t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g)||[]).length<4)continue;c=t;for(let z=0;z<3;z++)c=c.replace(/\s+(?:(?![A-Z]{2}$)[A-Za-z]{1,2}[^\w.]*|[^\wÁÉÍÓÚÑáéíóúñ.]+)$/,'');break}
    let s=null;for(let k=i+1;k<Math.min(L.length,i+4);k++){if(!/sco|put|pur|aj|ust|uus/i.test(L[k]))continue;const m=L[k].match(/\b(\d{2,3})\b/);if(m){s=+m[1];break}}
    if(s==null)for(let k=i+1;k<Math.min(L.length,i+4)&&s==null;k++){if(fecha(L[k]))break;const m=L[k].match(/\b(\d{2,3})\b/g)||[];const v=m.map(Number).find(x=>x>=25&&x<=160);if(v)s=v} // el primero es el ajustado (AJUST. · SCORE · PUTTS)
-   out.r.push({c:c.replace(/\s+/g,' ').trim().slice(0,40),d:`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`,s})});return out}finally{w.terminate()}}
+   out.r.push({c:cgCourse(c.replace(/\s+/g,' ')).slice(0,40),d:`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`,s})});return out}finally{w.terminate()}}
 let cgRun=0;function cgDlg(){const pid=myPid();if(!pid)return loginDlg();preloadCG().catch(()=>{});const f=FORM[pid],p=PM[pid],locked=!!S.hcp;
  const d=openDlg('Tu pantallazo de Chile Golf','',`<p>Sube un pantallazo del <b>inicio de la app Chile Golf</b>, donde salen tu índice y tus últimas 3 salidas. Con eso armamos el pronóstico de la Qualy en Apuestas.</p>
  <p class="sm">${f?'Último pantallazo: '+cgDate(f.at)+'. ':''}Lo pedimos ahora y de nuevo una semana antes del campeonato. La imagen solo la ve el administrador.</p>
