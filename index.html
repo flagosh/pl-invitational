@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-17.2">
+<meta name="appv" content="2026-12-17.3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -892,7 +892,7 @@ const newId=name=>{let id=normN(name).replace(/[^a-z]/g,'').slice(0,12)||'j';whi
 let subsOn=false;function adminSync(){if(!subsOn){subsOn=true;onSnapshot(collection(fs,'push_subs'),q=>{SUBS=[];q.forEach(d=>SUBS.push(d.data()));if(tab==='admin')render()},()=>{})}
  const names=JSON.stringify(Object.fromEntries(Object.keys(PM).map(i=>[i,PM[i].name])));if(names!==adminSync.last){adminSync.last=names;setDoc(doc(fs,'state','names'),{json:names,at:Date.now()}).catch(()=>{})}}
 function bindAdmin(){if(!isAdmin){$('#admLogin').onclick=adminLoginDlg;return}
- if($('#pTest'))$('#pTest').onclick=async()=>{const by=myPid();if(!by)return toast('Elige primero tu jugador (Mi perfil)');try{await setDoc(doc(fs,'push','test-'+Date.now()),{k:'test',title:'⛳ Prueba PL Invitational',body:'Si ves esto, las notificaciones funcionan. ¡Nos vemos en Rocas!',by,at:Date.now()});toast('Aviso de prueba enviado')}catch(e){toast(saveErr(e))}};
+ if($('#pTest'))$('#pTest').onclick=async()=>{const by=myPid();if(!by)return toast('Elige primero tu jugador (Mi perfil)');try{await setDoc(doc(fs,'push','test-'+Date.now()),{k:'test',title:'PL Invitational · Prueba',body:'Si ves esto, las notificaciones funcionan. ¡Nos vemos en Rocas!',by,at:Date.now()});toast('Aviso de prueba enviado')}catch(e){toast(saveErr(e))}};
  $('#vpGo').onclick=async()=>{const v=$('#vpK').value.trim();if(v&&!/^[A-Za-z0-9_-]{60,120}$/.test(v))return toast('Esa clave no parece válida');try{await setDoc(doc(fs,'state','config'),{vapid:v,at:Date.now()},{merge:true});toast('Clave guardada')}catch(e){toast(saveErr(e))}};
  adminSync();
  $('#admOut').onclick=logout;$('#admMe').onclick=()=>{pickSel=me_pid;loginDlg()};

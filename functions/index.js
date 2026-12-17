@@ -63,7 +63,7 @@ async function avisoCumple(diasAdelante, cuando) {
   if (!who.length) return null;
   const list = who.length === 1 ? who[0] : who.slice(0, -1).join(', ') + ' y ' + who.at(-1);
   const verbo = who.length === 1 ? 'está' : 'están';
-  await sendTo('bday', '🎂 Cumpleaños en la Cantera', cuando + ' ' + verbo + ' de cumpleaños ' + list + '. ¡Salud!', 'bday-' + md + '-' + diasAdelante);
+  await sendTo('bday', '🎂 Cumpleaños en la Cantera', cuando + ' ' + verbo + ' de cumpleaños ' + list + ' 🍻', 'bday-' + md + '-' + diasAdelante);
   return null;
 }
 exports.birthdaysEve = functions.pubsub.schedule('0 20 * * *').timeZone('America/Santiago').onRun(() => avisoCumple(1, 'Mañana'));
@@ -76,7 +76,7 @@ exports.recordatorioPantallazo = functions.pubsub.schedule('0 10 * * *').timeZon
   if (hoy !== (cfg.cgRemind || '2027-03-05')) return null;
   // Solo a los que dijeron que sí van (profiles/{pid}.juega == 'si').
   const van = new Set((await db.collection('profiles').where('juega', '==', 'si').get()).docs.map(d => d.id));
-  await sendTo('torneo', '⛳ Falta una semana para el PL',
+  await sendTo('torneo', 'Falta una semana para el PL',
     'Sube tu pantallazo actualizado de Chile Golf (índice y últimas 3 salidas) para el pronóstico de la Qualy.', 'cg-' + hoy, van);
   return null;
 });
