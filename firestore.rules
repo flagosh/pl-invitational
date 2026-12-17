@@ -137,7 +137,7 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
       allow create: if (isAdmin() || isPlayer(request.resource.data.by))
         && request.resource.data.keys().hasOnly(['k', 'title', 'body', 'by', 'at'])
-        && request.resource.data.k in ['birdie', 'bogey', 'drive']
+        && (request.resource.data.k in ['birdie', 'bogey', 'drive'] || (request.resource.data.k == 'test' && isAdmin()))
         && request.resource.data.title is string && request.resource.data.title.size() <= 80
         && request.resource.data.body is string && request.resource.data.body.size() <= 200;
     }

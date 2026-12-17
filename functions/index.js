@@ -39,6 +39,11 @@ async function sendTo(kind, title, body, tag, onlyPids) {
 
 exports.sendPush = functions.firestore.document('push/{id}').onCreate(async (snap, ctx) => {
   const e = snap.data() || {};
+  if (e.k === 'test') { // aviso de prueba desde Admin: solo a los celulares de quien lo manda
+    if (Date.now() - (+e.at || 0) > 10 * 60 * 1000) return null;
+    await sendTo('test', String(e.title || '').slice(0, 80), String(e.body || '').slice(0, 200), ctx.params.id, new Set([String(e.by || '')]));
+    return null;
+  }
   if (!['birdie', 'bogey', 'drive'].includes(e.k)) return null;
   if (Date.now() - (+e.at || 0) > 30 * 60 * 1000) return null; // no avisar eventos viejos
   await sendTo(e.k, String(e.title || '').slice(0, 80), String(e.body || '').slice(0, 200), ctx.params.id);
