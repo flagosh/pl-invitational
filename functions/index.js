@@ -1,7 +1,7 @@
 // Notificaciones push del PL Invitational.
 // - sendPush: cuando la app crea un evento en push/{id} (birdie, bogey o salida de C/D en el Scramble),
 //   lo manda a los celulares que activaron ese tipo de aviso.
-// - birthdays: todos los días a las 9:00 (hora de Chile) avisa quién está de cumpleaños.
+// - birthdaysEve / birthdays: aviso de cumpleaños a las 20:00 del día anterior y a las 9:00 del mismo día (hora de Chile).
 // - recordatorioPantallazo: una semana antes del torneo (5 de marzo 2027, 10:00) pide subir el pantallazo
 //   actualizado de Chile Golf, solo a los que dijeron que sí van. La fecha se puede cambiar en state/config.cgRemind (AAAA-MM-DD).
 // Todo queda dentro del uso gratuito de Firebase para un grupo de este tamaño.
@@ -45,8 +45,10 @@ exports.sendPush = functions.firestore.document('push/{id}').onCreate(async (sna
   return null;
 });
 
-exports.birthdays = functions.pubsub.schedule('0 9 * * *').timeZone('America/Santiago').onRun(async () => {
+// Cumpleaños: dos avisos, a las 20:00 del día anterior ("Mañana está de cumpleaños…") y a las 9:00 del mismo día ("Hoy…").
+async function avisoCumple(diasAdelante, cuando) {
   const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
+  now.setDate(now.getDate() + diasAdelante);
   const md = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
   const [priv, namesDoc] = await Promise.all([db.collection('private').get(), db.doc('state/names').get()]);
   let names = {};
@@ -55,9 +57,12 @@ exports.birthdays = functions.pubsub.schedule('0 9 * * *').timeZone('America/San
     .map(d => names[d.id] || d.id);
   if (!who.length) return null;
   const list = who.length === 1 ? who[0] : who.slice(0, -1).join(', ') + ' y ' + who.at(-1);
-  await sendTo('bday', '🎂 Cumpleaños en la Cantera', 'Hoy está de cumpleaños ' + list + '. ¡Salud!', 'bday-' + md);
+  const verbo = who.length === 1 ? 'está' : 'están';
+  await sendTo('bday', '🎂 Cumpleaños en la Cantera', cuando + ' ' + verbo + ' de cumpleaños ' + list + '. ¡Salud!', 'bday-' + md + '-' + diasAdelante);
   return null;
-});
+}
+exports.birthdaysEve = functions.pubsub.schedule('0 20 * * *').timeZone('America/Santiago').onRun(() => avisoCumple(1, 'Mañana'));
+exports.birthdays = functions.pubsub.schedule('0 9 * * *').timeZone('America/Santiago').onRun(() => avisoCumple(0, 'Hoy'));
 
 exports.recordatorioPantallazo = functions.pubsub.schedule('0 10 * * *').timeZone('America/Santiago').onRun(async () => {
   const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));

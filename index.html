@@ -285,7 +285,7 @@ function overlay(X){if(!X)return X;X=JSON.parse(JSON.stringify(X));for(const k o
  if(k[0]==='q'){for(const [pid,arr] of Object.entries(dt)){if(!X.q||!X.q[pid]||!Array.isArray(arr))continue;arr.forEach((v,i)=>{if(v!=null&&i<9){freeze(X);X.q[pid][i]=v}})}}
  else{const t=+k.slice(2);if(!X.teams||!X.teams[t]||!X.s||!X.s[t])continue;(dt.g||[]).forEach((v,i)=>{if(v!=null&&i<18)X.s[t][i]=v});if(X.drives&&X.drives[t])(dt.d||[]).forEach((x,i)=>{if(x&&X.teams[t].includes(x))X.drives[t][i]=x})}}return X}
 let PREV=null;// ---------- Notificaciones push ----------
-const PUSH_K=[['torneo','📣 Avisos del torneo (pantallazo, salidas, resultados)'],['bday','🎂 Cumpleaños de los canteranos'],['birdie','🐦 Birdies y águilas del Scramble'],['bogey','😬 Bogeys del Scramble'],['drive','🏌️ Salidas de los jugadores C y D']];
+const PUSH_K=[['torneo','📣 Avisos del torneo (pantallazo, salidas, resultados)'],['bday','🎂 Cumpleaños de los canteranos (20:00 del día antes y 9:00 del día)'],['birdie','🐦 Birdies y águilas del Scramble'],['bogey','😬 Bogeys del Scramble'],['drive','🏌️ Salidas de los jugadores C y D']];
 const pushP=()=>{try{return{torneo:true,bday:true,birdie:true,bogey:true,drive:true,...JSON.parse(localStorage.getItem('plPushP')||'{}')}}catch(e){return{torneo:true,bday:true,birdie:true,bogey:true,drive:true}}};
 const pushTok=()=>localStorage.getItem('plPushTok')||'',tokId=t=>t.replace(/[^A-Za-z0-9_-]/g,'_').slice(-120);
 const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
