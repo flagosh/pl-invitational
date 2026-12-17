@@ -126,7 +126,7 @@ service cloud.firestore {
     // Notificaciones push: cada celular guarda sus preferencias; solo el admin (y el servidor) leen los tokens
     match /push_subs/{id} {
       allow read: if isAdmin();
-      allow create, update: if isPlayer(request.resource.data.pid)
+      allow create, update: if (isAdmin() || isPlayer(request.resource.data.pid))
         && request.resource.data.keys().hasOnly(['pid', 'tok', 'p', 'at'])
         && request.resource.data.tok is string && request.resource.data.tok.size() <= 400
         && request.resource.data.p is map;
