@@ -188,7 +188,7 @@ body.lbbg .podc{background:rgba(7,22,12,.78)}
 .wlogo{width:96px;height:96px;border-radius:22px;margin-bottom:8px}.wk{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700}.wbig{margin:0;font:800 64px/1.05 Oswald,Inter,sans-serif}.wmid{margin:0 0 6px;font:800 30px/1.15 Inter,sans-serif}.wname{margin:4px 0;font:600 26px/1.2 Oswald,Inter,sans-serif}.wsub{margin:0;font-size:16px;opacity:.9}.whint{font-size:12px;opacity:.7;margin:18px 0 0}
 .wch{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:2px}.wch b{font-size:13px;opacity:.85}.wch span{font-size:15px;font-weight:600}
 .wrow{display:flex;gap:10px;margin-top:16px}.wrow>div{flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.wrow b{font:700 28px Oswald,Inter,sans-serif}.wrow span{font-size:12.5px;opacity:.85}
-.wgo{margin-top:18px;font-size:17px;padding:12px 28px;text-decoration:none}.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.wnav #wNext{flex:1}
+.ws.wl{justify-content:flex-start;padding-top:28px}.ws.w9{background:linear-gradient(160deg,#8a2a2a,#3a0d0d)}.wrk{display:flex;flex-direction:column;gap:5px;margin-top:6px}.wri{display:grid;grid-template-columns:18px minmax(0,1.3fr) 1fr 52px;gap:8px;align-items:center;font-size:14px}.wri>b{opacity:.7;font-size:12px}.wrn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.wrb{height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}.wrb i{display:block;height:100%;background:#f2c94c;border-radius:4px}.wrb i.g{background:#6fdc8c}.wrb i.r{background:#ff8a7a}.wrv{text-align:right;font:600 14px Oswald,Inter,sans-serif}.wgo{margin-top:18px;font-size:17px;padding:12px 28px;text-decoration:none}.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.wnav #wNext{flex:1}
 </style>
 </head>
 <body>
@@ -826,6 +826,10 @@ const HOF=[
 const COPA_IMG='';
 const SEDE={Rocas:'Rocas de Santo Domingo',Marbella:'Marbella Country Club'};
 // ---------- PL Wrapped: el año del grupo, en láminas tipo historias ----------
+// Nombre corto y único de cancha/club (junta "Marbella C.C." con "Marbella CC", "Rocas" con "C.G. Rocas De Santo Domingo", etc.)
+const wCourse=c=>{let t=cgCourse(c).replace(/\b(C\.?\s?G\.?|C\.?\s?C\.?|S\.?\s?C\.?|SA|Club de Golf|Country Club|Club de Campo|Club)\b\.?/gi,' ').replace(/\s+/g,' ').trim();const l=t.toLowerCase();
+ if(/rocas|santo domingo/.test(l))return'Rocas de Santo Domingo';if(/marbella/.test(l))return'Marbella';if(/santa mart|sainte mart/.test(l))return'Santa Martina';if(/brisas/.test(l))return'Brisas de Chicureo';if(/hacienda/.test(l))return'Hacienda Chicureo';if(/polo/.test(l))return'Polo y Equitación';if(/lomas/.test(l))return'Lomas de La Dehesa';if(/dehesa/.test(l))return'La Dehesa';
+ if(!t||/granadilla/.test(l))return'Granadilla';return t.replace(/\bDe\b/g,'de').replace(/\bLa\b(?!\s*$)/g,'La')};
 const GW_URL='https://golf-wrapped-chile.vercel.app/';
 function wrappedView(){const Y=2026,all=hofAll(),nmOf=id=>PM[id]?(PM[id].short||PM[id].name):id,full=id=>PM[id]?PM[id].name:id;
  const champs=all.filter(e=>e.y===Y);
@@ -833,17 +837,30 @@ function wrappedView(){const Y=2026,all=hofAll(),nmOf=id=>PM[id]?(PM[id].short||
  const ids=IDS.filter(i=>PM[i]),ins=ids.filter(i=>PM[i].juega==='si'),withIx=ids.filter(i=>PM[i].idxOk).sort((a,b)=>PM[a].idx-PM[b].idx);
  const avgIx=withIx.length?withIx.reduce((a,i)=>a+ +PM[i].idx,0)/withIx.length:null;
  const cg=Object.keys(FORM).filter(i=>PM[i]),R=[];cg.forEach(i=>cgRounds(FORM[i]).forEach(r=>R.push({...r,id:i,s18:is9(+r.s,PM[i].idx)?2*r.s:+r.s,n9:is9(+r.s,PM[i].idx)})));
- const cc={};R.forEach(r=>{const k=cgCourse(r.c).replace(/^(C\.?G\.?|Club de Golf|Club De Golf)\s+/i,'').trim();if(k)cc[k]=(cc[k]||0)+1});const topC=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
+ const cc={};R.forEach(r=>{const k=wCourse(r.c);if(k)cc[k]=(cc[k]||0)+1});const topC=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
  const best=R.filter(r=>!r.n9).sort((a,b)=>a.s18-b.s18)[0],net=R.map(r=>({...r,net:r.s18-(72+(+PM[r.id].idx||0))})).sort((a,b)=>a.net-b.net)[0];
- const cl={};ids.forEach(i=>(PM[i].clubs||[]).forEach(c=>cl[c]=(cl[c]||0)+1));const topCl=Object.entries(cl).sort((a,b)=>b[1]-a[1]);
+ const cl={};ids.forEach(i=>(PM[i].clubs||[]).forEach(c=>{c=wCourse(c);cl[c]=(cl[c]||0)+1}));const topCl=Object.entries(cl).sort((a,b)=>b[1]-a[1]);
  const fc=forecast()||[],fav=fc[0];
  const sl=[];const S_=(cls,h)=>sl.push(`<section class="ws ${cls}">${h}</section>`);
+ const RK=(rows,max)=>{const top=rows.slice(0,max||10),mx=Math.max(...top.map(r=>Math.abs(r.v)))||1;return`<div class="wrk">${top.map((r,i)=>`<div class="wri"><b>${i+1}</b><span class="wrn">${esc(r.n)}</span><span class="wrb"><i class="${r.c||''}" style="width:${Math.max(4,Math.abs(r.v)/mx*100).toFixed(0)}%"></i></span><span class="wrv">${r.t}</span></div>`).join('')}</div>`};
+ const sg=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(Math.round(v*10)/10)).replace('.',',');
+ // índice hoy vs. la Qualy de Marbella (oct-2026)
+ const base={};BASE.forEach(b=>{if(b.hcp!=null)base[b.id]=+b.hcp});const delta=withIx.filter(i=>base[i]!=null&&FORM[i]).map(i=>({id:i,d:+PM[i].idx-base[i]})).sort((a,b)=>a.d-b.d);
+ // rendimiento: promedio de las 3 salidas vs. lo esperado por índice
+ const perf=cg.map(i=>{const rs=R.filter(r=>r.id===i);if(!rs.length)return null;const e=72+(+PM[i].idx||0),a=rs.reduce((x,r)=>x+r.s18,0)/rs.length;return{id:i,d:a-e}}).filter(Boolean).sort((a,b)=>a.d-b.d);
+ // ritmo: en cuántos días jugó sus 3 últimas salidas
+ const pace=cg.map(i=>{const ds=R.filter(r=>r.id===i&&r.d).map(r=>new Date(r.d+'T12:00').getTime()).sort();if(ds.length<3)return null;return{id:i,days:Math.round((ds.at(-1)-ds[0])/864e5)}}).filter(Boolean).sort((a,b)=>a.days-b.days);
  S_('w0',`<img src="logo.png" alt="" class="wlogo"><p class="wk">PL Invitational</p><h2 class="wbig">Wrapped ${Y}</h2><p class="wsub">El año de La Cantera, en ${'{N}'} láminas.</p><p class="whint">Desliza →</p>`);
  if(champs.length)S_('w1',`<p class="wk">${Y} se jugó dos veces</p><h2 class="wmid">Campeones del año</h2>${champs.map(e=>`<div class="wch"><b>${esc(SEDE[e.c]||e.c)}</b><span>${e.t.map(esc).join(' · ')}</span></div>`).join('')}`);
  S_('w2',`<p class="wk">La Cantera</p><h2 class="wbig">${ids.length}</h2><p class="wsub">canteranos en la app</p><div class="wrow"><div><b>${ins.length}</b><span>confirmados para Rocas ’27</span></div><div><b>${cg.length}</b><span>subieron su pantallazo</span></div></div>`);
  if(withIx.length)S_('w3',`<p class="wk">Índices</p><h2 class="wmid">El más fino</h2><p class="wname">${esc(full(withIx[0]))}</p><h2 class="wbig">${ix1(PM[withIx[0]].idx)}</h2><div class="wrow"><div><b>${ix1(avgIx)}</b><span>índice promedio del grupo</span></div><div><b>${ix1(PM[withIx.at(-1)].idx)}</b><span>el más generoso (${esc(nmOf(withIx.at(-1)))})</span></div></div>`);
- if(R.length)S_('w4',`<p class="wk">Las últimas salidas</p><h2 class="wbig">${R.length}</h2><p class="wsub">tarjetas en los pantallazos</p>${topC[0]?`<div class="wch"><b>Cancha más jugada</b><span>${esc(topC[0][0])} · ${topC[0][1]} salidas</span></div>`:''}${best?`<div class="wch"><b>Mejor tarjeta</b><span>${best.s} de ${esc(nmOf(best.id))} en ${esc(cgCourse(best.c))}</span></div>`:''}${net&&Math.round(net.net)<=-2?`<div class="wch"><b>Mejor día vs. su índice</b><span>${esc(nmOf(net.id))}: ${Math.abs(Math.round(net.net))} golpes bajo lo esperado</span></div>`:''}`);
- if(topCl.length)S_('w5',`<p class="wk">Clubes</p><h2 class="wmid">La casa de La Cantera</h2><p class="wname">${esc(topCl[0][0])}</p><p class="wsub">${topCl[0][1]} canteranos son socios</p>${topCl.slice(1,4).map(([c,n])=>`<div class="wch"><b>${esc(c)}</b><span>${n} socios</span></div>`).join('')}`);
+ if(withIx.length>3)S_('w3 wl',`<p class="wk">Ranking</p><h2 class="wmid">Los índices de La Cantera</h2>${RK(withIx.map(i=>({n:nmOf(i),v:54-PM[i].idx,t:ix1(PM[i].idx)})),12)}<p class="whint">${withIx.length} con índice oficial · los 12 mejores</p>`);
+ if(delta.length)S_('w9 wl',`<p class="wk">Desde Marbella ’26</p><h2 class="wmid">¿Quién bajó su índice?</h2>${RK(delta.map(x=>({n:nmOf(x.id),v:x.d,t:sg(x.d),c:x.d<0?'g':x.d>0?'r':''})),10)}<p class="whint">Índice de hoy vs. el de la Qualy de Marbella (oct-2026). Negativo = mejoró.</p>`);
+ if(perf.length)S_('w4 wl',`<p class="wk">Ranking de forma</p><h2 class="wmid">¿Quién juega mejor que su índice?</h2>${RK(perf.map(x=>({n:nmOf(x.id),v:x.d,t:sg(x.d),c:x.d<0?'g':'r'})),10)}<p class="whint">Promedio de sus últimas 3 salidas vs. lo esperado (72 + índice). Los de 9 hoyos cuentan ×2.</p>`);
+ if(pace.length)S_('w5 wl',`<p class="wk">Los más jugadores</p><h2 class="wmid">3 salidas en…</h2>${RK(pace.map(x=>({n:nmOf(x.id),v:Math.max(1,60-x.days),t:x.days+(x.days===1?' día':' días')})),10)}<p class="whint">Días entre su 3ª y su última salida (menos = juega más seguido).</p>`);
+ if(R.length)S_('w4',`<p class="wk">Las últimas salidas</p><h2 class="wbig">${R.length}</h2><p class="wsub">tarjetas en los pantallazos</p>${topC[0]?`<div class="wch"><b>Cancha más jugada</b><span>${esc(topC[0][0])} · ${topC[0][1]} salidas</span></div>`:''}${best?`<div class="wch"><b>Mejor tarjeta</b><span>${best.s} de ${esc(nmOf(best.id))} en ${esc(wCourse(best.c))}</span></div>`:''}${net&&Math.round(net.net)<=-2?`<div class="wch"><b>Mejor día vs. su índice</b><span>${esc(nmOf(net.id))}: ${Math.abs(Math.round(net.net))} golpes bajo lo esperado</span></div>`:''}`);
+ if(topC.length>1)S_('w4 wl',`<p class="wk">Canchas</p><h2 class="wmid">${topC.length} canchas distintas</h2>${RK(topC.map(([c,n])=>({n:c,v:n,t:n+(n===1?' salida':' salidas')})),12)}<p class="whint">Según las últimas 3 salidas de cada pantallazo.</p>`);
+ if(topCl.length)S_('w5 wl',`<p class="wk">Clubes</p><h2 class="wmid">${topCl.length} clubes en La Cantera</h2>${RK(topCl.map(([c,n])=>({n:c,v:n,t:n+(n===1?' socio':' socios')})),12)}`);
  if(rk.length)S_('w6',`<p class="wk">Historia del PL</p><h2 class="wmid">${topT.length>1?'Los que más ganan':'El que más gana'}</h2><p class="wname">${topT.map(r=>esc(r[0])).join('<br>')}</p><h2 class="wbig">${rk[0][1]}</h2><p class="wsub">títulos desde 2019</p>`);
  if(fav)S_('w7',`<p class="wk">Rocas ’27</p><h2 class="wmid">Favorito de la Qualy</h2><p class="wname">${esc(full(fav.id))}</p><h2 class="wbig">${(fav.p*100).toFixed(0)}%</h2><p class="wsub">paga ×${oddsX(cuota(fav.p))}</p>`);
  S_('w8',`<p class="wk">¿Y tu año?</p><h2 class="wmid">Tu Golf Wrapped personal</h2><p class="wsub">Salidas, mejor tarjeta, cómo cambió tu índice y tu cancha favorita, con los datos de la Fedegolf.</p><a class="b2 p wgo" href="${GW_URL}" target="_blank" rel="noopener">Ver mi año</a><p class="whint" style="margin-top:14px">Se abre Golf Wrapped Chile (sitio externo, no oficial). Ahí escribes tu RUT.</p>`);
