@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="appv" content="2026-12-17.3">
+<meta name="appv" content="2026-12-21.1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#187a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -385,7 +385,7 @@ onAuthStateChanged(auth,async u=>{isAdmin=!!u&&!u.isAnonymous;me_pid=null;let ca
  if(!me_pid&&!isAdmin){let t=null;try{t=JSON.parse(localStorage.getItem('plm-tok')||'null')}catch(e){}
   if(t&&t.pid&&t.h){if(!u){try{await signInAnonymously(auth);u=auth.currentUser}catch(e){}}if(u&&u.isAnonymous){try{try{await deleteDoc(doc(fs,'sessions',u.uid))}catch(e){}await setDoc(doc(fs,'sessions',u.uid),{pid:t.pid,pin:t.h,at:Date.now()});me_pid=t.pid}catch(e){if(e&&e.code==='permission-denied')try{localStorage.removeItem('plm-tok')}catch(x){}}}}}
  if(isAdmin){try{const a=localStorage.getItem('plm-admin-pid');if(IDS.includes(a))me_pid=a}catch(e){}}
- authReady=true;privSubs();resetEdition();cgFixNames();if(S){refresh();render();maybeLogin()}linkLogin()});
+ authReady=true;privSubs();resetEdition();cgFixNames();setTimeout(wSnapSave,6000);if(S){refresh();render();maybeLogin()}linkLogin()});
 setTimeout(()=>{if(!S){mode='error';S=blank();refresh();render()}},12000);
 
 // ---------- simulación ----------
@@ -831,8 +831,15 @@ const wCourse=c=>{let t=cgCourse(c).replace(/\b(C\.?\s?G\.?|C\.?\s?C\.?|S\.?\s?C
  if(/rocas|santo domingo/.test(l))return'Rocas de Santo Domingo';if(/marbella/.test(l))return'Marbella';if(/santa mart|sainte mart/.test(l))return'Santa Martina';if(/brisas/.test(l))return'Brisas de Chicureo';if(/hacienda/.test(l))return'Hacienda Chicureo';if(/polo/.test(l))return'Polo y Equitación';if(/lomas/.test(l))return'Lomas de La Dehesa';if(/dehesa/.test(l))return'La Dehesa';
  if(!t||/granadilla/.test(l))return'Granadilla';return t.replace(/\bDe\b/g,'de').replace(/\bLa\b(?!\s*$)/g,'La')};
 const GW_URL='https://golf-wrapped-chile.vercel.app/';
-function wrappedView(){const Y=2026,all=hofAll(),nmOf=id=>PM[id]?(PM[id].short||PM[id].name):id,full=id=>PM[id]?PM[id].name:id;
- const champs=all.filter(e=>e.y===Y);
+function wPeriod(d=new Date()){const m=d.getMonth(),y=d.getFullYear();if(m===11||m===0){const Y=m===0?y-1:y;return{title:'Wrapped '+Y,from:new Date(Y,0,1),to:new Date(Y,11,31,23,59),lbl:String(Y),Y,key:Y+'-Q4'}}
+ const q=Math.floor(m/3),to=new Date(y,q*3,0,23,59),from=new Date(to.getFullYear()-1,to.getMonth()+1,1),M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ if(from.getMonth()===0)return{title:'Wrapped '+from.getFullYear(),from,to,lbl:String(from.getFullYear()),Y:from.getFullYear(),key:from.getFullYear()+'-Q4'};
+ return{title:'Wrapped',from,to,lbl:M[from.getMonth()]+' '+from.getFullYear()+' – '+M[to.getMonth()]+' '+to.getFullYear(),Y:to.getFullYear(),key:to.getFullYear()+'-Q'+(Math.floor(to.getMonth()/3)+1)}}
+// Foto trimestral de los índices (la guarda el admin al abrir la app), para comparar contra hace 12 meses.
+let WSNAP={};onSnapshot(doc(fs,'state','wsnap'),d=>{try{WSNAP=d.exists()?JSON.parse(d.data().json||'{}'):{}}catch(e){WSNAP={}}},()=>{});
+async function wSnapSave(){if(!isAdmin)return;const d=new Date(),k=d.getFullYear()+'-Q'+(Math.floor(d.getMonth()/3)+1);if(WSNAP[k])return;const m={};IDS.forEach(i=>{if(PM[i]&&PM[i].idxOk)m[i]=+PM[i].idx});if(Object.keys(m).length<5)return;WSNAP[k]=m;try{await setDoc(doc(fs,'state','wsnap'),{json:JSON.stringify(WSNAP),at:Date.now()})}catch(e){}}
+function wrappedView(){const PER=wPeriod(),Y=PER.Y,all=hofAll(),nmOf=id=>PM[id]?(PM[id].short||PM[id].name):id,full=id=>PM[id]?PM[id].name:id;
+ const champs=all.filter(e=>{const d=new Date(e.y,e.c==='Rocas'?2:9,15);return d>=PER.from&&d<=PER.to});
  const cnt={};all.forEach(e=>e.t.forEach(n=>cnt[n]=(cnt[n]||0)+1));const rk=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const topT=rk.filter(r=>r[1]===rk[0][1]);
  const ids=IDS.filter(i=>PM[i]),ins=ids.filter(i=>PM[i].juega==='si'),withIx=ids.filter(i=>PM[i].idxOk).sort((a,b)=>PM[a].idx-PM[b].idx);
  const avgIx=withIx.length?withIx.reduce((a,i)=>a+ +PM[i].idx,0)/withIx.length:null;
@@ -845,17 +852,18 @@ function wrappedView(){const Y=2026,all=hofAll(),nmOf=id=>PM[id]?(PM[id].short||
  const RK=(rows,max)=>{const top=rows.slice(0,max||10),mx=Math.max(...top.map(r=>Math.abs(r.v)))||1;return`<div class="wrk">${top.map((r,i)=>`<div class="wri"><b>${i+1}</b><span class="wrn">${esc(r.n)}</span><span class="wrb"><i class="${r.c||''}" style="width:${Math.max(4,Math.abs(r.v)/mx*100).toFixed(0)}%"></i></span><span class="wrv">${r.t}</span></div>`).join('')}</div>`};
  const sg=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(Math.round(v*10)/10)).replace('.',',');
  // índice hoy vs. la Qualy de Marbella (oct-2026)
- const base={};BASE.forEach(b=>{if(b.hcp!=null)base[b.id]=+b.hcp});const delta=withIx.filter(i=>base[i]!=null&&FORM[i]).map(i=>({id:i,d:+PM[i].idx-base[i]})).sort((a,b)=>a.d-b.d);
+ let base={},baseLbl='Desde Marbella ’26',baseTxt='Índice de hoy vs. el de la Qualy de Marbella (oct-2026).';const old=Object.keys(WSNAP).filter(k=>k<=(PER.Y-1)+'-Q'+PER.key.slice(-1)).sort().pop();
+ if(old){base=WSNAP[old];baseLbl='En 12 meses';baseTxt='Índice de hoy vs. el de hace un año ('+old.replace('-',' ')+').'}else BASE.forEach(b=>{if(b.hcp!=null)base[b.id]=+b.hcp});const delta=withIx.filter(i=>base[i]!=null&&FORM[i]).map(i=>({id:i,d:+PM[i].idx-base[i]})).sort((a,b)=>a.d-b.d);
  // rendimiento: promedio de las 3 salidas vs. lo esperado por índice
  const perf=cg.map(i=>{const rs=R.filter(r=>r.id===i);if(!rs.length)return null;const e=72+(+PM[i].idx||0),a=rs.reduce((x,r)=>x+r.s18,0)/rs.length;return{id:i,d:a-e}}).filter(Boolean).sort((a,b)=>a.d-b.d);
  // ritmo: en cuántos días jugó sus 3 últimas salidas
  const pace=cg.map(i=>{const ds=R.filter(r=>r.id===i&&r.d).map(r=>new Date(r.d+'T12:00').getTime()).sort();if(ds.length<3)return null;return{id:i,days:Math.round((ds.at(-1)-ds[0])/864e5)}}).filter(Boolean).sort((a,b)=>a.days-b.days);
- S_('w0',`<img src="logo.png" alt="" class="wlogo"><p class="wk">PL Invitational</p><h2 class="wbig">Wrapped ${Y}</h2><p class="wsub">El año de La Cantera, en ${'{N}'} láminas.</p><p class="whint">Desliza →</p>`);
- if(champs.length)S_('w1',`<p class="wk">${Y} se jugó dos veces</p><h2 class="wmid">Campeones del año</h2>${champs.map(e=>`<div class="wch"><b>${esc(SEDE[e.c]||e.c)}</b><span>${e.t.map(esc).join(' · ')}</span></div>`).join('')}`);
+ S_('w0',`<img src="logo.png" alt="" class="wlogo"><p class="wk">PL Invitational</p><h2 class="wbig">${PER.title}</h2>${PER.title==='Wrapped'?`<p class="wname">${PER.lbl}</p><p class="wsub">Los últimos 12 meses de La Cantera, en ${'{N}'} láminas.</p>`:`<p class="wsub">El año de La Cantera, en ${'{N}'} láminas.</p>`}<p class="whint">Desliza →</p>`);
+ if(champs.length)S_('w1',`<p class="wk">${PER.title==='Wrapped'?PER.lbl:Y}</p><h2 class="wmid">${PER.title==='Wrapped'?'Campeones del período':'Campeones del año'}</h2>${champs.map(e=>`<div class="wch"><b>${esc(SEDE[e.c]||e.c)}</b><span>${e.t.map(esc).join(' · ')}</span></div>`).join('')}`);
  S_('w2',`<p class="wk">La Cantera</p><h2 class="wbig">${ids.length}</h2><p class="wsub">canteranos en la app</p><div class="wrow"><div><b>${ins.length}</b><span>confirmados para Rocas ’27</span></div><div><b>${cg.length}</b><span>subieron su pantallazo</span></div></div>`);
  if(withIx.length)S_('w3',`<p class="wk">Índices</p><h2 class="wmid">El más fino</h2><p class="wname">${esc(full(withIx[0]))}</p><h2 class="wbig">${ix1(PM[withIx[0]].idx)}</h2><div class="wrow"><div><b>${ix1(avgIx)}</b><span>índice promedio del grupo</span></div><div><b>${ix1(PM[withIx.at(-1)].idx)}</b><span>el más generoso (${esc(nmOf(withIx.at(-1)))})</span></div></div>`);
  if(withIx.length>3)S_('w3 wl',`<p class="wk">Ranking</p><h2 class="wmid">Los índices de La Cantera</h2>${RK(withIx.map(i=>({n:nmOf(i),v:54-PM[i].idx,t:ix1(PM[i].idx)})),12)}<p class="whint">${withIx.length} con índice oficial · los 12 mejores</p>`);
- if(delta.length)S_('w9 wl',`<p class="wk">Desde Marbella ’26</p><h2 class="wmid">¿Quién bajó su índice?</h2>${RK(delta.map(x=>({n:nmOf(x.id),v:x.d,t:sg(x.d),c:x.d<0?'g':x.d>0?'r':''})),10)}<p class="whint">Índice de hoy vs. el de la Qualy de Marbella (oct-2026). Negativo = mejoró.</p>`);
+ if(delta.length)S_('w9 wl',`<p class="wk">${baseLbl}</p><h2 class="wmid">¿Quién bajó su índice?</h2>${RK(delta.map(x=>({n:nmOf(x.id),v:x.d,t:sg(x.d),c:x.d<0?'g':x.d>0?'r':''})),10)}<p class="whint">${baseTxt} Negativo = mejoró.</p>`);
  if(perf.length)S_('w4 wl',`<p class="wk">Ranking de forma</p><h2 class="wmid">¿Quién juega mejor que su índice?</h2>${RK(perf.map(x=>({n:nmOf(x.id),v:x.d,t:sg(x.d),c:x.d<0?'g':'r'})),10)}<p class="whint">Promedio de sus últimas 3 salidas vs. lo esperado (72 + índice). Los de 9 hoyos cuentan ×2.</p>`);
  if(pace.length)S_('w5 wl',`<p class="wk">Los más jugadores</p><h2 class="wmid">3 salidas en…</h2>${RK(pace.map(x=>({n:nmOf(x.id),v:Math.max(1,60-x.days),t:x.days+(x.days===1?' día':' días')})),10)}<p class="whint">Días entre su 3ª y su última salida (menos = juega más seguido).</p>`);
  if(R.length)S_('w4',`<p class="wk">Las últimas salidas</p><h2 class="wbig">${R.length}</h2><p class="wsub">tarjetas en los pantallazos</p>${topC[0]?`<div class="wch"><b>Cancha más jugada</b><span>${esc(topC[0][0])} · ${topC[0][1]} salidas</span></div>`:''}${best?`<div class="wch"><b>Mejor tarjeta</b><span>${best.s} de ${esc(nmOf(best.id))} en ${esc(wCourse(best.c))}</span></div>`:''}${net&&Math.round(net.net)<=-2?`<div class="wch"><b>Mejor día vs. su índice</b><span>${esc(nmOf(net.id))}: ${Math.abs(Math.round(net.net))} golpes bajo lo esperado</span></div>`:''}`);
